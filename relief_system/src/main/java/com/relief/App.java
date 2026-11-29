@@ -66,6 +66,7 @@ public class App extends Application {
 
         Scene scene = new Scene(root, 900, 650);
 
+        scene = new Scene(loadFXML("my-requests"), 390, 844);
         stage.setScene(scene);
         stage.show();
 

@@ -23,6 +23,7 @@ public class ReliefFacade {
     private RequestFeed feed;
     private ShelterList shelterList = ShelterList.getInstance();
     private static ReliefFacade RELIEF_FACADE;  
+    private Request selectedRequest;
 
     /** Requests within this many driving miles of volunteer to be recomended */
     public static final double NEARBY_MILES = 10.0;
@@ -190,12 +191,12 @@ public class ReliefFacade {
      * @param comments additional information about the request
      * @return the created request, or {@code null} if no user is logged in or no request types are provided
      */
-    public Request createRequest(ArrayList<RequestType> requestTypes, Address address,
+    public Request createRequest(String title, ArrayList<RequestType> requestTypes, Address address,
         int reportedUrgency, ArrayList<String> comments) {
             if (currentUser == null || requestTypes == null || requestTypes.isEmpty()) {
                 return null;
             }
-            Request request = new Request(null, RequestStatus.PENDING, address, reportedUrgency,
+            Request request = new Request(null, title, RequestStatus.PENDING, address, reportedUrgency,
                 comments, currentUser, null, requestTypes);
             request.calcPriority();
             feed.addRequest(request);
@@ -483,4 +484,10 @@ public class ReliefFacade {
         writer.write(shelter.getAddress() + "\n");
     }
 }
+    public Request getSelectedRequest() {
+        return selectedRequest;
+    }
+    public void setSelectedRequest(Request selectedRequest) {
+        this.selectedRequest = selectedRequest;
+    }
 }

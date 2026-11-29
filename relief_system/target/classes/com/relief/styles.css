@@ -137,3 +137,73 @@
     -fx-stroke-line-cap: round;
     -fx-stroke-line-join: round;
 }
+
+.urgency-bar {
+    -fx-padding: 0;
+    -fx-background-color: transparent;
+}
+
+.urgency-bar > .track {
+    -fx-background-color: #d6d6d6;
+    -fx-background-insets: 0;
+    -fx-background-radius: 5;
+    -fx-border-width: 0;
+}
+
+.urgency-bar > .bar {
+    -fx-background-color: #c32d23;
+    -fx-background-insets: 0;
+    -fx-background-radius: 5;
+    -fx-padding: 0;
+}
+.request-card {
+    -fx-background-color: #191c1b;
+    -fx-background-radius: 16;
+    -fx-border-color: #292e2c;
+    -fx-border-radius: 16;
+    -fx-font-family: "System";
+}
+.card-title { -fx-fill: #cccac6; -fx-font-size: 17px; -fx-font-weight: bold; }
+.status-badge { -fx-background-color: #d0d0cd; -fx-background-radius: 13; }
+.status-text { -fx-fill: #244d8e; -fx-font-size: 11px; -fx-font-weight: bold; }
+.submitted-text { -fx-fill: #87919d; -fx-font-size: 11px; -fx-font-weight: bold; }
+.section-title { -fx-fill: #87919d; -fx-font-size: 11px; -fx-font-weight: bold; }
+.request-types-pane > .label{
+    -fx-background-color: #223f70;
+    -fx-background-radius: 8;
+    -fx-border-color: #4269a2;
+    -fx-border-radius: 8;
+    -fx-padding: 5 8;
+    -fx-text-fill: #edf2fc;
+    -fx-font-size: 11px;
+}
+.urgency-text { -fx-fill: #e44436; -fx-font-size: 11px; -fx-font-weight: bold; }
+.urgency-bar { -fx-padding: 0; -fx-accent: #c32d23; -fx-background-color: transparent; }
+.urgency-bar > .track {
+    -fx-background-color: #d6d6d6;
+    -fx-background-insets: 0;
+    -fx-background-radius: 5;
+    -fx-border-width: 0;
+}
+.urgency-bar > .bar {
+    -fx-background-color: -fx-accent;
+    -fx-background-insets: 0;
+    -fx-background-radius: 5;
+    -fx-padding: 0;
+}
+.request-card .separator > .line {
+    -fx-border-color: #888d89;
+    -fx-border-width: 1 0 0 0;
+    -fx-background-insets: 0;
+}
+.details-button {
+    -fx-background-color: #202020;
+    -fx-background-radius: 8;
+    -fx-border-color: #606975;
+    -fx-border-radius: 8;
+    -fx-text-fill: #8db5da;
+    -fx-font-size: 15px;
+    -fx-font-weight: bold;
+    -fx-cursor: hand;
+}
+.details-button:hover { -fx-background-color: #293343; }
