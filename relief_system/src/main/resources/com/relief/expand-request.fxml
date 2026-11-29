@@ -73,6 +73,10 @@
 
                         <Separator style="-fx-opacity: 0.15; -fx-background-color: #87919d;"/>
 
+                        <fx:include source="helper-files/request-progress.fxml"/>
+
+                        <Separator style="-fx-opacity: 0.15; -fx-background-color: #87919d;"/>
+
                         <VBox minWidth="0.0" minHeight="-Infinity" spacing="9.0">
                             <children>
                                 <Text text="HELP NEEDED FOR" fill="#87919d"

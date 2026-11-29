@@ -1,0 +1,151 @@
+<?xml version="1.0" encoding="UTF-8"?>
+
+<?import javafx.geometry.Insets?>
+<?import javafx.scene.control.Label?>
+<?import javafx.scene.layout.ColumnConstraints?>
+<?import javafx.scene.layout.GridPane?>
+<?import javafx.scene.layout.Region?>
+<?import javafx.scene.layout.StackPane?>
+<?import javafx.scene.shape.Circle?>
+<?import javafx.scene.shape.SVGPath?>
+
+<GridPane xmlns="http://javafx.com/javafx/26"
+          xmlns:fx="http://javafx.com/fxml/1"
+          fx:controller="com.controllers.RequestProgressController"
+          minWidth="320.0"
+          prefWidth="400.0"
+          maxWidth="Infinity"
+          vgap="8.0"
+          alignment="TOP_CENTER"
+          style="-fx-background-color: transparent;">
+
+    <padding>
+        <Insets top="12.0" right="4.0" bottom="12.0" left="4.0"/>
+    </padding>
+
+    <columnConstraints>
+        <ColumnConstraints percentWidth="12.5"/>
+        <ColumnConstraints percentWidth="12.5"/>
+        <ColumnConstraints percentWidth="12.5"/>
+        <ColumnConstraints percentWidth="12.5"/>
+        <ColumnConstraints percentWidth="12.5"/>
+        <ColumnConstraints percentWidth="12.5"/>
+        <ColumnConstraints percentWidth="12.5"/>
+        <ColumnConstraints percentWidth="12.5"/>
+    </columnConstraints>
+
+    <children>
+        <!-- Connectors stop just outside the circles. -->
+        <Region GridPane.columnIndex="1" GridPane.columnSpan="2"
+                GridPane.rowIndex="0" GridPane.valignment="CENTER"
+                minHeight="1.0" prefHeight="1.0" maxHeight="1.0"
+                style="-fx-background-color: #555B60;">
+            <GridPane.margin>
+                <Insets left="13.0" right="13.0"/>
+            </GridPane.margin>
+        </Region>
+
+        <Region GridPane.columnIndex="3" GridPane.columnSpan="2"
+                GridPane.rowIndex="0" GridPane.valignment="CENTER"
+                minHeight="1.0" prefHeight="1.0" maxHeight="1.0"
+                style="-fx-background-color: #555B60;">
+            <GridPane.margin>
+                <Insets left="13.0" right="13.0"/>
+            </GridPane.margin>
+        </Region>
+
+        <Region GridPane.columnIndex="5" GridPane.columnSpan="2"
+                GridPane.rowIndex="0" GridPane.valignment="CENTER"
+                minHeight="1.0" prefHeight="1.0" maxHeight="1.0"
+                style="-fx-background-color: #555B60;">
+            <GridPane.margin>
+                <Insets left="13.0" right="13.0"/>
+            </GridPane.margin>
+        </Region>
+
+        <!-- Pending -->
+        <StackPane GridPane.columnIndex="0" GridPane.columnSpan="2"
+                   GridPane.rowIndex="0" GridPane.halignment="CENTER"
+                   minWidth="24.0" prefWidth="24.0" maxWidth="24.0"
+                   minHeight="24.0" prefHeight="24.0" maxHeight="24.0">
+            <Circle fx:id="pendingCircle"
+                    radius="11.5" fill="TRANSPARENT"
+                    stroke="#555B60" strokeWidth="1.0"/>
+
+            <SVGPath fx:id="pendingCheck"
+                     content="M 0 5 L 4 9 L 11 1"
+                     fill="TRANSPARENT" stroke="WHITE"
+                     strokeWidth="2.0" strokeLineCap="ROUND"
+                     strokeLineJoin="ROUND" visible="false"/>
+        </StackPane>
+
+        <!-- Assigned -->
+        <StackPane GridPane.columnIndex="2" GridPane.columnSpan="2"
+                   GridPane.rowIndex="0" GridPane.halignment="CENTER"
+                   minWidth="24.0" prefWidth="24.0" maxWidth="24.0"
+                   minHeight="24.0" prefHeight="24.0" maxHeight="24.0">
+            <Circle fx:id="assignedCircle"
+                    radius="11.5" fill="TRANSPARENT"
+                    stroke="#555B60" strokeWidth="1.0"/>
+
+            <SVGPath fx:id="assignedCheck"
+                     content="M 0 5 L 4 9 L 11 1"
+                     fill="TRANSPARENT" stroke="WHITE"
+                     strokeWidth="2.0" strokeLineCap="ROUND"
+                     strokeLineJoin="ROUND" visible="false"/>
+        </StackPane>
+
+        <!-- On the way -->
+        <StackPane GridPane.columnIndex="4" GridPane.columnSpan="2"
+                   GridPane.rowIndex="0" GridPane.halignment="CENTER"
+                   minWidth="24.0" prefWidth="24.0" maxWidth="24.0"
+                   minHeight="24.0" prefHeight="24.0" maxHeight="24.0">
+            <Circle fx:id="onTheWayCircle"
+                    radius="11.5" fill="TRANSPARENT"
+                    stroke="#555B60" strokeWidth="1.0"/>
+
+            <SVGPath fx:id="onTheWayCheck"
+                     content="M 0 5 L 4 9 L 11 1"
+                     fill="TRANSPARENT" stroke="WHITE"
+                     strokeWidth="2.0" strokeLineCap="ROUND"
+                     strokeLineJoin="ROUND" visible="false"/>
+        </StackPane>
+
+        <!-- Completed -->
+        <StackPane GridPane.columnIndex="6" GridPane.columnSpan="2"
+                   GridPane.rowIndex="0" GridPane.halignment="CENTER"
+                   minWidth="24.0" prefWidth="24.0" maxWidth="24.0"
+                   minHeight="24.0" prefHeight="24.0" maxHeight="24.0">
+            <Circle fx:id="completedCircle"
+                    radius="11.5" fill="TRANSPARENT"
+                    stroke="#555B60" strokeWidth="1.0"/>
+
+            <SVGPath fx:id="completedCheck"
+                     content="M 0 5 L 4 9 L 11 1"
+                     fill="TRANSPARENT" stroke="WHITE"
+                     strokeWidth="2.0" strokeLineCap="ROUND"
+                     strokeLineJoin="ROUND" visible="false"/>
+        </StackPane>
+
+        <!-- Labels -->
+        <Label text="Pending"
+               GridPane.columnIndex="0" GridPane.columnSpan="2"
+               GridPane.rowIndex="1" GridPane.halignment="CENTER"
+               style="-fx-text-fill: white; -fx-font-size: 13px; -fx-font-weight: bold;"/>
+
+        <Label text="Assigned"
+               GridPane.columnIndex="2" GridPane.columnSpan="2"
+               GridPane.rowIndex="1" GridPane.halignment="CENTER"
+               style="-fx-text-fill: white; -fx-font-size: 13px; -fx-font-weight: bold;"/>
+
+        <Label text="On the way"
+               GridPane.columnIndex="4" GridPane.columnSpan="2"
+               GridPane.rowIndex="1" GridPane.halignment="CENTER"
+               style="-fx-text-fill: white; -fx-font-size: 13px; -fx-font-weight: bold;"/>
+
+        <Label text="Completed"
+               GridPane.columnIndex="6" GridPane.columnSpan="2"
+               GridPane.rowIndex="1" GridPane.halignment="CENTER"
+               style="-fx-text-fill: white; -fx-font-size: 13px; -fx-font-weight: bold;"/>
+    </children>
+</GridPane>
