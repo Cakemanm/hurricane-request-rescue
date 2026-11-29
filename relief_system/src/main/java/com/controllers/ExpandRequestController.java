@@ -20,7 +20,7 @@ import javafx.scene.layout.FlowPane;
 public class ExpandRequestController {
     ReliefFacade reliefFacade = ReliefFacade.getInstance();
     RequestFeed requestFeed = RequestFeed.getInstance();
-    Request request = requestFeed.getRequest(UUID.fromString("88eb85df-d238-4a83-a0f5-e5aa5948d6ff"));
+    Request request = reliefFacade.getSelectedRequest();
     User user = reliefFacade.getCurrentUser();;
 
     @FXML

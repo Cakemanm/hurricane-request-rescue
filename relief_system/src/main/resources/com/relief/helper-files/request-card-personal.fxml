@@ -13,9 +13,9 @@
 
 <VBox fx:id="card" minWidth="0.0" minHeight="-Infinity" prefWidth="350.0"
       maxWidth="Infinity" spacing="14.0" fillWidth="true"
-      stylesheets="@request-card.css" styleClass="request-card"
-      xmlns="http://javafx.com/javafx/21" xmlns:fx="http://javafx.com/fxml/1"
-      fx:controller="com.controllers.RequestCardController">
+      fx:controller="com.controllers.RequestCardPersonalController"
+      stylesheets="@../styles.css" styleClass="request-card"
+      xmlns="http://javafx.com/javafx/21" xmlns:fx="http://javafx.com/fxml/1">
     <padding><Insets top="20" right="20" bottom="20" left="20"/></padding>
     <children>
         <VBox minWidth="0.0" spacing="7.0">
@@ -48,7 +48,7 @@
             <children>
                 <Text text="HELP NEEDED FOR" styleClass="section-title"/>
                 <!-- Badges are added by RequestCardController.setRequest(). -->
-                <FlowPane fx:id="requestTypesPane" minWidth="0.0" minHeight="-Infinity"
+                <FlowPane fx:id="requestTypesPane" styleClass="request-types-pane" minWidth="0.0" minHeight="-Infinity"
                           hgap="8.0" vgap="8.0" prefWrapLength="${card.width - 40}"/>
             </children>
         </VBox>
@@ -73,7 +73,7 @@
         <Separator/>
 
         <Button fx:id="viewDetailsButton" text="View full details" onAction="#viewDetails"
-                disable="true" mnemonicParsing="false" graphicTextGap="9.0"
+                disable="false" mnemonicParsing="false" graphicTextGap="9.0"
                 minWidth="0.0" maxWidth="Infinity" minHeight="44.0"
                 wrapText="true" styleClass="details-button">
             <VBox.margin><Insets top="6.0"/></VBox.margin>

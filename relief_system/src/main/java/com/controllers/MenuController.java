@@ -34,7 +34,7 @@ public class MenuController {
 
     @FXML
     void myRequests(ActionEvent event) throws IOException{
-        //App.setRoot("");
+        App.setRoot("my-requests");
     }
 
     @FXML

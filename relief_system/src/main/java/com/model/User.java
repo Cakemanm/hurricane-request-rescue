@@ -257,8 +257,9 @@ public class User {
         RequestFeed requestFeed = RequestFeed.getInstance();
         requests = new ArrayList<Request>();
         for(Request request : requestFeed.getRequests()){
-            if(request.getRequester().equals(this))
+            if((request.getRequester() != null && request.getRequester().equals(this)) || (request.getResponder() != null && request.getResponder().equals(this))){
                 requests.add(request);
+            }
         }
         return requests;
     }

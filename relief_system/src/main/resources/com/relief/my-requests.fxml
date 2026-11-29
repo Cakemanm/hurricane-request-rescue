@@ -1,24 +1,80 @@
 <?xml version="1.0" encoding="UTF-8"?>
 
+<?import javafx.geometry.Insets?>
 <?import javafx.scene.control.Button?>
+<?import javafx.scene.control.Label?>
 <?import javafx.scene.control.ScrollPane?>
-<?import javafx.scene.layout.AnchorPane?>
+<?import javafx.scene.layout.BorderPane?>
+<?import javafx.scene.layout.HBox?>
 <?import javafx.scene.layout.VBox?>
-<?import javafx.scene.text.Text?>
+<?import javafx.scene.shape.SVGPath?>
 
-<ScrollPane maxHeight="-Infinity" maxWidth="-Infinity" minHeight="-Infinity" minWidth="-Infinity" prefHeight="528.0" prefWidth="268.0" xmlns:fx="http://javafx.com/fxml/1" xmlns="http://javafx.com/javafx/26">
-  <content>
-    <AnchorPane minHeight="0.0" minWidth="0.0" prefHeight="200.0" prefWidth="200.0">
-         <children>
-            <VBox prefHeight="528.0" prefWidth="268.0">
-               <children>
-                  <Button mnemonicParsing="false" text="&lt; Back" />
-                  <Text strokeType="OUTSIDE" strokeWidth="0.0" text="My Requests" />
-                  <Text strokeType="OUTSIDE" strokeWidth="0.0" text="You have created 1 request." />
-                  <VBox fx:id="requestContainer" spacing="20.0">
-                  </VBox>
-               </children>
-            </VBox>
-         </children></AnchorPane>
-  </content>
-</ScrollPane>
+<BorderPane minWidth="0.0" minHeight="0.0"
+            prefWidth="390.0" prefHeight="844.0"
+            maxWidth="Infinity" maxHeight="Infinity"
+            style="-fx-background-color: #1C2021; -fx-font-family: 'System'; -fx-font-size: 14px;"
+            xmlns="http://javafx.com/javafx/21" xmlns:fx="http://javafx.com/fxml/1"
+            fx:controller="com.controllers.MyRequestsController">
+
+    <!-- Header stays visible while the list scrolls. -->
+    <top>
+        <HBox alignment="CENTER_LEFT" minHeight="64.0"
+              style="-fx-background-color: #191d1b; -fx-border-color: transparent transparent #49514d transparent; -fx-border-width: 0 0 1 0;">
+            <padding><Insets top="8" right="20" bottom="8" left="20"/></padding>
+            <children>
+                <Button text="&lt; Back" onAction="#backMenu" mnemonicParsing="false"
+                        minHeight="46.0" prefHeight="46.0"
+                        style="-fx-background-color: transparent; -fx-border-color: #245c92; -fx-border-radius: 14; -fx-background-radius: 14; -fx-padding: 10 17; -fx-text-fill: #99c4e6; -fx-font-size: 14px; -fx-cursor: hand;"/>
+            </children>
+        </HBox>
+    </top>
+
+    <center>
+        <ScrollPane fitToWidth="true" fitToHeight="false"
+                    minWidth="0.0" minHeight="0.0"
+                    hbarPolicy="NEVER" vbarPolicy="AS_NEEDED" pannable="true"
+                    style="-fx-background: #1e2422; -fx-background-color: #1e2422; -fx-padding: 0; -fx-border-width: 0;">
+            <content>
+                <VBox minWidth="0.0" minHeight="-Infinity" fillWidth="true" spacing="20.0">
+                    <padding><Insets top="22" right="24" bottom="12" left="24"/></padding>
+                    <children>
+                        <VBox minWidth="0.0" spacing="7.0">
+                            <children>
+                                <Label text="My Requests" wrapText="true" maxWidth="Infinity"
+                                       style="-fx-text-fill: #cccac6; -fx-font-size: 28px; -fx-font-weight: bold;"/>
+                                <!-- Replace this placeholder with the actual request count. -->
+                                <Label fx:id="requestCountText" text="You have created 1 request."
+                                       wrapText="true" maxWidth="Infinity"
+                                       style="-fx-text-fill: #99bddc; -fx-font-size: 14px;"/>
+                            </children>
+                        </VBox>
+
+                        <!-- Add each loaded request-card root directly to this VBox. -->
+                        <VBox fx:id="requestContainer" minWidth="0.0" minHeight="-Infinity"
+                              maxWidth="Infinity" fillWidth="true" alignment="TOP_LEFT"
+                              spacing="18.0"/>
+                    </children>
+                </VBox>
+            </content>
+        </ScrollPane>
+    </center>
+
+    <!-- Separate footer keeps Home accessible even with many requests. -->
+    <bottom>
+        <VBox minWidth="0.0" fillWidth="true" style="-fx-background-color: #1e2422;">
+            <padding><Insets top="14" right="24" bottom="22" left="24"/></padding>
+            <children>
+                <Button text="Return home" onAction="#home" mnemonicParsing="false"
+                        graphicTextGap="10.0" wrapText="true"
+                        minWidth="0.0" maxWidth="Infinity" minHeight="48.0" prefHeight="48.0"
+                        style="-fx-background-color: #202321; -fx-border-color: #505853; -fx-border-radius: 7; -fx-background-radius: 7; -fx-text-fill: #cccac6; -fx-font-size: 17px; -fx-cursor: hand;">
+                    <graphic>
+                        <SVGPath content="M 2 10 L 12 2 L 22 10 M 5 8 L 5 22 L 10 22 L 10 15 L 14 15 L 14 22 L 19 22 L 19 8"
+                                 fill="TRANSPARENT" stroke="#cccac6" strokeWidth="1.7"
+                                 strokeLineCap="ROUND" strokeLineJoin="ROUND"/>
+                    </graphic>
+                </Button>
+            </children>
+        </VBox>
+    </bottom>
+</BorderPane>

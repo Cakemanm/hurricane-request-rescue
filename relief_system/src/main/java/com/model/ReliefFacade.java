@@ -23,6 +23,7 @@ public class ReliefFacade {
     private RequestFeed feed;
     private ShelterList shelterList = ShelterList.getInstance();
     private static ReliefFacade RELIEF_FACADE;  
+    private Request selectedRequest;
 
     /** Requests within this many driving miles of volunteer to be recomended */
     public static final double NEARBY_MILES = 10.0;
@@ -483,4 +484,10 @@ public class ReliefFacade {
         writer.write(shelter.getAddress() + "\n");
     }
 }
+    public Request getSelectedRequest() {
+        return selectedRequest;
+    }
+    public void setSelectedRequest(Request selectedRequest) {
+        this.selectedRequest = selectedRequest;
+    }
 }
