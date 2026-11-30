@@ -18,7 +18,7 @@ public class App extends Application {
 
     private static Scene scene;
 
-    @Override
+    /*@Override
     public void start(Stage stage) throws IOException {
         FXMLLoader loader = new FXMLLoader(
                 App.class.getResource("mapview.fxml")
@@ -73,10 +73,15 @@ public class App extends Application {
         //controller.showAddressOnMap(userAddress);
         //controller.showAddressesOnMap(addresses);
 
-        controller.showRouteOnMap(userAddress,addresses[1]);
+        //controller.showRouteOnMap(userAddress,addresses[1]);
+}*/
+
+       @Override
+public void start(Stage stage) throws IOException {
+    scene = new Scene(loadFXML("mapview"), 900, 650);
+    stage.setScene(scene);
+    stage.show();
 }
-
-
     public static void setRoot(String fxml) throws IOException {
         scene.setRoot(loadFXML(fxml));
     }

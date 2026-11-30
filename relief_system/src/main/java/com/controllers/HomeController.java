@@ -48,6 +48,10 @@ public class HomeController {
         App.setRoot("welcome");
     }
 
+    @FXML
+    void openMap(ActionEvent event) throws IOException {
+        App.setRoot("mapview");
+    }
     @FXML 
     void login(ActionEvent event) throws IOException {
         String userName = txt_username.getText();
