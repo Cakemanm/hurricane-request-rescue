@@ -165,7 +165,7 @@
                             </children>
                         </VBox>
 
-                        <Button id="claimRequest" text="Claim Request" onAction="#claimRequest" mnemonicParsing="false"
+                        <Button fx:id="claimRequest" text="Claim Request" onAction="#claimRequest" mnemonicParsing="false"
                                 minWidth="0.0" minHeight="48.0" maxWidth="Infinity" prefHeight="48.0"
                                 style="-fx-background-color: #E5702B; -fx-border-radius: 6; -fx-background-radius: 6; -fx-text-fill: #FFFFFF; -fx-font-size: 18px; -fx-cursor: hand;"/>
                         <Button id="homeButton"

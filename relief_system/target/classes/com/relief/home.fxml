@@ -3,21 +3,206 @@
 <?import java.net.URL?>
 <?import javafx.geometry.Insets?>
 <?import javafx.scene.control.Button?>
+<?import javafx.scene.control.Hyperlink?>
+<?import javafx.scene.control.Label?>
+<?import javafx.scene.control.ScrollPane?>
+<?import javafx.scene.control.Tooltip?>
+<?import javafx.scene.image.Image?>
+<?import javafx.scene.image.ImageView?>
+<?import javafx.scene.layout.BorderPane?>
+<?import javafx.scene.layout.ColumnConstraints?>
+<?import javafx.scene.layout.GridPane?>
+<?import javafx.scene.layout.HBox?>
+<?import javafx.scene.layout.Region?>
+<?import javafx.scene.layout.StackPane?>
 <?import javafx.scene.layout.VBox?>
-<?import javafx.scene.text.Text?>
+<?import javafx.scene.shape.SVGPath?>
 
-<VBox alignment="CENTER" spacing="20.0" xmlns="http://javafx.com/javafx/26" xmlns:fx="http://javafx.com/fxml/1" fx:controller="com.controllers.HomeController">
-   <children>
-      <Text strokeType="OUTSIDE" strokeWidth="0.0" text="Relief Request" />
-      <Text fx:id="display_firstName" strokeType="OUTSIDE" strokeWidth="0.0" text="Text" />
-      <Text fx:id="display_lastName" strokeType="OUTSIDE" strokeWidth="0.0" text="Text" />
-      <Text fx:id="display_username" strokeType="OUTSIDE" strokeWidth="0.0" text="Text" />
-      <Button fx:id="map_button" mnemonicParsing="false" onAction="#openMap" text="View Shelter Map" />
-   </children>
-   <padding>
-      <Insets bottom="20.0" left="20.0" right="20.0" top="20.0" />
-   </padding>
+<!-- StackPane root so the side menu can slide in on top of the page -->
+<StackPane fx:id="rootStack" styleClass="app-page"
+           xmlns="http://javafx.com/javafx/26" xmlns:fx="http://javafx.com/fxml/1"
+           fx:controller="com.controllers.HomeController">
    <stylesheets>
-      <URL value="@styles.css" />
+      <URL value="@theme.css" />
    </stylesheets>
-</VBox>
+   <children>
+      <BorderPane>
+
+         <!-- ===== Top bar: menu, logo, settings ===== -->
+         <top>
+            <HBox styleClass="top-bar" alignment="CENTER_LEFT" spacing="10.0" minHeight="58.0">
+               <padding><Insets left="8.0" right="8.0" /></padding>
+               <children>
+                  <Button onAction="#openMenu" styleClass="icon-button" mnemonicParsing="false"
+                          accessibleText="Open menu">
+                     <graphic>
+                        <SVGPath styleClass="icon" content="M 3 6 H 21 M 3 12 H 21 M 3 18 H 21" />
+                     </graphic>
+                     <tooltip><Tooltip text="Menu" /></tooltip>
+                  </Button>
+                  <ImageView fitWidth="36.0" fitHeight="30.0" preserveRatio="true" smooth="true">
+                     <image><Image url="@images/relief-logo.png" /></image>
+                  </ImageView>
+                  <Label text="Relief Request" styleClass="top-bar-title" />
+                  <Region HBox.hgrow="ALWAYS" />
+                  <Button onAction="#openSettings" styleClass="icon-button" mnemonicParsing="false"
+                          accessibleText="Settings">
+                     <graphic>
+                        <SVGPath styleClass="icon"
+                                 content="M 9.4 1.0 L 14.2 1.0 L 14.8 4.0 L 17.2 5.2 L 20.2 4.0 L 22.6 8.2 L 20.2 10.6 L 20.2 13.0 L 22.6 15.4 L 20.2 19.6 L 17.2 18.4 L 14.8 19.6 L 14.2 22.6 L 9.4 22.6 L 8.8 19.6 L 6.4 18.4 L 3.4 19.6 L 1.0 15.4 L 3.4 13.0 L 3.4 10.6 L 1.0 8.2 L 3.4 4.0 L 6.4 5.2 L 8.8 4.0 Z M 16.0 11.8 A 4.2 4.2 0 1 1 7.6 11.8 A 4.2 4.2 0 1 1 16.0 11.8" />
+                     </graphic>
+                     <tooltip><Tooltip text="Settings" /></tooltip>
+                  </Button>
+               </children>
+            </HBox>
+         </top>
+
+         <!-- ===== Scrolling dashboard ===== -->
+         <center>
+            <ScrollPane fitToWidth="true" hbarPolicy="NEVER" vbarPolicy="AS_NEEDED">
+               <content>
+                  <VBox alignment="TOP_CENTER">
+                     <padding><Insets top="24.0" right="20.0" bottom="28.0" left="20.0" /></padding>
+                     <children>
+                        <VBox spacing="18.0" maxWidth="560.0" fillWidth="true">
+                           <children>
+
+                              <!-- Greeting -->
+                              <VBox spacing="4.0">
+                                 <children>
+                                    <Label fx:id="greetingLabel" text="Welcome!" styleClass="title" wrapText="true" />
+                                    <Label fx:id="roleLabel" styleClass="accent-text" wrapText="true" />
+                                 </children>
+                              </VBox>
+
+                              <!-- Storm alert: switched between alert-card / calm-card in the controller -->
+                              <VBox fx:id="stormCard" spacing="8.0" styleClass="calm-card">
+                                 <children>
+                                    <Label fx:id="stormTitle" styleClass="calm-text" wrapText="true" />
+                                    <Label fx:id="stormDetails" styleClass="alert-text" wrapText="true" />
+                                    <Label fx:id="stormConditions" styleClass="alert-text" wrapText="true" />
+                                 </children>
+                              </VBox>
+
+                              <!-- Volunteers only: open requests that match their skills -->
+                              <VBox fx:id="volunteerCard" spacing="10.0" styleClass="card">
+                                 <children>
+                                    <Label text="REQUESTS MATCHING YOUR SKILLS" styleClass="section-heading" />
+                                    <Label fx:id="matchesSummary" styleClass="body-text" wrapText="true" />
+                                    <VBox fx:id="matchesList" spacing="8.0" />
+                                 </children>
+                              </VBox>
+
+                              <!-- The user's own requests -->
+                              <VBox spacing="10.0" styleClass="card">
+                                 <children>
+                                    <HBox alignment="CENTER_LEFT">
+                                       <children>
+                                          <Label text="YOUR REQUESTS" styleClass="section-heading" />
+                                          <Region HBox.hgrow="ALWAYS" />
+                                          <Hyperlink text="View all" onAction="#openMyRequests" />
+                                       </children>
+                                    </HBox>
+                                    <Label fx:id="requestsSummary" styleClass="body-text" wrapText="true" />
+                                    <VBox fx:id="requestsList" spacing="8.0" />
+                                 </children>
+                              </VBox>
+
+                              <!-- Shelter: checked-in shelter, managed shelter (staff), or none -->
+                              <VBox spacing="8.0" styleClass="card">
+                                 <children>
+                                    <Label fx:id="shelterHeading" text="YOUR SHELTER" styleClass="section-heading" />
+                                    <Label fx:id="shelterName" styleClass="big-text" wrapText="true" />
+                                    <Label fx:id="shelterDetails" styleClass="body-text" wrapText="true" />
+                                    <HBox fx:id="shelterStats" spacing="8.0" />
+                                    <HBox spacing="10.0">
+                                       <VBox.margin><Insets top="4.0" /></VBox.margin>
+                                       <children>
+                                          <Button fx:id="shelterButton" text="Find a Shelter" onAction="#openShelters"
+                                                  styleClass="secondary-button" mnemonicParsing="false" />
+                                          <Button text="Open Map" onAction="#openMap"
+                                                  styleClass="secondary-button" mnemonicParsing="false" />
+                                       </children>
+                                    </HBox>
+                                 </children>
+                              </VBox>
+
+                              <!-- Household -->
+                              <VBox spacing="8.0" styleClass="card">
+                                 <children>
+                                    <HBox alignment="CENTER_LEFT">
+                                       <children>
+                                          <Label text="HOUSEHOLD" styleClass="section-heading" />
+                                          <Region HBox.hgrow="ALWAYS" />
+                                          <Hyperlink text="Edit" onAction="#openSettings" />
+                                       </children>
+                                    </HBox>
+                                    <Label fx:id="householdSummary" styleClass="big-text" wrapText="true" />
+                                    <Label fx:id="householdDetails" styleClass="body-text" wrapText="true" />
+                                 </children>
+                              </VBox>
+
+                              <!-- Big quick-action tiles -->
+                              <Label text="QUICK ACTIONS" styleClass="section-heading">
+                                 <VBox.margin><Insets top="4.0" /></VBox.margin>
+                              </Label>
+                              <GridPane hgap="12.0" vgap="12.0">
+                                 <columnConstraints>
+                                    <ColumnConstraints percentWidth="50.0" />
+                                    <ColumnConstraints percentWidth="50.0" />
+                                 </columnConstraints>
+                                 <children>
+                                    <Button text="Find Shelters" onAction="#openShelters" styleClass="tile"
+                                            maxWidth="Infinity" mnemonicParsing="false"
+                                            GridPane.columnIndex="0" GridPane.rowIndex="0">
+                                       <graphic>
+                                          <SVGPath styleClass="icon"
+                                                   content="M 0 17 L 18 3 L 36 17 M 5 13 V 33 H 31 V 13 M 14 33 V 23 H 22 V 33" />
+                                       </graphic>
+                                    </Button>
+                                    <Button text="Shelter Map" onAction="#openMap" styleClass="tile"
+                                            maxWidth="Infinity" mnemonicParsing="false"
+                                            GridPane.columnIndex="1" GridPane.rowIndex="0">
+                                       <graphic>
+                                          <SVGPath styleClass="icon"
+                                                   content="M 16 33 C 16 33 3 20 3 12 A 13 13 0 0 1 29 12 C 29 20 16 33 16 33 Z M 16 7 A 5 5 0 1 1 16 17 A 5 5 0 1 1 16 7" />
+                                       </graphic>
+                                    </Button>
+                                    <Button text="My Requests" onAction="#openMyRequests" styleClass="tile"
+                                            maxWidth="Infinity" mnemonicParsing="false"
+                                            GridPane.columnIndex="0" GridPane.rowIndex="1">
+                                       <graphic>
+                                          <SVGPath styleClass="icon"
+                                                   content="M 11 5 H 3 V 34 H 31 V 5 H 23 M 11 7 V 5 A 6 4 0 0 1 23 5 V 7 Z M 8 14 H 26 M 8 21 H 26 M 8 28 H 21" />
+                                       </graphic>
+                                    </Button>
+                                    <Button text="Settings" onAction="#openSettings" styleClass="tile"
+                                            maxWidth="Infinity" mnemonicParsing="false"
+                                            GridPane.columnIndex="1" GridPane.rowIndex="1">
+                                       <graphic>
+                                          <SVGPath styleClass="icon"
+                                                   content="M 12.0 0.8 L 18.8 0.8 L 19.7 5.1 L 23.1 6.8 L 27.3 5.1 L 30.8 11.0 L 27.3 14.4 L 27.3 17.8 L 30.8 21.2 L 27.3 27.2 L 23.1 25.5 L 19.7 27.2 L 18.8 31.4 L 12.0 31.4 L 11.2 27.2 L 7.8 25.5 L 3.5 27.2 L 0.2 21.2 L 3.5 17.8 L 3.5 14.4 L 0.2 11.0 L 3.5 5.1 L 7.8 6.8 L 11.2 5.1 Z M 21.4 16.1 A 6.0 6.0 0 1 1 9.4 16.1 A 6.0 6.0 0 1 1 21.4 16.1" />
+                                       </graphic>
+                                    </Button>
+                                 </children>
+                              </GridPane>
+
+                              <!-- Emergency reminder, same wording as the welcome screen -->
+                              <HBox alignment="CENTER" spacing="5.0">
+                                 <VBox.margin><Insets top="8.0" /></VBox.margin>
+                                 <children>
+                                    <Label text="In immediate danger?" styleClass="emergency-text" />
+                                    <Label text="CALL 911" styleClass="emergency-strong" />
+                                 </children>
+                              </HBox>
+
+                           </children>
+                        </VBox>
+                     </children>
+                  </VBox>
+               </content>
+            </ScrollPane>
+         </center>
+      </BorderPane>
+   </children>
+</StackPane>

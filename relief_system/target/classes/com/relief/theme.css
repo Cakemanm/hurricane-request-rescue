@@ -1,0 +1,446 @@
+/* =====================================================================
+   Relief Request: dark theme shared by signup, home, settings and menu
+   Colors match login.fxml / browseshelters.fxml / expand-request.fxml.
+
+   Root classes
+     .app-page     dark pages (signup, home, settings)
+     .menu-drawer  navy side menu
+   ===================================================================== */
+
+.app-page {
+    -fx-background-color: #1b2021;
+    -fx-font-family: "Arial";
+}
+
+/* ---------- Top bars ---------- */
+.back-bar {
+    -fx-background-color: #181a1b;
+    -fx-background-radius: 0;
+    -fx-border-color: transparent transparent #484b4c transparent;
+    -fx-border-width: 0 0 1 0;
+    -fx-text-fill: #8eb5d9;
+    -fx-font-size: 13px;
+    -fx-padding: 0 8;
+    -fx-cursor: hand;
+}
+.back-bar:hover {
+    -fx-background-color: #202425;
+}
+
+.top-bar {
+    -fx-background-color: #181a1b;
+    -fx-border-color: transparent transparent #484b4c transparent;
+    -fx-border-width: 0 0 1 0;
+}
+.top-bar-title {
+    -fx-text-fill: #cac9c4;
+    -fx-font-size: 18px;
+    -fx-font-weight: bold;
+}
+/* Square icon buttons in the top bar (menu, settings) */
+.icon-button {
+    -fx-background-color: transparent;
+    -fx-background-radius: 8;
+    -fx-padding: 8;
+    -fx-cursor: hand;
+}
+.icon-button:hover {
+    -fx-background-color: #2a2f30;
+}
+.icon-button .icon {
+    -fx-fill: transparent;
+    -fx-stroke: #8db5da;
+    -fx-stroke-width: 2.2;
+    -fx-stroke-line-cap: round;
+    -fx-stroke-line-join: round;
+}
+
+/* ---------- Scrolling area ---------- */
+.app-page .scroll-pane,
+.app-page .scroll-pane > .viewport {
+    -fx-background-color: #1b2021;
+    -fx-background: #1b2021;
+    -fx-background-insets: 0;
+    -fx-padding: 0;
+}
+.app-page .scroll-bar:vertical {
+    -fx-background-color: transparent;
+}
+.app-page .scroll-bar .thumb {
+    -fx-background-color: #484c4d;
+    -fx-background-radius: 4;
+}
+.app-page .scroll-bar .increment-button,
+.app-page .scroll-bar .decrement-button {
+    -fx-padding: 0;
+}
+.app-page .scroll-bar .increment-arrow,
+.app-page .scroll-bar .decrement-arrow {
+    -fx-shape: " ";
+    -fx-padding: 0;
+}
+
+/* ---------- Headings and text ---------- */
+.title {
+    -fx-text-fill: #cac9c4;
+    -fx-font-size: 32px;
+    -fx-font-weight: bold;
+}
+.subtitle {
+    -fx-text-fill: #8db5da;
+    -fx-font-size: 18px;
+    -fx-font-weight: bold;
+}
+.section-heading {
+    -fx-text-fill: #87919d;
+    -fx-font-size: 12px;
+    -fx-font-weight: bold;
+}
+.hint {
+    -fx-text-fill: #87919d;
+    -fx-font-size: 12px;
+}
+.field-label {
+    -fx-text-fill: #c5c5bf;
+    -fx-font-size: 12px;
+}
+.body-text {
+    -fx-text-fill: #cac9c4;
+    -fx-font-size: 14px;
+}
+.big-text {
+    -fx-text-fill: #cac9c4;
+    -fx-font-size: 20px;
+    -fx-font-weight: bold;
+}
+.accent-text {
+    -fx-text-fill: #8db5da;
+    -fx-font-size: 14px;
+    -fx-font-weight: bold;
+}
+.read-only-value {
+    -fx-text-fill: #8db5da;
+    -fx-font-size: 15px;
+    -fx-font-weight: bold;
+}
+.member-label {
+    -fx-text-fill: #cac9c4;
+    -fx-font-size: 14px;
+}
+.error-label {
+    -fx-text-fill: #e44436;
+    -fx-font-size: 13px;
+    -fx-font-weight: bold;
+}
+.success-label {
+    -fx-text-fill: #68b984;
+    -fx-font-size: 13px;
+    -fx-font-weight: bold;
+}
+.app-page .separator .line {
+    -fx-border-color: #2f3536;
+}
+
+/* ---------- Text inputs (same as login) ---------- */
+.app-page .text-field,
+.app-page .text-area {
+    -fx-background-color: #181a1b;
+    -fx-background-radius: 5;
+    -fx-border-color: #484c4d;
+    -fx-border-radius: 5;
+    -fx-text-fill: #eeeeee;
+    -fx-prompt-text-fill: #646b6c;
+    -fx-highlight-fill: #233f70;
+    -fx-highlight-text-fill: white;
+    -fx-font-size: 14px;
+}
+.app-page .text-field {
+    -fx-pref-height: 40;
+    -fx-min-height: 40;
+    -fx-padding: 8 10;
+}
+.app-page .text-area .content {
+    -fx-background-color: #181a1b;
+    -fx-background-radius: 5;
+    -fx-padding: 6 8;
+}
+.app-page .text-field:focused,
+.app-page .text-area:focused {
+    -fx-border-color: #8db5da;
+}
+
+/* ---------- Checkboxes ---------- */
+.app-page .check-box {
+    -fx-text-fill: #c5c5bf;
+    -fx-font-size: 14px;
+    -fx-cursor: hand;
+}
+.app-page .check-box .box {
+    -fx-background-color: #181a1b;
+    -fx-border-color: #484c4d;
+    -fx-background-radius: 3;
+    -fx-border-radius: 3;
+}
+.app-page .check-box:selected .box {
+    -fx-background-color: #233f70;
+    -fx-border-color: #85a5ca;
+}
+.app-page .check-box:selected .mark {
+    -fx-background-color: white;
+}
+.app-page .check-box:focused .box {
+    -fx-border-color: #8db5da;
+}
+
+/* ---------- Panels and cards ---------- */
+.panel {
+    -fx-background-color: #191c1b;
+    -fx-background-radius: 10;
+    -fx-border-color: #2f3536;
+    -fx-border-radius: 10;
+    -fx-padding: 14;
+}
+.card {
+    -fx-background-color: #191c1b;
+    -fx-background-radius: 14;
+    -fx-border-color: #2f3536;
+    -fx-border-radius: 14;
+    -fx-padding: 18;
+}
+
+/* Storm alert on the home page */
+.alert-card {
+    -fx-background-color: #2b1a14;
+    -fx-background-radius: 14;
+    -fx-border-color: #E5702B;
+    -fx-border-width: 1.5;
+    -fx-border-radius: 14;
+    -fx-padding: 18;
+}
+.alert-title {
+    -fx-text-fill: #f3a46b;
+    -fx-font-size: 18px;
+    -fx-font-weight: bold;
+}
+.alert-text {
+    -fx-text-fill: #e8d6cb;
+    -fx-font-size: 14px;
+}
+.calm-card {
+    -fx-background-color: #17221d;
+    -fx-background-radius: 14;
+    -fx-border-color: #35584a;
+    -fx-border-radius: 14;
+    -fx-padding: 14 18;
+}
+.calm-text {
+    -fx-text-fill: #8fc9a5;
+    -fx-font-size: 14px;
+    -fx-font-weight: bold;
+}
+
+/* Status / skill badges */
+.badge {
+    -fx-background-color: #223f70;
+    -fx-background-radius: 10;
+    -fx-border-color: #4269a2;
+    -fx-border-radius: 10;
+    -fx-padding: 4 9;
+    -fx-text-fill: #edf2fc;
+    -fx-font-size: 12px;
+}
+.badge-muted {
+    -fx-background-color: #2a2f30;
+    -fx-border-color: #3d4344;
+    -fx-text-fill: #c5c5bf;
+}
+
+/* A request row on the home page (whole row is clickable) */
+.row-button {
+    -fx-background-color: #1e2324;
+    -fx-background-radius: 8;
+    -fx-border-color: #2f3536;
+    -fx-border-radius: 8;
+    -fx-padding: 10 12;
+    -fx-cursor: hand;
+}
+.row-button:hover {
+    -fx-background-color: #252b2c;
+}
+.row-title {
+    -fx-text-fill: #cac9c4;
+    -fx-font-size: 14px;
+    -fx-font-weight: bold;
+}
+
+/* Big quick-action tiles on the home page */
+.tile {
+    -fx-background-color: #191c1b;
+    -fx-background-radius: 14;
+    -fx-border-color: #2f3536;
+    -fx-border-radius: 14;
+    -fx-text-fill: #cac9c4;
+    -fx-font-size: 15px;
+    -fx-font-weight: bold;
+    -fx-content-display: top;
+    -fx-graphic-text-gap: 10;
+    -fx-padding: 18 8;
+    -fx-cursor: hand;
+}
+.tile:hover {
+    -fx-background-color: #222728;
+    -fx-border-color: #4269a2;
+}
+.tile .icon {
+    -fx-fill: transparent;
+    -fx-stroke: #8db5da;
+    -fx-stroke-width: 2.5;
+    -fx-stroke-line-cap: round;
+    -fx-stroke-line-join: round;
+}
+
+.emergency-text {
+    -fx-text-fill: #B5C7DE;
+    -fx-font-size: 15px;
+}
+.emergency-strong {
+    -fx-text-fill: white;
+    -fx-font-size: 15px;
+    -fx-font-weight: bold;
+    -fx-underline: true;
+}
+
+/* ---------- Buttons ---------- */
+.primary-button {
+    -fx-background-color: #233f70;
+    -fx-background-radius: 5;
+    -fx-border-color: #85a5ca;
+    -fx-border-radius: 5;
+    -fx-text-fill: white;
+    -fx-font-size: 18px;
+    -fx-font-weight: bold;
+    -fx-cursor: hand;
+}
+.primary-button:hover {
+    -fx-background-color: #2b4d86;
+}
+
+.secondary-button {
+    -fx-background-color: transparent;
+    -fx-background-radius: 5;
+    -fx-border-color: #484c4d;
+    -fx-border-radius: 5;
+    -fx-text-fill: #8db5da;
+    -fx-font-size: 13px;
+    -fx-font-weight: bold;
+    -fx-padding: 6 12;
+    -fx-cursor: hand;
+}
+.secondary-button:hover {
+    -fx-background-color: #232829;
+}
+
+.danger-button {
+    -fx-background-color: transparent;
+    -fx-background-radius: 5;
+    -fx-border-color: #7a3a34;
+    -fx-border-radius: 5;
+    -fx-text-fill: #e98b80;
+    -fx-font-size: 15px;
+    -fx-font-weight: bold;
+    -fx-cursor: hand;
+}
+.danger-button:hover {
+    -fx-background-color: #2b1a18;
+}
+
+.app-page .hyperlink {
+    -fx-text-fill: #8db5da;
+    -fx-font-size: 12px;
+    -fx-font-weight: bold;
+    -fx-padding: 0;
+    -fx-border-color: transparent;
+    -fx-underline: true;
+}
+
+/* =====================================================================
+   Side menu (navy, same colors as welcome.fxml / the old menu.fxml)
+   ===================================================================== */
+.menu-drawer {
+    -fx-background-color: #132743;
+    -fx-font-family: "Arial";
+    -fx-effect: dropshadow(gaussian, rgba(0, 0, 0, 0.45), 24, 0.2, 4, 0);
+}
+.menu-close {
+    -fx-background-color: transparent;
+    -fx-text-fill: white;
+    -fx-font-size: 24px;
+    -fx-padding: 0 6;
+    -fx-cursor: hand;
+}
+.menu-close:hover {
+    -fx-text-fill: #B5C7DE;
+}
+.menu-app-name {
+    -fx-text-fill: white;
+    -fx-font-size: 30px;
+    -fx-font-weight: bold;
+}
+.menu-divider {
+    -fx-background-color: #AABBCD;
+    -fx-opacity: 0.6;
+}
+.menu-user-name {
+    -fx-text-fill: white;
+    -fx-font-size: 18px;
+    -fx-font-weight: bold;
+}
+.menu-user-role {
+    -fx-text-fill: #B5C7DE;
+    -fx-font-size: 13px;
+}
+.menu-item {
+    -fx-background-color: transparent;
+    -fx-background-radius: 15;
+    -fx-text-fill: white;
+    -fx-font-size: 19px;
+    -fx-font-weight: bold;
+    -fx-alignment: center-left;
+    -fx-padding: 10 12;
+    -fx-graphic-text-gap: 22;
+    -fx-cursor: hand;
+}
+.menu-item:hover {
+    -fx-background-color: #24395a;
+}
+.menu-item.active {
+    -fx-background-color: #43566D;
+}
+.menu-item:disabled {
+    -fx-opacity: 0.45;
+}
+.menu-item .icon {
+    -fx-fill: transparent;
+    -fx-stroke: white;
+    -fx-stroke-width: 2.6;
+    -fx-stroke-line-join: round;
+    -fx-stroke-line-cap: round;
+}
+.menu-logout {
+    -fx-background-color: transparent;
+    -fx-text-fill: white;
+    -fx-font-size: 18px;
+    -fx-alignment: center-left;
+    -fx-padding: 6 10;
+    -fx-graphic-text-gap: 14;
+    -fx-cursor: hand;
+}
+.menu-logout:hover {
+    -fx-text-fill: #B5C7DE;
+}
+.menu-logout .icon {
+    -fx-fill: transparent;
+    -fx-stroke: white;
+    -fx-stroke-width: 2;
+    -fx-stroke-line-join: round;
+}

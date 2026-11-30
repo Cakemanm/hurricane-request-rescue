@@ -26,32 +26,28 @@ public class MyRequestsController {
         }
         requestContainer.getChildren().clear();
         ArrayList<Request> requests = user.getRequests();
+
+        // Checked before the loop: inside the loop it could never run for an empty list
+        if (requests == null || requests.isEmpty()) {
+            Label message = new Label("You don't have any requests tied to this account.");
+            message.setWrapText(true);
+            message.setStyle("-fx-text-fill: #8eb5d8;");
+            requestContainer.getChildren().add(message);
+            return;
+        }
+
         for (Request request : requests) {
             FXMLLoader loader = new FXMLLoader(
                     getClass().getResource("/com/relief/helper-files/request-card-personal.fxml"));
-            if (requests == null || requests.size() == 0) {
-                Label message = new Label(
-                        "You don't have any requests tied to this account.");
-                message.setWrapText(true);
-                message.setStyle("-fx-text-fill: #8eb5d8;");
-
-                requestContainer.getChildren().add(message);
-                return;
-            }
             VBox card = loader.load();
-
             card.setMinWidth(0);
             card.setMaxWidth(Double.MAX_VALUE);
 
-            requestContainer.getChildren().add(card);
-            try {
-                RequestCardPersonalController requestCard = loader.getController();
-                requestCard.setRequest(request);
-                requestContainer.getChildren().add(card);
-            } catch (Exception e) {
-                e.printStackTrace();
-            }
+            RequestCardPersonalController requestCard = loader.getController();
+            requestCard.setRequest(request);
 
+            // Added once (it used to be added twice, which threw "duplicate children added")
+            requestContainer.getChildren().add(card);
         }
     }
 

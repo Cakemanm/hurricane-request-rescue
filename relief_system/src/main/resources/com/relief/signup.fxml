@@ -4,43 +4,241 @@
 <?import javafx.geometry.Insets?>
 <?import javafx.scene.control.Button?>
 <?import javafx.scene.control.CheckBox?>
-<?import javafx.scene.control.ChoiceBox?>
+<?import javafx.scene.control.Hyperlink?>
+<?import javafx.scene.control.Label?>
+<?import javafx.scene.control.PasswordField?>
+<?import javafx.scene.control.ScrollPane?>
+<?import javafx.scene.control.Separator?>
 <?import javafx.scene.control.TextArea?>
 <?import javafx.scene.control.TextField?>
+<?import javafx.scene.image.Image?>
+<?import javafx.scene.image.ImageView?>
+<?import javafx.scene.layout.FlowPane?>
+<?import javafx.scene.layout.HBox?>
 <?import javafx.scene.layout.VBox?>
-<?import javafx.scene.text.Text?>
 
-<VBox alignment="CENTER" spacing="20.0" xmlns="http://javafx.com/javafx/26" xmlns:fx="http://javafx.com/fxml/1" fx:controller="com.controllers.SignUpController">
-   <children>
-      <Button fx:id="backWelcome" mnemonicParsing="false" onAction="#backWelcome" text="Back" />
-      <Text strokeType="OUTSIDE" strokeWidth="0.0" text="Relief Request" />
-      <Text strokeType="OUTSIDE" strokeWidth="0.0" text="Sign Up" />
-      <Text strokeType="OUTSIDE" strokeWidth="0.0" text="1. Basic Information" />
-      <TextField fx:id="txt_firstName" promptText="First Name" />
-      <TextField fx:id="txt_lastName" promptText="Last Name" />
-      <TextField fx:id="txt_age" promptText="Age" />
-      <TextField fx:id="txt_username" promptText="Username" />
-      <TextField fx:id="txt_password" promptText="Password" />
-      <TextField fx:id="txt_address" promptText="Home Address" />
-      <TextField fx:id="txt_phone_number" promptText="Phone Number" />
-      <Text strokeType="OUTSIDE" strokeWidth="0.0" text="2. Skills" />
-      <ChoiceBox fx:id="choice_skills" prefWidth="150.0" />
-      <Text strokeType="OUTSIDE" strokeWidth="0.0" text="3. Household" />
-      <CheckBox fx:id="check_family" mnemonicParsing="false" text="Add Family" />
-      <TextField fx:id="txt_family_name" promptText="Full Name" />
-      <TextField fx:id="txt_family_age" promptText="Age" />
-      <ChoiceBox fx:id="choice_relationship" prefWidth="150.0" />
-      <TextArea fx:id="txt_family_notes" prefHeight="200.0" prefWidth="219.0" promptText="Notes" />
-      <CheckBox fx:id="check_pet" mnemonicParsing="false" text="Add Pet" />
-      <TextField fx:id="txt_pet_name" promptText="Pet Name" />
-      <TextField fx:id="txt_pet_type" promptText="Pet Type" />
-      <TextArea fx:id="txt_pet_description" prefHeight="200.0" prefWidth="200.0" promptText="Pet Description" />
-      <Button fx:id="signupButton" layoutX="30.0" layoutY="104.0" onAction="#signup" text="Confirm Sign-Up" />
-   </children>
-   <padding>
-      <Insets bottom="20.0" left="20.0" right="20.0" top="20.0" />
-   </padding>
+<VBox styleClass="app-page" minWidth="300.0"
+      xmlns="http://javafx.com/javafx/26" xmlns:fx="http://javafx.com/fxml/1"
+      fx:controller="com.controllers.SignUpController">
    <stylesheets>
-      <URL value="@styles.css" />
+      <URL value="@theme.css" />
    </stylesheets>
+   <children>
+
+      <!-- Fixed back bar, same as the login screen -->
+      <Button fx:id="backWelcome" onAction="#backWelcome" text="&lt; Back" styleClass="back-bar"
+              mnemonicParsing="false" alignment="CENTER_LEFT"
+              maxWidth="Infinity" minHeight="45.0" prefHeight="45.0" />
+
+      <!-- Scrolls so the page still fits when the family/pet sections open -->
+      <ScrollPane fitToWidth="true" hbarPolicy="NEVER" vbarPolicy="AS_NEEDED" VBox.vgrow="ALWAYS">
+         <content>
+            <VBox alignment="TOP_CENTER">
+               <padding>
+                  <Insets top="36.0" right="24.0" bottom="40.0" left="24.0" />
+               </padding>
+               <children>
+
+                  <ImageView fitWidth="76.0" fitHeight="60.0" preserveRatio="true" smooth="true">
+                     <image>
+                        <Image url="@images/relief-logo.png" />
+                     </image>
+                  </ImageView>
+
+                  <Label text="Create an Account" styleClass="title">
+                     <VBox.margin><Insets top="6.0" /></VBox.margin>
+                  </Label>
+                  <Label text="Sign up to request help or&#10;volunteer in your area." styleClass="subtitle"
+                         alignment="CENTER" textAlignment="CENTER" wrapText="true" maxWidth="320.0">
+                     <VBox.margin><Insets top="8.0" /></VBox.margin>
+                  </Label>
+
+                  <!-- Form column -->
+                  <VBox spacing="14.0" maxWidth="420.0" fillWidth="true">
+                     <VBox.margin><Insets top="28.0" /></VBox.margin>
+                     <children>
+
+                        <!-- ===== 1. Basic information ===== -->
+                        <Label text="1. BASIC INFORMATION" styleClass="section-heading" />
+
+                        <HBox spacing="12.0">
+                           <children>
+                              <VBox spacing="6.0" HBox.hgrow="ALWAYS" prefWidth="0.0">
+                                 <children>
+                                    <Label text="First Name" styleClass="field-label" />
+                                    <TextField fx:id="txt_firstName" />
+                                 </children>
+                              </VBox>
+                              <VBox spacing="6.0" HBox.hgrow="ALWAYS" prefWidth="0.0">
+                                 <children>
+                                    <Label text="Last Name" styleClass="field-label" />
+                                    <TextField fx:id="txt_lastName" />
+                                 </children>
+                              </VBox>
+                           </children>
+                        </HBox>
+
+                        <HBox spacing="12.0">
+                           <children>
+                              <VBox spacing="6.0" minWidth="90.0" prefWidth="90.0">
+                                 <children>
+                                    <Label text="Age" styleClass="field-label" />
+                                    <TextField fx:id="txt_age" />
+                                 </children>
+                              </VBox>
+                              <VBox spacing="6.0" HBox.hgrow="ALWAYS">
+                                 <children>
+                                    <Label text="Phone Number" styleClass="field-label" />
+                                    <TextField fx:id="txt_phone_number" promptText="843-555-0101" />
+                                 </children>
+                              </VBox>
+                           </children>
+                        </HBox>
+
+                        <VBox spacing="6.0">
+                           <children>
+                              <Label text="Username" styleClass="field-label" />
+                              <TextField fx:id="txt_username" />
+                           </children>
+                        </VBox>
+
+                        <VBox spacing="6.0">
+                           <children>
+                              <Label text="Password" styleClass="field-label" />
+                              <PasswordField fx:id="txt_password" />
+                           </children>
+                        </VBox>
+
+                        <!-- Address is split so it maps straight onto com.location.Address -->
+                        <VBox spacing="6.0">
+                           <children>
+                              <Label text="Street Address" styleClass="field-label" />
+                              <TextField fx:id="txt_street" promptText="68 Calhoun Street" />
+                           </children>
+                        </VBox>
+
+                        <HBox spacing="12.0">
+                           <children>
+                              <VBox spacing="6.0" HBox.hgrow="ALWAYS">
+                                 <children>
+                                    <Label text="City" styleClass="field-label" />
+                                    <TextField fx:id="txt_city" promptText="Charleston" />
+                                 </children>
+                              </VBox>
+                              <VBox spacing="6.0" minWidth="70.0" prefWidth="70.0">
+                                 <children>
+                                    <Label text="State" styleClass="field-label" />
+                                    <TextField fx:id="txt_state" promptText="SC" />
+                                 </children>
+                              </VBox>
+                              <VBox spacing="6.0" minWidth="90.0" prefWidth="90.0">
+                                 <children>
+                                    <Label text="ZIP" styleClass="field-label" />
+                                    <TextField fx:id="txt_zip" promptText="29401" />
+                                 </children>
+                              </VBox>
+                           </children>
+                        </HBox>
+
+                        <Separator>
+                           <VBox.margin><Insets top="8.0" bottom="4.0" /></VBox.margin>
+                        </Separator>
+
+                        <!-- ===== 2. Skills (checkboxes added in SignUpController.initialize) ===== -->
+                        <VBox spacing="4.0">
+                           <children>
+                              <Label text="2. VOLUNTEER SKILLS" styleClass="section-heading" />
+                              <Label text="Optional. Check any you can help with." styleClass="hint" />
+                           </children>
+                        </VBox>
+                        <FlowPane fx:id="skillsPane" hgap="18.0" vgap="10.0" prefWrapLength="420.0" />
+
+                        <Separator>
+                           <VBox.margin><Insets top="8.0" bottom="4.0" /></VBox.margin>
+                        </Separator>
+
+                        <!-- ===== 3. Household ===== -->
+                        <Label text="3. HOUSEHOLD" styleClass="section-heading" />
+
+                        <CheckBox fx:id="check_family" mnemonicParsing="false" text="Family members live with me" />
+                        <!-- Shown only when check_family is selected (bound in SignUpController.initialize) -->
+                        <VBox fx:id="familyBox" spacing="10.0" styleClass="panel">
+                           <children>
+                              <HBox spacing="10.0" alignment="BOTTOM_LEFT">
+                                 <children>
+                                    <VBox spacing="6.0" HBox.hgrow="ALWAYS">
+                                       <children>
+                                          <Label text="Full Name" styleClass="field-label" />
+                                          <TextField fx:id="txt_family_name" />
+                                       </children>
+                                    </VBox>
+                                    <VBox spacing="6.0" minWidth="70.0" prefWidth="70.0">
+                                       <children>
+                                          <Label text="Age" styleClass="field-label" />
+                                          <TextField fx:id="txt_family_age" />
+                                       </children>
+                                    </VBox>
+                                 </children>
+                              </HBox>
+                              <Button mnemonicParsing="false" onAction="#addFamilyMember" text="+ Add Member"
+                                      styleClass="secondary-button" />
+                              <!-- Members added so far; filled in by refreshFamilyList() -->
+                              <VBox fx:id="familyList" spacing="6.0" />
+                           </children>
+                        </VBox>
+
+                        <CheckBox fx:id="check_pet" mnemonicParsing="false" text="I have a pet" />
+                        <!-- Shown only when check_pet is selected (bound in SignUpController.initialize) -->
+                        <VBox fx:id="petBox" spacing="10.0" styleClass="panel">
+                           <children>
+                              <HBox spacing="10.0">
+                                 <children>
+                                    <VBox spacing="6.0" HBox.hgrow="ALWAYS" prefWidth="0.0">
+                                       <children>
+                                          <Label text="Pet Name" styleClass="field-label" />
+                                          <TextField fx:id="txt_pet_name" promptText="Buddy" />
+                                       </children>
+                                    </VBox>
+                                    <VBox spacing="6.0" HBox.hgrow="ALWAYS" prefWidth="0.0">
+                                       <children>
+                                          <Label text="Pet Type" styleClass="field-label" />
+                                          <TextField fx:id="txt_pet_type" promptText="Dog" />
+                                       </children>
+                                    </VBox>
+                                 </children>
+                              </HBox>
+                              <VBox spacing="6.0">
+                                 <children>
+                                    <Label text="Description" styleClass="field-label" />
+                                    <TextArea fx:id="txt_pet_description" prefHeight="90.0" wrapText="true"
+                                              promptText="Size, temperament, medical needs..." />
+                                 </children>
+                              </VBox>
+                           </children>
+                        </VBox>
+
+                        <!-- Hidden until there is something wrong with the form -->
+                        <Label fx:id="errorLabel" styleClass="error-label" managed="false" visible="false"
+                               wrapText="true" maxWidth="Infinity" />
+
+                        <Button fx:id="signupButton" onAction="#signup" text="Create Account" styleClass="primary-button"
+                                defaultButton="true" mnemonicParsing="false"
+                                maxWidth="Infinity" minHeight="44.0" prefHeight="44.0">
+                           <VBox.margin><Insets top="10.0" /></VBox.margin>
+                        </Button>
+
+                        <HBox alignment="CENTER" spacing="6.0">
+                           <children>
+                              <Label text="Already have an account?" styleClass="hint" />
+                              <Hyperlink text="Log in" onAction="#goToLogin" />
+                           </children>
+                        </HBox>
+
+                     </children>
+                  </VBox>
+               </children>
+            </VBox>
+         </content>
+      </ScrollPane>
+   </children>
 </VBox>
