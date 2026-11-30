@@ -128,8 +128,39 @@ public class ShelterList {
 
 
     /**
+     * Finds the shelters that can take a group if all parameters are met.
+     * Does no map lookups, so it is instant and safe to call on the UI thread.
+     * @param groupSize how many people need space
+     * @param needMedicalStaff whether the group needs medical staff
+     * @param hasPet whether the group has a pet
+     * @param limitedMobility whether the group needs disability access
+     * @return the shelters that meet every need (unsorted), or null if groupSize is not positive
+     */
+    public ArrayList<Shelter> filterShelters(int groupSize, boolean needMedicalStaff, boolean hasPet, boolean limitedMobility){
+        if(groupSize <= 0)
+            return null;
+        ArrayList<Shelter> matches = new ArrayList<>();
+        for(Shelter shelter : shelters){
+            if(groupSize > shelter.getCapacity() - shelter.getOccupancy())
+                continue;
+            boolean hasMedics = shelter.hasType(ShelterType.MEDICAL_STAFF);
+            boolean petFriendly = shelter.hasType(ShelterType.PET_FRIENDLY);
+            boolean accessible = shelter.hasType(ShelterType.DISABILITY_ACCESSIBLE);
+            if(needMedicalStaff && !hasMedics)
+                continue;
+            if(hasPet && (!petFriendly || shelter.getAvailablePetSpaces() < 1))
+                continue;
+            if(limitedMobility && !accessible)
+                continue;
+            matches.add(shelter);
+        }
+        return matches;
+    }
+
+    /**
      * Finds the shelters that can take a group if all parameters are met
-     * and lists shelters in order of closest to farthest away from the user searching
+     * and lists shelters in order of closest to farthest away from the user searching.
+     * Makes map web requests: call it from a background thread in the UI.
      * @param groupSize how many people need space
      * @param needMedicalStaff whether the group needs medical space
      * @param hasPet whether the group has a pet
@@ -137,32 +168,9 @@ public class ShelterList {
      * @return the shelters that meet every need
      */
     public ArrayList<Shelter> findShelters(User searcher, int groupSize, boolean needMedicalStaff, boolean hasPet, boolean limitedMobility){
-        ArrayList<Shelter> sheltersTemp = new ArrayList<>();
-        if(groupSize <= 0)
+        ArrayList<Shelter> sheltersTemp = filterShelters(groupSize, needMedicalStaff, hasPet, limitedMobility);
+        if(sheltersTemp == null)
             return null;
-        for(Shelter shelter : shelters){
-            if(groupSize > shelter.getCapacity() - shelter.getOccupancy())
-                continue;
-            boolean hasMedics = false;
-            boolean petFriendly = false;
-            boolean accessible = false;
-            for(ShelterType type : shelter.getShelterTypes()){
-                if(type == ShelterType.MEDICAL_STAFF)
-                    hasMedics = true;
-                if(type == ShelterType.PET_FRIENDLY)
-                    petFriendly = true;
-                if(type == ShelterType.DISABILITY_ACCESSIBLE)
-                    accessible = true;
-            }
-            if(needMedicalStaff && !hasMedics)
-                continue;
-            if(hasPet && (!petFriendly || shelter.getAvailablePetSpaces() < 1))
-                continue;
-            if(limitedMobility && !accessible)
-                continue;
-
-            sheltersTemp.add(shelter);
-        }
 
         ArrayList<Shelter> shelterMatches = new ArrayList<>();
         int e = sheltersTemp.size();

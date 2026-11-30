@@ -1,52 +1,207 @@
 package com.controllers;
 
 import java.io.IOException;
+import java.util.ArrayList;
 
 import javafx.event.ActionEvent;
 import javafx.fxml.FXML;
+import javafx.scene.control.CheckBox;
+import javafx.scene.control.Label;
+import javafx.scene.control.PasswordField;
+import javafx.scene.control.TextArea;
 import javafx.scene.control.TextField;
+import javafx.scene.layout.FlowPane;
+import javafx.scene.layout.VBox;
 
+import com.location.Address;
+import com.model.FamilyMember;
+import com.model.ReliefFacade;
+import com.model.Skill;
+import com.model.User;
 import com.relief.App;
-import com.model.*;
 
 public class SignUpController {
 
+    // Basic info
+    @FXML private TextField txt_firstName;
+    @FXML private TextField txt_lastName;
+    @FXML private TextField txt_age;
+    @FXML private TextField txt_username;
+    @FXML private PasswordField txt_password;
+    @FXML private TextField txt_phone_number;
+
+    // Address (matches com.location.Address)
+    @FXML private TextField txt_street;
+    @FXML private TextField txt_city;
+    @FXML private TextField txt_state;
+    @FXML private TextField txt_zip;
+
+    // Skills: a checkbox per Skill is added here in initialize()
+    @FXML private FlowPane skillsPane;
+
+    // Family info
+    @FXML private CheckBox check_family;
+    @FXML private VBox familyBox;
+    @FXML private TextField txt_family_name;
+    @FXML private TextField txt_family_age;
+    @FXML private VBox familyList;
+
+    // Pet info
+    @FXML private CheckBox check_pet;
+    @FXML private VBox petBox;
+    @FXML private TextField txt_pet_name;
+    @FXML private TextField txt_pet_type;
+    @FXML private TextArea txt_pet_description;
+
+    @FXML private Label errorLabel;
+
+    // Handles the "Add Member" list (shared with the Settings page)
+    private FamilyListEditor familyEditor;
+
+    // Called automatically after the FXML fields are injected
     @FXML
-    private void switchToHome(ActionEvent event) throws IOException {
-        App.setRoot("home");
+    private void initialize() {
+        // visible = draw it or not
+        // managed = whether it takes up space in the layout
+        // Binding both makes the section disappear completely (no blank gap) when unchecked
+        familyBox.visibleProperty().bind(check_family.selectedProperty());
+        familyBox.managedProperty().bind(check_family.selectedProperty());
+
+        petBox.visibleProperty().bind(check_pet.selectedProperty());
+        petBox.managedProperty().bind(check_pet.selectedProperty());
+
+        // One checkbox per skill, so a volunteer can pick more than one
+        FormHelper.addSkillCheckboxes(skillsPane, null);
+
+        familyEditor = new FamilyListEditor(familyList, txt_family_name, txt_family_age, this::showError);
     }
-
-    @FXML
-    private TextField txt_firstName;
-
-    @FXML
-    private TextField txt_lastName;
-
-    @FXML
-    private TextField txt_username;
-
-    @FXML
-    private TextField txt_password;
 
     @FXML
     void backWelcome(ActionEvent event) throws IOException {
         App.setRoot("welcome");
     }
 
-    @FXML 
+    // "Already have an account? Log in" link
+    @FXML
+    void goToLogin(ActionEvent event) throws IOException {
+        App.setRoot("login");
+    }
+
+    @FXML
+    void addFamilyMember(ActionEvent event) {
+        hideError();
+        familyEditor.addFromFields();
+    }
+
+    @FXML
     void signup(ActionEvent event) throws IOException {
-        String firstName = txt_firstName.getText();
-        String lastName = txt_lastName.getText();
-        String userName = txt_username.getText();
+        hideError();
+
+        String firstName = txt_firstName.getText().trim();
+        String lastName = txt_lastName.getText().trim();
+        String username = txt_username.getText().trim();
         String password = txt_password.getText();
+        String phone = txt_phone_number.getText().trim();
+        String street = txt_street.getText().trim();
+        String city = txt_city.getText().trim();
+        String state = txt_state.getText().trim().toUpperCase();
+        String zip = txt_zip.getText().trim();
+
+        if (firstName.isEmpty() || lastName.isEmpty() || username.isEmpty() || password.isEmpty()
+                || phone.isEmpty() || street.isEmpty() || city.isEmpty() || state.isEmpty() || zip.isEmpty()) {
+            showError("Please fill in every field in Basic Information.");
+            return;
+        }
+
+        Integer age = FormHelper.parseAge(txt_age.getText());
+        if (age == null) {
+            showError("Enter your age as a whole number.");
+            return;
+        }
+
+        if (!zip.matches("\\d{5}")) {
+            showError("ZIP code should be 5 digits.");
+            return;
+        }
 
         ReliefFacade facade = ReliefFacade.getInstance();
-        User newUser;
+        if (facade.getUser(username) != null) {
+            showError("That username is already taken.");
+            return;
+        }
 
-        // newUser = facade.createAccount(userName, firstName, lastName, null, null, password, null, null, false, 0, null);
-        // System.out.println("New user created: " + newUser.getUsername() + ", " + newUser.getFirstName() + " " + newUser.getLastName());
-        System.out.println(firstName + " " + lastName + ": Valid signup attempt for user: " + userName + " with password: " + password);
+        ArrayList<Skill> skills = FormHelper.selectedSkills(skillsPane);
+
+        // Family: only counted if the box is checked
+        // (hidden fields can still hold text if the user typed, then unchecked)
+        ArrayList<FamilyMember> family = new ArrayList<>();
+        if (check_family.isSelected()) {
+            family = familyEditor.collectMembers();
+            if (family == null) {
+                return; // a typed-in member was invalid; error already shown
+            }
+        }
+
+        // Pet: User only stores hasPet + one description string
+        boolean hasPet = check_pet.isSelected();
+        String petDescription = null;
+        if (hasPet) {
+            petDescription = buildPetDescription();
+            if (petDescription == null) {
+                showError("Tell us your pet's name, type, or a short description.");
+                return;
+            }
+        }
+
+        Address address = new Address(street, city, state, zip);
+
+        // createAccount also logs the new user in, so Home has a current user
+        User newUser = facade.createAccount(username, firstName, lastName, phone, address, password,
+                null, family, skills, hasPet, age, petDescription);
+
+        if (newUser == null) {
+            showError("That username is already taken.");
+            return;
+        }
+
+        System.out.println("New user created: " + newUser.getUsername() + ", household of "
+                + newUser.getHouseholdSize() + (newUser.isVolunteer() ? ", volunteer" : ""));
 
         App.setRoot("home");
+    }
+
+    /**
+     * Combines the pet fields into one string, in the same style as the
+     * existing data ("Dog named Buddy").
+     * @return the description, or null if every pet field is empty
+     */
+    private String buildPetDescription() {
+        String name = txt_pet_name.getText().trim();
+        String type = txt_pet_type.getText().trim();
+        String notes = txt_pet_description.getText().trim();
+
+        if (name.isEmpty() && type.isEmpty() && notes.isEmpty()) {
+            return null;
+        }
+
+        StringBuilder description = new StringBuilder();
+        if (!type.isEmpty()) {
+            description.append(type);
+        }
+        if (!name.isEmpty()) {
+            description.append(description.length() > 0 ? " named " : "").append(name);
+        }
+        if (!notes.isEmpty()) {
+            description.append(description.length() > 0 ? ". " : "").append(notes);
+        }
+        return description.toString();
+    }
+
+    private void showError(String message) {
+        FormHelper.showMessage(errorLabel, message, "error-label");
+    }
+
+    private void hideError() {
+        FormHelper.hideMessage(errorLabel);
     }
 }

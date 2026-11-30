@@ -11,6 +11,8 @@ import java.net.http.HttpRequest;
 import java.net.http.HttpResponse;
 import java.nio.charset.StandardCharsets;
 import java.time.Duration;
+import java.util.Map;
+import java.util.concurrent.ConcurrentHashMap;
 
 /**
  * 
@@ -29,6 +31,12 @@ public class MapTools {
     private final String apiKey = System.getenv("MAP_API_KEY");
     private final HttpClient httpClient;
     private final ObjectMapper objectMapper;
+
+    // Results are remembered so the same address or route is only requested once per run.
+    // (Each lookup is a web request, and the routing service limits requests per minute.)
+    // Concurrent maps because lookups run on background threads.
+    private final Map<String, Coordinates> coordinateCache = new ConcurrentHashMap<>();
+    private final Map<String, Double> drivingTimeCache = new ConcurrentHashMap<>();
 
     private MapTools() {
         httpClient = HttpClient.newBuilder()
@@ -54,6 +62,12 @@ public class MapTools {
      */
     public Coordinates getCoordinates(Address address)
             throws IOException, InterruptedException {
+
+        String cacheKey = address.toString().trim().toLowerCase();
+        Coordinates cached = coordinateCache.get(cacheKey);
+        if (cached != null) {
+            return cached;
+        }
 
         checkForApiKey();
 
@@ -95,7 +109,9 @@ public class MapTools {
 
         JsonNode bestResult = findBestResult(features);
 
-        return readCoordinates(bestResult);
+        Coordinates coordinates = readCoordinates(bestResult);
+        coordinateCache.put(cacheKey, coordinates);
+        return coordinates;
     }
 
     /**
@@ -214,9 +230,17 @@ public class MapTools {
     public double getDrivingTime(Coordinates start, Coordinates end)
             throws IOException, InterruptedException {
 
+        String cacheKey = start + " -> " + end;
+        Double cached = drivingTimeCache.get(cacheKey);
+        if (cached != null) {
+            return cached;
+        }
+
         JsonNode route = getRoute(start, end);
 
-        return route.path("summary").path("duration").asDouble();
+        double seconds = route.path("summary").path("duration").asDouble();
+        drivingTimeCache.put(cacheKey, seconds);
+        return seconds;
     }
 
     /**

@@ -1,211 +1,221 @@
 package com.controllers;
 
-import java.io.IOException;
-
 import java.util.ArrayList;
-import com.location.*;
+import java.util.List;
+import java.io.IOException;
+import javafx.event.ActionEvent;
+
+import com.fasterxml.jackson.databind.ObjectMapper;
+import com.fasterxml.jackson.databind.node.ArrayNode;
+import com.fasterxml.jackson.databind.node.ObjectNode;
+import com.location.Address;
+import com.location.Coordinates;
+import com.location.DrivingRoute;
+import com.location.MapTools;
+import com.model.ReliefFacade;
+import com.model.Shelter;
+import com.model.ShelterList;
+import com.model.User;
 import com.relief.App;
 
-import javafx.animation.PauseTransition;
 import javafx.concurrent.Task;
 import javafx.concurrent.Worker;
 import javafx.fxml.FXML;
+import javafx.scene.control.Label;
 import javafx.scene.web.WebView;
-import javafx.util.Duration;
-import javafx.event.ActionEvent;
+import netscape.javascript.JSObject;
 
 public class MapController {
 
-    @FXML
-    private WebView webView;
-    private MapLocation[] locationsToShow;
-    private ArrayList<Coordinates> routePointsToShow;
+    @FXML private WebView webView;
+    @FXML private Label closestShelterLabel;
+
+    private final ObjectMapper mapper = new ObjectMapper();
+
+    private List<Shelter> shelters = new ArrayList<>();
+
+    // Prevents an older request from replacing a newer route.
+    private int routeRequestId = 0;
 
     @FXML
     private void initialize() {
-        webView.getEngine().getLoadWorker().stateProperty().addListener(
-                (observable, oldState, newState) -> {
-                    if (newState == Worker.State.SUCCEEDED) {
-                        PauseTransition pause =
-                                new PauseTransition(Duration.millis(250));
+        webView.getEngine().getLoadWorker().stateProperty()
+            .addListener((observable, oldState, newState) -> {
+                if (newState == Worker.State.SUCCEEDED) {
+                    JSObject window = (JSObject)
+                        webView.getEngine().executeScript("window");
 
-                        pause.setOnFinished(event -> {
-                            showLocationsOnMap();
-                            drawRouteOnMap();
-                        });
+                    window.setMember("javaController", this);
 
-                        pause.play();
-                    }
+                    // Keep the callback object reachable while the page is open.
+                    webView.getProperties().put("mapController", this);
+
+                    loadShelters();
+                } else if (newState == Worker.State.FAILED) {
+                    closestShelterLabel.setText("Could not load the map.");
                 }
+            });
+
+        webView.getEngine().load(
+            App.class.getResource("map.html").toExternalForm()
         );
     }
 
-    /**
-     * Shows a single address on the map
-     * @param address The address to show
-     */
-    public void showAddressOnMap(Address address) {
-        showAddressesOnMap(new Address[]{address});
-    }
+    private void loadShelters() {
+        closestShelterLabel.setText("Loading shelters...");
 
-    /**
-     * Shows an array of addresses on points on a map
-     * @param addresses The array of addresses to show
-     */
-    public void showAddressesOnMap(Address[] addresses) {
-        if (addresses == null || addresses.length == 0) {
-            throw new IllegalArgumentException(
-                    "You must provide at least one address."
-            );
-        }
-
-        Task<MapLocation[]> task = new Task<>() {
+        Task<ArrayNode> task = new Task<>() {
             @Override
-            protected MapLocation[] call() throws Exception {
-                MapLocation[] locations = new MapLocation[addresses.length];
+            protected ArrayNode call() throws Exception {
+                List<Shelter> loaded = new ArrayList<>(
+                    ShelterList.getInstance().getShelters()
+                );
 
-                for (int i = 0; i < addresses.length; i++) {
+                ArrayNode locations = mapper.createArrayNode();
+
+                for (int i = 0; i < loaded.size(); i++) {
+                    Shelter shelter = loaded.get(i);
+
                     Coordinates coordinates = MapTools.getInstance()
-                            .getCoordinates(addresses[i]);
+                        .getCoordinates(shelter.getAddress());
 
-                    locations[i] = new MapLocation(
-                            addresses[i],
-                            coordinates
+                    ObjectNode location = locations.addObject();
+
+                    location.put("index", i);
+                    location.put("name", shelter.getName());
+                    location.put(
+                        "address", shelter.getAddress().toString()
+                    );
+                    location.put(
+                        "latitude", coordinates.getLatitude()
+                    );
+                    location.put(
+                        "longitude", coordinates.getLongitude()
                     );
                 }
 
+                shelters = loaded;
                 return locations;
             }
         };
 
         task.setOnSucceeded(event -> {
-            locationsToShow = task.getValue();
-            loadMapPage();
+            webView.getEngine().executeScript(
+                "window.showLocations(" + task.getValue() + ");"
+            );
+
+            closestShelterLabel.setText(
+                shelters.isEmpty()
+                    ? "No shelters found."
+                    : "Click a shelter to show a driving route."
+            );
         });
 
         task.setOnFailed(event -> {
+            closestShelterLabel.setText("Could not load shelters.");
             task.getException().printStackTrace();
         });
 
-        Thread backgroundThread = new Thread(task);
-        backgroundThread.setDaemon(true);
-        backgroundThread.start();
+        startTask(task);
     }
 
-    private void loadMapPage() {
-        String mapPage = MapController.class
-                .getResource("map.html")
-                .toExternalForm();
-
-        webView.getEngine().load(mapPage);
-    }
-
-    private void showLocationsOnMap() {
-        if (locationsToShow == null) {
+    // Must be public so JavaScript can call it.
+    public void routeToShelter(int index) {
+        if (index < 0 || index >= shelters.size()) {
             return;
         }
 
-        StringBuilder javascript = new StringBuilder(
-                "window.showLocations(["
-        );
+        User user = ReliefFacade.getInstance().getCurrentUser();
 
-        for (int i = 0; i < locationsToShow.length; i++) {
-            MapLocation location = locationsToShow[i];
-
-            double latitude = location.getCoordinates().getLatitude();
-            double longitude = location.getCoordinates().getLongitude();
-            String address = location.getAddress().toString();
-
-            javascript.append("{")
-                    .append("latitude: ")
-                    .append(latitude)
-                    .append(", longitude: ")
-                    .append(longitude)
-                    .append(", address: ")
-                    .append(makeJavaScriptString(address))
-                    .append("}");
-
-            if (i < locationsToShow.length - 1) {
-                javascript.append(",");
-            }
+        if (user == null || user.getAddress() == null) {
+            closestShelterLabel.setText(
+                "Sign in with a saved address to get directions."
+            );
+            return;
         }
 
-        javascript.append("]);");
+        Shelter shelter = shelters.get(index);
+        Address startingAddress = user.getAddress();
 
-        webView.getEngine().executeScript(javascript.toString());
-    }
+        int requestId = ++routeRequestId;
 
-    private String makeJavaScriptString(String text) {
-        return "'" + text
-                .replace("\\", "\\\\")
-                .replace("'", "\\'")
-                + "'";
-    }
+        // Remove the previous route while the new one loads.
+        webView.getEngine().executeScript("window.clearRoute();");
 
-    /**
-     * Shows a route line on map from one address to another
-     * @param startingAddress The address the route starts from
-     * @param endingAddress The address the route ends on
-     */
-    public void showRouteOnMap(Address startingAddress, Address endingAddress) {
+        closestShelterLabel.setText(
+            "Finding route to " + shelter.getName() + "..."
+        );
+
         Task<DrivingRoute> task = new Task<>() {
             @Override
             protected DrivingRoute call() throws Exception {
-                return MapTools.getInstance()
-                        .getDrivingRoute(startingAddress, endingAddress);
+                return MapTools.getInstance().getDrivingRoute(
+                    startingAddress,
+                    shelter.getAddress()
+                );
             }
         };
 
         task.setOnSucceeded(event -> {
+            if (requestId != routeRequestId) {
+                return;
+            }
+
             DrivingRoute route = task.getValue();
+            ArrayNode points = mapper.createArrayNode();
 
-            locationsToShow = new MapLocation[]{
-                    route.getStartingLocation(),
-                    route.getEndingLocation()
-            };
+            for (Coordinates point : route.getRoutePoints()) {
+                ArrayNode pair = points.addArray();
+                pair.add(point.getLatitude());
+                pair.add(point.getLongitude());
+            }
 
-            routePointsToShow = route.getRoutePoints();
+            if (points.isEmpty()) {
+                closestShelterLabel.setText(
+                    "No driving route was returned."
+                );
+                return;
+            }
 
-            loadMapPage();
+            Coordinates start = route.getStartingLocation()
+                .getCoordinates();
+
+            webView.getEngine().executeScript(
+                "window.showUserLocation("
+                    + start.getLatitude() + ","
+                    + start.getLongitude() + ");"
+            );
+
+            webView.getEngine().executeScript(
+                "window.showRoute(" + points + ");"
+            );
+
+            closestShelterLabel.setText(
+                "Route from your saved address to " + shelter.getName()
+            );
         });
 
         task.setOnFailed(event -> {
+            if (requestId != routeRequestId) {
+                return;
+            }
+
+            closestShelterLabel.setText(
+                "Could not get a route to " + shelter.getName()
+            );
             task.getException().printStackTrace();
         });
 
-        Thread backgroundThread = new Thread(task);
-        backgroundThread.setDaemon(true);
-        backgroundThread.start();
+        startTask(task);
     }
 
-    private void drawRouteOnMap() {
-        if (routePointsToShow == null) {
-            return;
-        }
-
-        StringBuilder javascript = new StringBuilder(
-                "window.showRoute(["
-        );
-
-        for (int i = 0; i < routePointsToShow.size(); i++) {
-            Coordinates point = routePointsToShow.get(i);
-
-            javascript.append("[")
-                    .append(point.getLatitude())
-                    .append(",")
-                    .append(point.getLongitude())
-                    .append("]");
-
-            if (i < routePointsToShow.size() - 1) {
-                javascript.append(",");
-            }
-        }
-
-        javascript.append("]);");
-
-        webView.getEngine().executeScript(javascript.toString());
+    private void startTask(Task<?> task) {
+        Thread thread = new Thread(task);
+        thread.setDaemon(true);
+        thread.start();
     }
 
+    @FXML
     void backHome(ActionEvent event) throws IOException {
         App.setRoot("home");
     }

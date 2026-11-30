@@ -242,37 +242,41 @@ public class DataLoader extends DataConstants {
     }
 
     /**
-     * Loads the first hurricane record from the configured hurricane JSON
-     * file and appends it to {@link #hurricanes}.
+     * Loads every hurricane record from the configured hurricane JSON file.
      *
-     * <p>The record includes its identifier, name, category, wind speed,
-     * affected ZIP codes, expected conditions, size, and active status.
-     * Any additional hurricane records in the file are ignored.</p>
+     * <p>Each record includes its identifier, name, category, wind speed,
+     * affected ZIP codes, expected conditions, size, and active status.</p>
      *
-     * @return the hurricane list
+     * <p>Each invocation creates a new hurricane list. (Previously only the
+     * first record was read and results were appended to a shared static
+     * list, so calling this twice produced duplicates.)</p>
+     *
+     * @return the hurricanes loaded, possibly incomplete if a record fails to parse
      */
-    public static ArrayList<Hurricane> hurricanes = new ArrayList();
     public static ArrayList<Hurricane> getHurricanes(){
+        ArrayList<Hurricane> hurricanes = new ArrayList<>();
         try{
             BufferedReader reader = getReaderFromFile(HURRICANE_FILE_NAME, HURRICANE_JSON_NAME);
             JSONArray stormArrayJSON = (JSONArray) new JSONParser().parse(reader);
-            JSONObject stormJSON = (JSONObject)stormArrayJSON.get(0);
+            for(int i = 0; i < stormArrayJSON.size(); i++){
+                JSONObject stormJSON = (JSONObject)stormArrayJSON.get(i);
 
-            UUID id = UUID.fromString((String)stormJSON.get(HURRICANE_ID));
-            String name = (String)stormJSON.get(HURRICANE_NAME);
-            int category = Integer.parseInt(stormJSON.get(HURRICANE_CATEGORY).toString());
-            int windSpeed = Integer.parseInt(stormJSON.get(HURRICANE_WIND_SPEED).toString());
+                UUID id = UUID.fromString((String)stormJSON.get(HURRICANE_ID));
+                String name = (String)stormJSON.get(HURRICANE_NAME);
+                int category = Integer.parseInt(stormJSON.get(HURRICANE_CATEGORY).toString());
+                int windSpeed = Integer.parseInt(stormJSON.get(HURRICANE_WIND_SPEED).toString());
 
-            JSONArray areasJSON = (JSONArray)stormJSON.get(HURRICANE_AFFECTED_AREAS);
-            ArrayList<Integer> areas = new ArrayList<>();
-            for(Object zipcode : areasJSON)
-                areas.add(Integer.parseInt(zipcode.toString()));
+                JSONArray areasJSON = (JSONArray)stormJSON.get(HURRICANE_AFFECTED_AREAS);
+                ArrayList<Integer> areas = new ArrayList<>();
+                for(Object zipcode : areasJSON)
+                    areas.add(Integer.parseInt(zipcode.toString()));
 
-            String conditions = (String)stormJSON.get(HURRICANE_EXPECTED_CONDITIONS);
-            double size = Double.parseDouble(stormJSON.get(HURRICANE_SIZE).toString());
-            boolean isActive = (boolean)stormJSON.get(HURRICANE_IS_ACTIVE);
+                String conditions = (String)stormJSON.get(HURRICANE_EXPECTED_CONDITIONS);
+                double size = Double.parseDouble(stormJSON.get(HURRICANE_SIZE).toString());
+                boolean isActive = (boolean)stormJSON.get(HURRICANE_IS_ACTIVE);
 
-            hurricanes.add(new Hurricane(id, name, category, windSpeed, areas, conditions, size, isActive));
+                hurricanes.add(new Hurricane(id, name, category, windSpeed, areas, conditions, size, isActive));
+            }
 
         }   catch (Exception e){
         e.printStackTrace();

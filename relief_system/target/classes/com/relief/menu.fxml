@@ -1,311 +1,171 @@
 <?xml version="1.0" encoding="UTF-8"?>
 
-<?import java.lang.String?>
+<?import java.net.URL?>
 <?import javafx.geometry.Insets?>
-<?import javafx.scene.control.*?>
-<?import javafx.scene.image.*?>
-<?import javafx.scene.layout.*?>
-<?import javafx.scene.shape.*?>
-<?import javafx.scene.text.Text?>
+<?import javafx.scene.control.Button?>
+<?import javafx.scene.control.Label?>
+<?import javafx.scene.image.Image?>
+<?import javafx.scene.image.ImageView?>
+<?import javafx.scene.layout.HBox?>
+<?import javafx.scene.layout.Region?>
+<?import javafx.scene.layout.StackPane?>
+<?import javafx.scene.layout.VBox?>
+<?import javafx.scene.shape.Circle?>
+<?import javafx.scene.shape.SVGPath?>
 
-<AnchorPane prefWidth="381.0"
-            prefHeight="823.0"
-            xmlns="http://javafx.com/javafx/26"
-            xmlns:fx="http://javafx.com/fxml/1"
-            fx:controller="com.controllers.MenuController"
-            style="-fx-background-color: #132743;
-                   -fx-font-family: 'Arial';">
+<!--
+  Side menu. Home slides it in over the page (HomeController.openMenu).
+  Other pages can still open it as a full screen with App.setRoot("menu").
+  Uses a VBox instead of fixed AnchorPane positions so it fits any window height.
+-->
+<VBox styleClass="menu-drawer" prefWidth="320.0" maxWidth="320.0" minWidth="260.0"
+      xmlns="http://javafx.com/javafx/26" xmlns:fx="http://javafx.com/fxml/1"
+      fx:controller="com.controllers.MenuController">
+   <stylesheets>
+      <URL value="@theme.css" />
+   </stylesheets>
+   <padding>
+      <Insets top="12.0" right="16.0" bottom="16.0" left="16.0" />
+   </padding>
+   <children>
 
-    <fx:define>
-        <String fx:id="menuButtonStyle"
-                fx:value="-fx-background-color: transparent;
-                          -fx-text-fill: white;
-                          -fx-font-size: 20px;
-                          -fx-font-weight: bold;
-                          -fx-alignment: center-left;
-                          -fx-padding: 12;
-                          -fx-background-radius: 15;
-                          -fx-cursor: hand;"/>
-    </fx:define>
+      <!-- Close -->
+      <HBox alignment="CENTER_RIGHT">
+         <children>
+            <Button text="X" onAction="#close" styleClass="menu-close" mnemonicParsing="false"
+                    accessibleText="Close menu" />
+         </children>
+      </HBox>
 
-    <children>
-
-        <!-- Close button: add an action when ready -->
-        <Button text="X"
-                mnemonicParsing="false"
-                AnchorPane.topAnchor="18.0"
-                AnchorPane.rightAnchor="15.0"
-                style="-fx-background-color: transparent;
-                       -fx-text-fill: white;
-                       -fx-font-size: 26px;
-                       -fx-padding: 0 4;
-                       -fx-cursor: hand;"/>
-
-        <!-- App logo and title -->
-        <HBox alignment="CENTER_LEFT"
-              spacing="15.0"
-              AnchorPane.topAnchor="66.0"
-              AnchorPane.leftAnchor="18.0"
-              AnchorPane.rightAnchor="18.0">
-
-            <ImageView fitWidth="76.0"
-                       fitHeight="60.0"
-                       preserveRatio="true"
-                       smooth="true">
-                <image>
-                    <Image url="@images/relief-logo.png"/>
-                </image>
+      <!-- Logo and app name -->
+      <HBox alignment="CENTER_LEFT" spacing="12.0">
+         <children>
+            <ImageView fitWidth="64.0" fitHeight="52.0" preserveRatio="true" smooth="true">
+               <image><Image url="@images/relief-logo.png" /></image>
             </ImageView>
+            <Label text="Relief Request" styleClass="menu-app-name" wrapText="true" />
+         </children>
+      </HBox>
 
-            <Label text="Relief Request"
-                   style="-fx-text-fill: white;
-                          -fx-font-size: 36px;
-                          -fx-font-weight: bold;"/>
+      <Region styleClass="menu-divider" minHeight="1.0" prefHeight="1.0" maxHeight="1.0">
+         <VBox.margin><Insets top="18.0" /></VBox.margin>
+      </Region>
 
-        </HBox>
-
-        <!-- Divider above user information -->
-        <Region prefHeight="1.0"
-                minHeight="1.0"
-                maxHeight="1.0"
-                AnchorPane.topAnchor="155.0"
-                AnchorPane.leftAnchor="44.0"
-                AnchorPane.rightAnchor="43.0"
-                style="-fx-background-color: #AABBCD;"/>
-
-        <!-- User information -->
-        <HBox alignment="CENTER_LEFT"
-              spacing="27.0"
-              AnchorPane.topAnchor="176.0"
-              AnchorPane.leftAnchor="22.0"
-              AnchorPane.rightAnchor="22.0">
-
-            <!-- Generic avatar -->
-            <StackPane minWidth="45.0"
-                       prefWidth="45.0"
-                       maxWidth="45.0"
-                       minHeight="45.0"
-                       prefHeight="45.0"
-                       maxHeight="45.0">
-
-                <Circle radius="22.5" fill="#E87924"/>
-
-                <SVGPath content="M 12 1
-                                  A 5 5 0 1 1 12 11
-                                  A 5 5 0 1 1 12 1
-                                  M 2 25
-                                  C 2 13, 22 13, 22 25 Z"
-                         fill="TRANSPARENT"
-                         stroke="#132743"
-                         strokeWidth="2.0"/>
-
+      <!-- Logged-in user -->
+      <HBox alignment="CENTER_LEFT" spacing="16.0">
+         <VBox.margin><Insets top="14.0" bottom="14.0" left="4.0" /></VBox.margin>
+         <children>
+            <StackPane minWidth="45.0" prefWidth="45.0" maxWidth="45.0"
+                       minHeight="45.0" prefHeight="45.0" maxHeight="45.0">
+               <children>
+                  <Circle radius="22.5" fill="#E87924" />
+                  <SVGPath content="M 12 1 A 5 5 0 1 1 12 11 A 5 5 0 1 1 12 1 M 2 25 C 2 13, 22 13, 22 25 Z"
+                           fill="TRANSPARENT" stroke="#132743" strokeWidth="2.0" />
+               </children>
             </StackPane>
+            <VBox spacing="2.0">
+               <children>
+                  <Label fx:id="nameOfUser" text="Name" styleClass="menu-user-name" wrapText="true" />
+                  <Label fx:id="roleOfUser" styleClass="menu-user-role" wrapText="true" />
+               </children>
+            </VBox>
+         </children>
+      </HBox>
 
-            <!-- Keep this as Text for your existing controller -->
-            <Text fx:id="nameOfUser"
-                  text="Text"
-                  fill="WHITE"
-                  style="-fx-font-size: 20px;
-                         -fx-font-weight: bold;"/>
+      <Region styleClass="menu-divider" minHeight="1.0" prefHeight="1.0" maxHeight="1.0" />
 
-        </HBox>
+      <!-- Menu items -->
+      <VBox spacing="4.0">
+         <VBox.margin><Insets top="16.0" /></VBox.margin>
+         <children>
 
-        <!-- Divider below user information -->
-        <Region prefHeight="1.0"
-                minHeight="1.0"
-                maxHeight="1.0"
-                AnchorPane.topAnchor="239.0"
-                AnchorPane.leftAnchor="44.0"
-                AnchorPane.rightAnchor="43.0"
-                style="-fx-background-color: #AABBCD;"/>
-
-        <!-- Menu options -->
-        <VBox spacing="2.0"
-              AnchorPane.topAnchor="276.0"
-              AnchorPane.leftAnchor="22.0"
-              AnchorPane.rightAnchor="27.0">
-
-            <Button text="Home"
-                    onAction="#home"
-                    mnemonicParsing="false"
-                    graphicTextGap="25.0"
-                    minHeight="60.0"
-                    prefHeight="60.0"
-                    maxWidth="Infinity"
-                    style="-fx-background-color: #43566D;
-                           -fx-text-fill: white;
-                           -fx-font-size: 20px;
-                           -fx-font-weight: bold;
-                           -fx-alignment: center-left;
-                           -fx-padding: 12;
-                           -fx-background-radius: 15;
-                           -fx-cursor: hand;">
-
-                <VBox.margin>
-                    <Insets bottom="10.0"/>
-                </VBox.margin>
-
-                <graphic>
-                    <StackPane minWidth="40.0"
-                               prefWidth="40.0"
-                               maxWidth="40.0">
-                        <SVGPath content="M 3 14 L 16 3 L 29 14
-                                          V 32 H 20 V 21 H 12
-                                          V 32 H 3 Z"
-                                 fill="TRANSPARENT"
-                                 stroke="WHITE"
-                                 strokeWidth="3.0"/>
-                    </StackPane>
-                </graphic>
+            <Button fx:id="homeButton" text="Home" onAction="#home" styleClass="menu-item"
+                    maxWidth="Infinity" minHeight="54.0" mnemonicParsing="false">
+               <graphic>
+                  <StackPane minWidth="36.0" prefWidth="36.0" maxWidth="36.0">
+                     <children>
+                        <SVGPath styleClass="icon" content="M 3 14 L 16 3 L 29 14 V 30 H 20 V 20 H 12 V 30 H 3 Z" />
+                     </children>
+                  </StackPane>
+               </graphic>
             </Button>
 
-            <Button text="My Requests"
-                    onAction="#myRequests"
-                    mnemonicParsing="false"
-                    graphicTextGap="25.0"
-                    minHeight="60.0"
-                    prefHeight="60.0"
-                    maxWidth="Infinity"
-                    style="$menuButtonStyle">
-
-                <graphic>
-                    <StackPane minWidth="40.0"
-                               prefWidth="40.0"
-                               maxWidth="40.0">
-                        <SVGPath content="M 11 5 H 3 V 34 H 31 V 5 H 23
-                                          M 11 7 V 5
-                                          A 6 4 0 0 1 23 5
-                                          V 7 Z
-                                          M 8 14 H 26
-                                          M 8 21 H 26
-                                          M 8 28 H 21"
-                                 fill="TRANSPARENT"
-                                 stroke="WHITE"
-                                 strokeWidth="3.0"
-                                 strokeLineJoin="ROUND"/>
-                    </StackPane>
-                </graphic>
+            <Button fx:id="requestsButton" text="My Requests" onAction="#myRequests" styleClass="menu-item"
+                    maxWidth="Infinity" minHeight="54.0" mnemonicParsing="false">
+               <graphic>
+                  <StackPane minWidth="36.0" prefWidth="36.0" maxWidth="36.0">
+                     <children>
+                        <SVGPath styleClass="icon"
+                                 content="M 10 4 H 3 V 31 H 29 V 4 H 22 M 10 6 V 4 A 6 4 0 0 1 22 4 V 6 Z M 8 13 H 24 M 8 19 H 24 M 8 25 H 19" />
+                     </children>
+                  </StackPane>
+               </graphic>
             </Button>
 
-            <Button text="Shelters"
-                    mnemonicParsing="false"
-                    graphicTextGap="25.0"
-                    minHeight="60.0"
-                    prefHeight="60.0"
-                    maxWidth="Infinity"
-                    style="$menuButtonStyle"
-                    onAction="#shelters">
-
-                <graphic>
-                    <StackPane minWidth="40.0"
-                               prefWidth="40.0"
-                               maxWidth="40.0">
-                        <SVGPath content="M 0 17 L 18 3 L 36 17
-                                          M 5 13 V 33 H 31 V 13
-                                          M 14 33 V 23 H 22 V 33
-                                          M 6 11 V 3 H 12"
-                                 fill="TRANSPARENT"
-                                 stroke="WHITE"
-                                 strokeWidth="3.0"/>
-                    </StackPane>
-                </graphic>
+            <Button fx:id="sheltersButton" text="Shelters" onAction="#shelters" styleClass="menu-item"
+                    maxWidth="Infinity" minHeight="54.0" mnemonicParsing="false">
+               <graphic>
+                  <StackPane minWidth="36.0" prefWidth="36.0" maxWidth="36.0">
+                     <children>
+                        <SVGPath styleClass="icon"
+                                 content="M 0 15 L 16 3 L 32 15 M 4 12 V 30 H 28 V 12 M 12 30 V 21 H 20 V 30" />
+                     </children>
+                  </StackPane>
+               </graphic>
             </Button>
 
-            <Button text="Create Request"
-                    mnemonicParsing="false"
-                    graphicTextGap="25.0"
-                    minHeight="60.0"
-                    prefHeight="60.0"
-                    maxWidth="Infinity"
-                    style="$menuButtonStyle">
-
-                <graphic>
-                    <StackPane minWidth="40.0"
-                               prefWidth="40.0"
-                               maxWidth="40.0">
-                        <Circle radius="16.5"
-                                fill="TRANSPARENT"
-                                stroke="WHITE"
-                                strokeWidth="3.0"/>
-
-                        <SVGPath content="M 0 10 H 20 M 10 0 V 20"
-                                 fill="TRANSPARENT"
-                                 stroke="WHITE"
-                                 strokeWidth="3.0"/>
-                    </StackPane>
-                </graphic>
+            <Button fx:id="mapButton" text="Shelter Map" onAction="#map" styleClass="menu-item"
+                    maxWidth="Infinity" minHeight="54.0" mnemonicParsing="false">
+               <graphic>
+                  <StackPane minWidth="36.0" prefWidth="36.0" maxWidth="36.0">
+                     <children>
+                        <SVGPath styleClass="icon"
+                                 content="M 14 30 C 14 30 3 19 3 12 A 11 11 0 0 1 25 12 C 25 19 14 30 14 30 Z M 14 8 A 4 4 0 1 1 14 16 A 4 4 0 1 1 14 8" />
+                     </children>
+                  </StackPane>
+               </graphic>
             </Button>
 
-            <Button text="Settings"
-                    mnemonicParsing="false"
-                    graphicTextGap="25.0"
-                    minHeight="60.0"
-                    prefHeight="60.0"
-                    maxWidth="Infinity"
-                    style="$menuButtonStyle">
-
-                <graphic>
-                    <StackPane minWidth="40.0"
-                               prefWidth="40.0"
-                               maxWidth="40.0">
-                        <SVGPath content="M 13 1 L 21 1 L 22 6
-                                          L 26 8 L 31 6 L 35 13
-                                          L 31 17 L 31 21 L 35 25
-                                          L 31 32 L 26 30 L 22 32
-                                          L 21 37 L 13 37 L 12 32
-                                          L 8 30 L 3 32 L -1 25
-                                          L 3 21 L 3 17 L -1 13
-                                          L 3 6 L 8 8 L 12 6 Z"
-                                 fill="TRANSPARENT"
-                                 stroke="WHITE"
-                                 strokeWidth="3.0"
-                                 strokeLineJoin="ROUND"/>
-
-                        <Circle radius="7.0"
-                                fill="TRANSPARENT"
-                                stroke="WHITE"
-                                strokeWidth="3.0"/>
-                    </StackPane>
-                </graphic>
+            <!-- TODO: enable once a create-request.fxml page exists (see MenuController.createRequest) -->
+            <Button fx:id="createRequestButton" text="Create Request" onAction="#createRequest" styleClass="menu-item"
+                    maxWidth="Infinity" minHeight="54.0" mnemonicParsing="false" disable="true">
+               <graphic>
+                  <StackPane minWidth="36.0" prefWidth="36.0" maxWidth="36.0">
+                     <children>
+                        <Circle styleClass="icon" radius="14.0" />
+                        <SVGPath styleClass="icon" content="M 0 8 H 16 M 8 0 V 16" />
+                     </children>
+                  </StackPane>
+               </graphic>
             </Button>
 
-        </VBox>
-
-        <!-- Footer -->
-        <VBox spacing="12.0"
-              AnchorPane.leftAnchor="44.0"
-              AnchorPane.rightAnchor="43.0"
-              AnchorPane.bottomAnchor="13.0">
-
-            <Region minHeight="1.0"
-                    prefHeight="1.0"
-                    maxHeight="1.0"
-                    style="-fx-background-color: #AABBCD;"/>
-
-            <Button text="Log Out"
-                    onAction="#logout"
-                    mnemonicParsing="false"
-                    graphicTextGap="14.0"
-                    maxWidth="Infinity"
-                    style="-fx-background-color: transparent;
-                           -fx-text-fill: white;
-                           -fx-font-size: 20px;
-                           -fx-alignment: center-left;
-                           -fx-padding: 3 10;
-                           -fx-cursor: hand;">
-
-                <graphic>
-                    <SVGPath content="M 9 1 H 1 V 17 H 9
-                                      M 6 9 H 16
-                                      M 12 5 L 16 9 L 12 13"
-                             fill="TRANSPARENT"
-                             stroke="WHITE"
-                             strokeWidth="2.0"
-                             strokeLineJoin="ROUND"/>
-                </graphic>
+            <Button fx:id="settingsButton" text="Settings" onAction="#settings" styleClass="menu-item"
+                    maxWidth="Infinity" minHeight="54.0" mnemonicParsing="false">
+               <graphic>
+                  <StackPane minWidth="36.0" prefWidth="36.0" maxWidth="36.0">
+                     <children>
+                        <SVGPath styleClass="icon"
+                                 content="M 12.0 0.8 L 18.8 0.8 L 19.7 5.1 L 23.1 6.8 L 27.3 5.1 L 30.8 11.0 L 27.3 14.4 L 27.3 17.8 L 30.8 21.2 L 27.3 27.2 L 23.1 25.5 L 19.7 27.2 L 18.8 31.4 L 12.0 31.4 L 11.2 27.2 L 7.8 25.5 L 3.5 27.2 L 0.2 21.2 L 3.5 17.8 L 3.5 14.4 L 0.2 11.0 L 3.5 5.1 L 7.8 6.8 L 11.2 5.1 Z M 21.4 16.1 A 6.0 6.0 0 1 1 9.4 16.1 A 6.0 6.0 0 1 1 21.4 16.1" />
+                     </children>
+                  </StackPane>
+               </graphic>
             </Button>
 
-        </VBox>
+         </children>
+      </VBox>
 
-    </children>
-</AnchorPane>
+      <!-- Pushes Log Out to the bottom -->
+      <Region VBox.vgrow="ALWAYS" minHeight="16.0" />
+
+      <Region styleClass="menu-divider" minHeight="1.0" prefHeight="1.0" maxHeight="1.0" />
+
+      <Button text="Log Out" onAction="#logout" styleClass="menu-logout"
+              maxWidth="Infinity" mnemonicParsing="false">
+         <VBox.margin><Insets top="10.0" /></VBox.margin>
+         <graphic>
+            <SVGPath styleClass="icon" content="M 9 1 H 1 V 17 H 9 M 6 9 H 16 M 12 5 L 16 9 L 12 13" />
+         </graphic>
+      </Button>
+
+   </children>
+</VBox>

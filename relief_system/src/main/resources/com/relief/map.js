@@ -1,6 +1,7 @@
 var map = null;
 var markers = [];
 var routeLine = null;
+var userMarker = null;
 
 function createMap() {
     if (map !== null) {
@@ -30,38 +31,79 @@ window.showLocations = function(locations) {
     var bounds = L.latLngBounds();
 
     locations.forEach(function(location) {
-        var position = [location.latitude, location.longitude];
+        var position = [
+            location.latitude,
+            location.longitude
+        ];
+
+        // Use textContent so names and addresses display as plain text.
+        var popup = document.createElement("div");
+
+        var name = document.createElement("strong");
+        name.textContent = location.name;
+
+        var address = document.createElement("div");
+        address.textContent = location.address;
+
+        popup.appendChild(name);
+        popup.appendChild(address);
 
         var marker = L.marker(position)
             .addTo(map)
-            .bindPopup(location.address);
+            .bindPopup(popup);
+
+        marker.on("click", function() {
+            window.javaController.routeToShelter(location.index);
+        });
 
         markers.push(marker);
         bounds.extend(position);
     });
 
     if (locations.length === 1) {
-        map.setView(
-            [locations[0].latitude, locations[0].longitude],
-            14
-        );
-    } else {
+        map.setView(bounds.getCenter(), 14);
+    } else if (locations.length > 1) {
         map.fitBounds(bounds, { padding: [40, 40] });
     }
 };
 
-window.showRoute = function(routePoints) {
-    if (routeLine !== null) {
-        routeLine.remove();
+window.showUserLocation = function(latitude, longitude) {
+    createMap();
+
+    if (userMarker !== null) {
+        userMarker.remove();
     }
 
-    routeLine = L.polyline(
-        routePoints,
-        {
-            color: "blue",
-            weight: 5
-        }
-    ).addTo(map);
+    userMarker = L.circleMarker([latitude, longitude], {
+        radius: 8,
+        color: "white",
+        weight: 2,
+        fillColor: "#2563eb",
+        fillOpacity: 1
+    })
+        .addTo(map)
+        .bindPopup("Your saved address");
+};
+
+window.clearRoute = function() {
+    if (routeLine !== null) {
+        routeLine.remove();
+        routeLine = null;
+    }
+};
+
+window.showRoute = function(routePoints) {
+    createMap();
+    window.clearRoute();
+
+    if (!routePoints || routePoints.length === 0) {
+        return;
+    }
+
+    routeLine = L.polyline(routePoints, {
+        color: "#2563eb",
+        weight: 5
+    }).addTo(map);
 
     map.fitBounds(
         routeLine.getBounds(),
