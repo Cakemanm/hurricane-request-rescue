@@ -57,6 +57,11 @@ public class MyRequestsController {
     }
 
     @FXML
+    void backHome() throws IOException {
+        App.setRoot("home");
+    }
+
+    @FXML
     void backMenu() throws IOException {
         App.setRoot("menu");
     }
