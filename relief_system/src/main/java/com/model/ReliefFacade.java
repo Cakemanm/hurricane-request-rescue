@@ -157,8 +157,33 @@ public class ReliefFacade {
      */
     public User createAccount(String username, String firstName, String lastName, String phoneNumber, Address address, String password, Shelter shelter,
         ArrayList<FamilyMember> familyMembers,boolean hasPet, int age, String petDescription){
+            return createAccount(username, firstName, lastName, phoneNumber, address, password, shelter,
+                familyMembers, null, hasPet, age, petDescription);
+    }
+
+    /**
+     * Creates and saves an account with volunteer skills, then logs the user in.
+     * @param username the username for the new account
+     * @param firstName the user's first name
+     * @param lastName the user's last name
+     * @param phoneNumber the user's phone number
+     * @param address the user's address
+     * @param password the password for the new account
+     * @param shelter the shelter assigned to the user, or {@code null}
+     * @param familyMembers the user's family members, or {@code null} for none
+     * @param skills the user's volunteer skills, or {@code null} for none
+     * @param hasPet whether the user has a pet
+     * @param age the user's age
+     * @param petDescription a description of the user's pet
+     * @return the newly created user, or {@code null} if the username is already taken
+     */
+    public User createAccount(String username, String firstName, String lastName, String phoneNumber, Address address, String password, Shelter shelter,
+        ArrayList<FamilyMember> familyMembers, ArrayList<Skill> skills, boolean hasPet, int age, String petDescription){
             UserList userList = UserList.getInstance();
-            User user = new User(UUID.randomUUID(), username, firstName, lastName, phoneNumber, address, password, shelter, familyMembers, hasPet, age, petDescription);
+            if (userList.getUser(username) != null) {
+                return null;
+            }
+            User user = new User(UUID.randomUUID(), username, firstName, lastName, phoneNumber, address, password, shelter, familyMembers, skills, hasPet, age, petDescription);
             userList.addUser(user);
             userList.save();
             login(username, password);

@@ -14,6 +14,7 @@ import javafx.event.ActionEvent;
 import javafx.fxml.FXML;
 import javafx.scene.control.ProgressBar;
 import javafx.scene.text.Text;
+import javafx.scene.control.Button;
 import javafx.scene.control.Label;
 import javafx.scene.layout.FlowPane;
 
@@ -41,7 +42,7 @@ public class ExpandRequestController {
     private Text description;
     @FXML
     private FlowPane requestTypesPane;
-    @FXML private Label claimRequest;
+    @FXML private Button claimRequest; // was declared as a Label with no fx:id, so it was always null
 
     @FXML
     void initialize() throws IOException, InterruptedException {
@@ -102,10 +103,14 @@ public class ExpandRequestController {
                 requestTypesPane.getChildren().add(badge);
             }
         }
-        if(!user.isVolunteer()){
-            claimRequest.setVisible(false);
-            claimRequest.setManaged(false);
-        }
+        // Only volunteers can claim, and only requests that aren't theirs and aren't taken
+        boolean canClaim = user.isVolunteer()
+                && request.getResponder() == null
+                && request.getRequester() != user
+                && (request.getStatus() == RequestStatus.PENDING
+                    || request.getStatus() == RequestStatus.BACKUP_REQUESTED);
+        claimRequest.setVisible(canClaim);
+        claimRequest.setManaged(canClaim);
     }
 
     @FXML
@@ -124,6 +129,7 @@ public class ExpandRequestController {
             request.setResponder(user);
             request.setStatus(RequestStatus.ASSIGNED);
             user.addToRequestList(request);
+            requestFeed.save(); // persist the assignment to Requests.json
             App.setRoot("my-requests");
         }
     }

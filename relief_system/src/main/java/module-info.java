@@ -8,6 +8,7 @@ module com.relief {
     requires junit;
     requires javafx.base;
     requires javafx.graphics;
+    requires jdk.jsobject;
 
     opens com.relief to javafx.fxml;
     exports com.relief;
@@ -15,5 +16,5 @@ module com.relief {
     opens com.model to javafx.fxml;
     exports com.model;
 
-    opens com.controllers to javafx.fxml;
+    opens com.controllers to javafx.fxml, javafx.web;
 }

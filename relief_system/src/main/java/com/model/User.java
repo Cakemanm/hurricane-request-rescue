@@ -271,4 +271,57 @@ public class User {
     public boolean isVolunteer(){
         return skills.size() > 0;
     }
+
+    // ---------- Setters used by the Settings page ----------
+    // Call UserList.getInstance().save() afterwards to write the changes to Users.json.
+
+    public void setFirstName(String firstName) {
+        this.firstName = firstName;
+    }
+
+    public void setLastName(String lastName) {
+        this.lastName = lastName;
+    }
+
+    public void setAge(int age) {
+        this.age = age;
+    }
+
+    public void setPhoneNumber(String phoneNumber) {
+        this.phoneNumber = phoneNumber;
+    }
+
+    public void setAddress(Address address) {
+        this.address = address;
+    }
+
+    public void setPassword(String password) {
+        this.password = password;
+    }
+
+    /**
+     * Replaces the user's volunteer skills.
+     * @param skills the new skills, or {@code null} for none
+     */
+    public void setSkills(ArrayList<Skill> skills) {
+        this.skills = (skills == null ? new ArrayList<>() : skills);
+    }
+
+    /**
+     * Replaces the user's family members.
+     * @param familyMembers the new family members, or {@code null} for none
+     */
+    public void setFamilyMembers(ArrayList<FamilyMember> familyMembers) {
+        this.familyMembers = (familyMembers == null ? new ArrayList<>() : familyMembers);
+    }
+
+    /**
+     * Sets whether the user has a pet and its description.
+     * @param hasPet whether the user has a pet
+     * @param petDescription the pet's description, or {@code null} if no pet
+     */
+    public void setPet(boolean hasPet, String petDescription) {
+        this.hasPet = hasPet;
+        this.petDescription = hasPet ? petDescription : null;
+    }
 }
