@@ -8,6 +8,7 @@
 <?import javafx.scene.layout.StackPane?>
 <?import javafx.scene.shape.Circle?>
 <?import javafx.scene.shape.SVGPath?>
+<?import javafx.scene.Group?>
 
 <GridPane xmlns="http://javafx.com/javafx/26"
           xmlns:fx="http://javafx.com/fxml/1"
@@ -72,11 +73,14 @@
                     radius="11.5" fill="TRANSPARENT"
                     stroke="#555B60" strokeWidth="1.0"/>
 
-            <SVGPath fx:id="pendingCheck"
-                     content="M 0 5 L 4 9 L 11 1"
-                     fill="TRANSPARENT" stroke="WHITE"
-                     strokeWidth="2.0" strokeLineCap="ROUND"
-                     strokeLineJoin="ROUND" visible="false"/>
+<Group fx:id="pendingCheck" visible="false" mouseTransparent="true">
+    <Circle radius="8.5" fill="TRANSPARENT"
+            stroke="WHITE" strokeWidth="1.5"/>
+    <SVGPath content="M -4 0 L -1 3 L 4 -3"
+             fill="TRANSPARENT" stroke="WHITE"
+             strokeWidth="1.8" strokeLineCap="ROUND"
+             strokeLineJoin="ROUND"/>
+</Group>
         </StackPane>
 
         <!-- Assigned -->
@@ -88,11 +92,14 @@
                     radius="11.5" fill="TRANSPARENT"
                     stroke="#555B60" strokeWidth="1.0"/>
 
-            <SVGPath fx:id="assignedCheck"
-                     content="M 0 5 L 4 9 L 11 1"
-                     fill="TRANSPARENT" stroke="WHITE"
-                     strokeWidth="2.0" strokeLineCap="ROUND"
-                     strokeLineJoin="ROUND" visible="false"/>
+<Group fx:id="assignedCheck" visible="false" mouseTransparent="true">
+    <Circle radius="8.5" fill="TRANSPARENT"
+            stroke="WHITE" strokeWidth="1.5"/>
+    <SVGPath content="M -4 0 L -1 3 L 4 -3"
+             fill="TRANSPARENT" stroke="WHITE"
+             strokeWidth="1.8" strokeLineCap="ROUND"
+             strokeLineJoin="ROUND"/>
+</Group>
         </StackPane>
 
         <!-- On the way -->
@@ -104,11 +111,14 @@
                     radius="11.5" fill="TRANSPARENT"
                     stroke="#555B60" strokeWidth="1.0"/>
 
-            <SVGPath fx:id="onTheWayCheck"
-                     content="M 0 5 L 4 9 L 11 1"
-                     fill="TRANSPARENT" stroke="WHITE"
-                     strokeWidth="2.0" strokeLineCap="ROUND"
-                     strokeLineJoin="ROUND" visible="false"/>
+<Group fx:id="onTheWayCheck" visible="false" mouseTransparent="true">
+    <Circle radius="8.5" fill="TRANSPARENT"
+            stroke="WHITE" strokeWidth="1.5"/>
+    <SVGPath content="M -4 0 L -1 3 L 4 -3"
+             fill="TRANSPARENT" stroke="WHITE"
+             strokeWidth="1.8" strokeLineCap="ROUND"
+             strokeLineJoin="ROUND"/>
+</Group>
         </StackPane>
 
         <!-- Completed -->
@@ -120,11 +130,14 @@
                     radius="11.5" fill="TRANSPARENT"
                     stroke="#555B60" strokeWidth="1.0"/>
 
-            <SVGPath fx:id="completedCheck"
-                     content="M 0 5 L 4 9 L 11 1"
-                     fill="TRANSPARENT" stroke="WHITE"
-                     strokeWidth="2.0" strokeLineCap="ROUND"
-                     strokeLineJoin="ROUND" visible="false"/>
+<Group fx:id="completedCheck" visible="false" mouseTransparent="true">
+    <Circle radius="8.5" fill="TRANSPARENT"
+            stroke="WHITE" strokeWidth="1.5"/>
+    <SVGPath content="M -4 0 L -1 3 L 4 -3"
+             fill="TRANSPARENT" stroke="WHITE"
+             strokeWidth="1.8" strokeLineCap="ROUND"
+             strokeLineJoin="ROUND"/>
+</Group>
         </StackPane>
 
         <!-- Labels -->

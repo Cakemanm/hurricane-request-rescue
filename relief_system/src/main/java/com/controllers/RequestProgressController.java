@@ -9,17 +9,26 @@ import javafx.fxml.FXML;
 import javafx.scene.paint.Color;
 import javafx.scene.shape.Circle;
 import javafx.scene.shape.SVGPath;
+import javafx.scene.Group;
 
 public class RequestProgressController {
-    @FXML private Circle pendingCircle;
-    @FXML private Circle assignedCircle;
-    @FXML private Circle onTheWayCircle;
-    @FXML private Circle completedCircle;
+    @FXML
+    private Circle pendingCircle;
+    @FXML
+    private Circle assignedCircle;
+    @FXML
+    private Circle onTheWayCircle;
+    @FXML
+    private Circle completedCircle;
 
-    @FXML private SVGPath pendingCheck;
-    @FXML private SVGPath assignedCheck;
-    @FXML private SVGPath onTheWayCheck;
-    @FXML private SVGPath completedCheck;
+    @FXML
+    private Group pendingCheck;
+    @FXML
+    private Group assignedCheck;
+    @FXML
+    private Group onTheWayCheck;
+    @FXML
+    private Group completedCheck;
 
     private static final Color ACTIVE = Color.web("#85AED3");
     private static final Color DONE = Color.web("#488060");
@@ -27,8 +36,9 @@ public class RequestProgressController {
 
     @FXML
     public void initialize() {
-        //I made this seperate so that the request-setting process can become more complicated
-        //As more scenarios develop
+        // I made this seperate so that the request-setting process can become more
+        // complicated
+        // As more scenarios develop
         ReliefFacade reliefFacade = ReliefFacade.getInstance();
         Request request = reliefFacade.getSelectedRequest();
 
@@ -61,22 +71,21 @@ public class RequestProgressController {
                 break;
             default:
                 throw new IllegalArgumentException(
-                    "Unsupported request status: " + status
-                );
+                        "Unsupported request status: " + status);
         }
 
         Circle[] circles = {
-            pendingCircle,
-            assignedCircle,
-            onTheWayCircle,
-            completedCircle
+                pendingCircle,
+                assignedCircle,
+                onTheWayCircle,
+                completedCircle
         };
 
-        SVGPath[] checks = {
-            pendingCheck,
-            assignedCheck,
-            onTheWayCheck,
-            completedCheck
+        Group[] checks = {
+                pendingCheck,
+                assignedCheck,
+                onTheWayCheck,
+                completedCheck
         };
 
         for (int i = 0; i < circles.length; i++) {
@@ -84,16 +93,14 @@ public class RequestProgressController {
             boolean active = i == currentStage;
 
             Color fill = finished ? DONE
-                       : active ? ACTIVE
-                       : Color.TRANSPARENT;
+                    : active ? ACTIVE
+                            : Color.TRANSPARENT;
 
             circles[i].setFill(fill);
             circles[i].setStroke(
-                finished ? DONE : active ? ACTIVE : BORDER
-            );
+                    finished ? DONE : active ? ACTIVE : BORDER);
 
             checks[i].setVisible(finished);
         }
     }
-} 
-
+}
