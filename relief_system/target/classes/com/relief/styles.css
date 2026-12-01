@@ -207,3 +207,16 @@
     -fx-cursor: hand;
 }
 .details-button:hover { -fx-background-color: #293343; }
+
+.progress-bar > .track {
+    -fx-background-color: #d7d7d7;
+    -fx-background-insets: 0;
+    -fx-background-radius: 10;
+}
+
+.progress-bar > .bar {
+    -fx-background-color: -fx-accent;
+    -fx-background-insets: 0;
+    -fx-background-radius: 10;
+    -fx-padding: 0;
+}

@@ -38,7 +38,7 @@ public class MyRequestsController {
 
         for (Request request : requests) {
             FXMLLoader loader = new FXMLLoader(
-                    getClass().getResource("/com/relief/helper-files/request-card-personal.fxml"));
+            getClass().getResource("/com/relief/helper-files/request-card-personal.fxml"));
             VBox card = loader.load();
             card.setMinWidth(0);
             card.setMaxWidth(Double.MAX_VALUE);
@@ -58,6 +58,6 @@ public class MyRequestsController {
 
     @FXML
     void backMenu() throws IOException {
-        App.setRoot("menu");
+        App.setRoot(ReliefFacade.backScreen);
     }
 }

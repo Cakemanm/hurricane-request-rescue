@@ -24,7 +24,8 @@ public class ReliefFacade {
     private ShelterList shelterList = ShelterList.getInstance();
     private static ReliefFacade RELIEF_FACADE;  
     private Request selectedRequest;
-
+    
+    public static String backScreen = "menu";
     /** Requests within this many driving miles of volunteer to be recomended */
     public static final double NEARBY_MILES = 10.0;
 

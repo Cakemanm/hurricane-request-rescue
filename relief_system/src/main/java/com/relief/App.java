@@ -10,6 +10,7 @@ import java.io.IOException;
 
 import com.controllers.MapController;
 import com.location.Address;
+import com.model.ReliefFacade;
 
 /**
  * JavaFX App
@@ -78,7 +79,7 @@ public class App extends Application {
 
 @Override
 public void start(Stage stage) throws IOException {
-    scene = new Scene(loadFXML("welcome"), 900, 650);
+    scene = new Scene(loadFXML("view-requests"), 900, 650);
     stage.setScene(scene);
     stage.show();
 }

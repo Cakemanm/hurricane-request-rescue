@@ -120,7 +120,8 @@ public class ExpandRequestController {
 
     @FXML
     void backRequests(ActionEvent event) throws IOException {
-        App.setRoot("my-requests");
+        App.setRoot(ReliefFacade.backScreen);
+
     }
 
     @FXML 
