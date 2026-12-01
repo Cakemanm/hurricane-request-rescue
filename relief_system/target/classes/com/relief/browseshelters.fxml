@@ -21,7 +21,7 @@
     <HBox alignment="CENTER_LEFT" minHeight="54.0"
           style="-fx-background-color: #191b1b; -fx-border-color: transparent transparent #424545 transparent; -fx-border-width: 0 0 1 0;">
         <padding><Insets left="12.0" /></padding>
-        <Button mnemonicParsing="false" text="&lt; Back" onAction="#menu"
+        <Button mnemonicParsing="false" text="&lt; Back" onAction="#backHome"
                 style="-fx-background-color: transparent; -fx-text-fill: #8eb5d8; -fx-font-size: 16; -fx-cursor: hand;" />
     </HBox>
 
