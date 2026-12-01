@@ -3,6 +3,9 @@ package com.controllers;
 import java.io.IOException;
 import java.util.ArrayList;
 
+import javafx.beans.binding.BooleanBinding;
+import javafx.beans.property.BooleanProperty;
+import javafx.beans.property.SimpleBooleanProperty;
 import javafx.event.ActionEvent;
 import javafx.fxml.FXML;
 import javafx.scene.control.CheckBox;
@@ -22,6 +25,9 @@ import com.relief.App;
 
 public class SignUpController {
 
+    // The answer to the volunteer "background check" question (What's 9 + 10?)
+    private static final String VOLUNTEER_ANSWER = "21";
+
     // Basic info
     @FXML private TextField txt_firstName;
     @FXML private TextField txt_lastName;
@@ -36,7 +42,13 @@ public class SignUpController {
     @FXML private TextField txt_state;
     @FXML private TextField txt_zip;
 
-    // Skills: a checkbox per Skill is added here in initialize()
+    // Volunteer opt-in, verification question, and skills
+    @FXML private VBox skillsBox;
+    @FXML private CheckBox check_volunteer;
+    @FXML private VBox volunteerQuizBox;
+    @FXML private TextField txt_volunteer_answer;
+    @FXML private Label volunteerMessage;
+    @FXML private VBox volunteerSkillsBox;
     @FXML private FlowPane skillsPane;
 
     // Family info
@@ -58,6 +70,10 @@ public class SignUpController {
     // Handles the "Add Member" list (shared with the Settings page)
     private FamilyListEditor familyEditor;
 
+    // True once the user has answered the volunteer question correctly.
+    // A property (not a plain boolean) so the layout can bind to it.
+    private final BooleanProperty volunteerVerified = new SimpleBooleanProperty(false);
+
     // Called automatically after the FXML fields are injected
     @FXML
     private void initialize() {
@@ -69,6 +85,18 @@ public class SignUpController {
 
         petBox.visibleProperty().bind(check_pet.selectedProperty());
         petBox.managedProperty().bind(check_pet.selectedProperty());
+
+        // Volunteer flow:
+        //   checked + not verified -> show the question
+        //   checked + verified     -> show the skills
+        //   unchecked              -> show neither
+        BooleanBinding showQuiz = check_volunteer.selectedProperty().and(volunteerVerified.not());
+        BooleanBinding showSkills = check_volunteer.selectedProperty().and(volunteerVerified);
+
+        volunteerQuizBox.visibleProperty().bind(showQuiz);
+        volunteerQuizBox.managedProperty().bind(showQuiz);
+        volunteerSkillsBox.visibleProperty().bind(showSkills);
+        volunteerSkillsBox.managedProperty().bind(showSkills);
 
         // One checkbox per skill, so a volunteer can pick more than one
         FormHelper.addSkillCheckboxes(skillsPane, null);
@@ -91,6 +119,24 @@ public class SignUpController {
     void addFamilyMember(ActionEvent event) {
         hideError();
         familyEditor.addFromFields();
+    }
+
+    /**
+     * Checks the answer to the volunteer question. Runs from the Verify
+     * button and from pressing Enter in the answer field.
+     */
+    @FXML
+    void verifyVolunteer(ActionEvent event) {
+        String answer = txt_volunteer_answer.getText().trim();
+
+        if (answer.equals(VOLUNTEER_ANSWER)) {
+            FormHelper.hideMessage(volunteerMessage);
+            volunteerVerified.set(true); // the bindings swap the question for the skills
+        } else {
+            FormHelper.showMessage(volunteerMessage, "That's not right. Try again.", "error-label");
+            txt_volunteer_answer.requestFocus();
+            txt_volunteer_answer.selectAll();
+        }
     }
 
     @FXML
@@ -130,7 +176,20 @@ public class SignUpController {
             return;
         }
 
-        ArrayList<Skill> skills = FormHelper.selectedSkills(skillsPane);
+        // Skills: only counted if the user opted in AND passed the question
+        // (skill boxes can still be checked if the user ticked some, then unchecked "volunteer")
+        ArrayList<Skill> skills = new ArrayList<>();
+        if (check_volunteer.isSelected()) {
+            if (!volunteerVerified.get()) {
+                showError("Answer the volunteer question, or uncheck \"I wish to volunteer\".");
+                return;
+            }
+            skills = FormHelper.selectedSkills(skillsPane);
+            if (skills.isEmpty()) {
+                showError("Pick at least one skill you can help with.");
+                return;
+            }
+        }
 
         // Family: only counted if the box is checked
         // (hidden fields can still hold text if the user typed, then unchecked)

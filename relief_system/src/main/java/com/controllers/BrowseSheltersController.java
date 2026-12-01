@@ -233,6 +233,11 @@ public class BrowseSheltersController {
     }
 
     @FXML
+    void backHome(ActionEvent event) throws IOException {
+        App.setRoot("home");
+    }
+
+    @FXML
     void menu(ActionEvent event) throws IOException {
         App.setRoot("menu");
     }
