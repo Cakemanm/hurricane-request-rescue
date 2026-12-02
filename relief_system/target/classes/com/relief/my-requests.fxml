@@ -22,7 +22,7 @@
               style="-fx-background-color: #191d1b; -fx-border-color: transparent transparent #49514d transparent; -fx-border-width: 0 0 1 0;">
             <padding><Insets top="8" right="20" bottom="8" left="20"/></padding>
             <children>
-                <Button text="&lt; Back" onAction="#backMenu" mnemonicParsing="false"
+                <Button text="&lt; Back" onAction="#backHome" mnemonicParsing="false"
                         minHeight="46.0" prefHeight="46.0"
                         style="-fx-background-color: transparent; -fx-border-color: #245c92; -fx-border-radius: 14; -fx-background-radius: 14; -fx-padding: 10 17; -fx-text-fill: #99c4e6; -fx-font-size: 14px; -fx-cursor: hand;"/>
             </children>
