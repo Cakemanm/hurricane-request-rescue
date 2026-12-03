@@ -128,7 +128,7 @@
 
             <!-- TODO: enable once a create-request.fxml page exists (see MenuController.createRequest) -->
             <Button fx:id="createRequestButton" text="Create Request" onAction="#createRequest" styleClass="menu-item"
-                    maxWidth="Infinity" minHeight="54.0" mnemonicParsing="false" disable="true">
+                    maxWidth="Infinity" minHeight="54.0" mnemonicParsing="false">
                <graphic>
                   <StackPane minWidth="36.0" prefWidth="36.0" maxWidth="36.0">
                      <children>
