@@ -20,6 +20,7 @@ import java.io.IOException;
 public class ReliefFacade {
     private ArrayList<Hurricane> hurricane;
     private User currentUser;
+    private Shelter selectedShelter;
     private RequestFeed feed;
     private ShelterList shelterList = ShelterList.getInstance();
     private static ReliefFacade RELIEF_FACADE;  
@@ -352,6 +353,22 @@ public class ReliefFacade {
      */
     public User getCurrentUser() {
         return currentUser;
+    }
+
+    /**
+     * Sets the currently selected shelter for detail views.
+     * @param shelter the shelter being viewed
+     */
+    public void setSelectedShelter(Shelter shelter) {
+        this.selectedShelter = shelter;
+    }
+
+    /**
+     * Retrieves the currently selected shelter.
+     * @return the selected shelter, or null if none is selected
+     */
+    public Shelter getSelectedShelter() {
+        return selectedShelter;
     }
 
     /** Finds user by username

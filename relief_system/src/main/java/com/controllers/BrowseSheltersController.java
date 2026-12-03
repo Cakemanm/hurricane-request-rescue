@@ -170,6 +170,27 @@ public class BrowseSheltersController {
                 VBox card = loader.load();
                 ShelterCardController controller = loader.getController();
 
+        controller.setData(
+        shelter,
+        result.minutes == null ? "Drive time unavailable" : result.minutes + " min drive",
+        shelter.getAvailableSpaces(),
+        shelter.hasType(ShelterType.PET_FRIENDLY),
+        shelter.hasType(ShelterType.MEDICAL_STAFF),
+        shelter.hasType(ShelterType.DISABILITY_ACCESSIBLE));
+
+// Make the card clickable to open the individual shelter page
+card.setStyle(card.getStyle() + "; -fx-cursor: hand;");
+card.setOnMouseClicked(e -> {
+    reliefFacade.setSelectedShelter(shelter);
+    try {
+        App.setRoot("viewshelter");
+    } catch (IOException ex) {
+        ex.printStackTrace();
+    }
+});
+
+shelterContainer.getChildren().add(card);
+
                 controller.setData(
                         shelter.getName(),
                         result.minutes == null ? "Drive time unavailable" : result.minutes + " min drive",

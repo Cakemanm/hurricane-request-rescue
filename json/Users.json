@@ -268,5 +268,29 @@
             "id" : "1c185532-09ec-47c1-b6f7-6d1bff40e632",
             "age" : 41,
             "username" : "sophiesdad"
+      },
+      {
+            "lastName" : "Jackson",
+            "hasPet" : false,
+            "address" : {
+                  "zipcode" : "29485",
+                  "city" : "Charelston",
+                  "street" : "272 Tuscan Sun Street",
+                  "state" : "SC"
+            },
+            "shelter" : null,
+            "petDescription" : null,
+            "familyMembers" : [],
+            "skills" : [
+                  "CAN_COOK",
+                  "CAN_DRIVE",
+                  "RESOURCE_SUPPLIER"
+            ],
+            "firstName" : "Micheal",
+            "password" : "12345",
+            "phoneNumber" : "1234567890",
+            "id" : "8d90bbd1-1fd5-486c-b391-10d63338d439",
+            "age" : 50,
+            "username" : "the_hehe_jackson"
       }
 ]
