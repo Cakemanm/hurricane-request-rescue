@@ -55,6 +55,68 @@ final class FormHelper {
         }
     }
 
+    /**
+     * Combines the pet fields into one string, in the same style as the
+     * existing data ("Dog named Buddy"). User only stores one pet description.
+     * Moved here from SignUpController so Settings writes the same format.
+     * @return the description, or null if every pet field is empty
+     */
+    static String buildPetDescription(String name, String type, String notes) {
+        name = name.trim();
+        type = type.trim();
+        notes = notes.trim();
+
+        if (name.isEmpty() && type.isEmpty() && notes.isEmpty()) {
+            return null;
+        }
+
+        StringBuilder description = new StringBuilder();
+        if (!type.isEmpty()) {
+            description.append(type);
+        }
+        if (!name.isEmpty()) {
+            description.append(description.length() > 0 ? " named " : "").append(name);
+        }
+        if (!notes.isEmpty()) {
+            description.append(description.length() > 0 ? ". " : "").append(notes);
+        }
+        return description.toString();
+    }
+
+    /**
+     * Splits a saved description back into the Sign Up pet fields, so Settings
+     * can show them in the same boxes. Reverses {@link #buildPetDescription}:
+     * "Dog named Buddy. Scared of storms" -> name "Buddy", type "Dog", notes "Scared of storms".
+     * Text that doesn't follow that pattern goes into notes, so nothing is lost.
+     * @return {name, type, notes}, never null
+     */
+    static String[] parsePetDescription(String description) {
+        String name = "";
+        String type = "";
+        String notes = "";
+        if (description == null || description.isBlank()) {
+            return new String[] { name, type, notes };
+        }
+
+        String main = description.trim();
+        int dot = main.indexOf(". ");
+        if (dot >= 0) {
+            notes = main.substring(dot + 2).trim();
+            main = main.substring(0, dot).trim();
+        }
+
+        int named = main.indexOf(" named ");
+        if (named >= 0) {
+            type = main.substring(0, named).trim();
+            name = main.substring(named + " named ".length()).trim();
+        } else if (main.split("\\s+").length <= 2) {
+            type = main;                      // e.g. "Dog" or "Golden retriever"
+        } else {
+            notes = notes.isEmpty() ? main : main + ". " + notes; // free text: keep it all as notes
+        }
+        return new String[] { name, type, notes };
+    }
+
     /** Shows or hides a node, and removes it from the layout while hidden. */
     static void setShown(Node node, boolean shown) {
         node.setVisible(shown);

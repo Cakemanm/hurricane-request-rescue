@@ -3,9 +3,6 @@ package com.controllers;
 import java.io.IOException;
 import java.util.ArrayList;
 
-import javafx.beans.binding.BooleanBinding;
-import javafx.beans.property.BooleanProperty;
-import javafx.beans.property.SimpleBooleanProperty;
 import javafx.event.ActionEvent;
 import javafx.fxml.FXML;
 import javafx.scene.control.CheckBox;
@@ -24,9 +21,6 @@ import com.model.User;
 import com.relief.App;
 
 public class SignUpController {
-
-    // The answer to the volunteer "background check" question (What's 9 + 10?)
-    private static final String VOLUNTEER_ANSWER = "21";
 
     // Basic info
     @FXML private TextField txt_firstName;
@@ -70,9 +64,8 @@ public class SignUpController {
     // Handles the "Add Member" list (shared with the Settings page)
     private FamilyListEditor familyEditor;
 
-    // True once the user has answered the volunteer question correctly.
-    // A property (not a plain boolean) so the layout can bind to it.
-    private final BooleanProperty volunteerVerified = new SimpleBooleanProperty(false);
+    // Volunteer opt-in, question and skills (shared with the Settings page)
+    private VolunteerSection volunteer;
 
     // Called automatically after the FXML fields are injected
     @FXML
@@ -86,20 +79,9 @@ public class SignUpController {
         petBox.visibleProperty().bind(check_pet.selectedProperty());
         petBox.managedProperty().bind(check_pet.selectedProperty());
 
-        // Volunteer flow:
-        //   checked + not verified -> show the question
-        //   checked + verified     -> show the skills
-        //   unchecked              -> show neither
-        BooleanBinding showQuiz = check_volunteer.selectedProperty().and(volunteerVerified.not());
-        BooleanBinding showSkills = check_volunteer.selectedProperty().and(volunteerVerified);
-
-        volunteerQuizBox.visibleProperty().bind(showQuiz);
-        volunteerQuizBox.managedProperty().bind(showQuiz);
-        volunteerSkillsBox.visibleProperty().bind(showSkills);
-        volunteerSkillsBox.managedProperty().bind(showSkills);
-
-        // One checkbox per skill, so a volunteer can pick more than one
-        FormHelper.addSkillCheckboxes(skillsPane, null);
+        // Volunteer flow (question, then skills): see VolunteerSection
+        volunteer = new VolunteerSection(check_volunteer, volunteerQuizBox, txt_volunteer_answer,
+                volunteerMessage, volunteerSkillsBox, skillsPane);
 
         familyEditor = new FamilyListEditor(familyList, txt_family_name, txt_family_age, this::showError);
     }
@@ -127,16 +109,7 @@ public class SignUpController {
      */
     @FXML
     void verifyVolunteer(ActionEvent event) {
-        String answer = txt_volunteer_answer.getText().trim();
-
-        if (answer.equals(VOLUNTEER_ANSWER)) {
-            FormHelper.hideMessage(volunteerMessage);
-            volunteerVerified.set(true); // the bindings swap the question for the skills
-        } else {
-            FormHelper.showMessage(volunteerMessage, "That's not right. Try again.", "error-label");
-            txt_volunteer_answer.requestFocus();
-            txt_volunteer_answer.selectAll();
-        }
+        volunteer.verify();
     }
 
     @FXML
@@ -177,18 +150,9 @@ public class SignUpController {
         }
 
         // Skills: only counted if the user opted in AND passed the question
-        // (skill boxes can still be checked if the user ticked some, then unchecked "volunteer")
-        ArrayList<Skill> skills = new ArrayList<>();
-        if (check_volunteer.isSelected()) {
-            if (!volunteerVerified.get()) {
-                showError("Answer the volunteer question, or uncheck \"I wish to volunteer\".");
-                return;
-            }
-            skills = FormHelper.selectedSkills(skillsPane);
-            if (skills.isEmpty()) {
-                showError("Pick at least one skill you can help with.");
-                return;
-            }
+        ArrayList<Skill> skills = volunteer.collectSkills(this::showError);
+        if (skills == null) {
+            return; // error already shown
         }
 
         // Family: only counted if the box is checked
@@ -205,7 +169,8 @@ public class SignUpController {
         boolean hasPet = check_pet.isSelected();
         String petDescription = null;
         if (hasPet) {
-            petDescription = buildPetDescription();
+            petDescription = FormHelper.buildPetDescription(
+                    txt_pet_name.getText(), txt_pet_type.getText(), txt_pet_description.getText());
             if (petDescription == null) {
                 showError("Tell us your pet's name, type, or a short description.");
                 return;
@@ -227,33 +192,6 @@ public class SignUpController {
                 + newUser.getHouseholdSize() + (newUser.isVolunteer() ? ", volunteer" : ""));
 
         App.setRoot("home");
-    }
-
-    /**
-     * Combines the pet fields into one string, in the same style as the
-     * existing data ("Dog named Buddy").
-     * @return the description, or null if every pet field is empty
-     */
-    private String buildPetDescription() {
-        String name = txt_pet_name.getText().trim();
-        String type = txt_pet_type.getText().trim();
-        String notes = txt_pet_description.getText().trim();
-
-        if (name.isEmpty() && type.isEmpty() && notes.isEmpty()) {
-            return null;
-        }
-
-        StringBuilder description = new StringBuilder();
-        if (!type.isEmpty()) {
-            description.append(type);
-        }
-        if (!name.isEmpty()) {
-            description.append(description.length() > 0 ? " named " : "").append(name);
-        }
-        if (!notes.isEmpty()) {
-            description.append(description.length() > 0 ? ". " : "").append(notes);
-        }
-        return description.toString();
     }
 
     private void showError(String message) {
