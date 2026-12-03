@@ -201,4 +201,8 @@ public class ShelterList {
         }
         return results;
     }
+
+    public ArrayList<Shelter> filterShelters(int groupSize, boolean needsMedicalStaff, boolean needsPetFriendly, boolean needsAccessibility) {
+        throw new UnsupportedOperationException("Not supported yet.");
+    }
 }
