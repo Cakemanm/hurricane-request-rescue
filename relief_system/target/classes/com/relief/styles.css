@@ -219,3 +219,19 @@
     -fx-stroke: #577f63;
     -fx-stroke-width: 10;
 }
+
+.action-icon {
+    -fx-fill: transparent;
+    -fx-stroke: #c5c5c0;
+    -fx-stroke-width: 2.5;
+    -fx-stroke-line-cap: round;
+    -fx-stroke-line-join: round;
+}
+
+.progress-check {
+    -fx-fill: transparent;
+    -fx-stroke: white;
+    -fx-stroke-width: 2;
+    -fx-stroke-line-cap: round;
+    -fx-stroke-line-join: round;
+}
