@@ -79,7 +79,7 @@ public class App extends Application {
 
 @Override
 public void start(Stage stage) throws IOException {
-    scene = new Scene(loadFXML("view-requests"), 900, 650);
+    scene = new Scene(loadFXML("welcome"), 390, 840);
     stage.setScene(scene);
     stage.show();
 }

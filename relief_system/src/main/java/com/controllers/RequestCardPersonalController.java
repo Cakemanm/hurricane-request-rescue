@@ -62,9 +62,9 @@ public class RequestCardPersonalController {
 
         int urgency = request.getRequestPriority();
         String color = urgency >= 8 ? "#e44436" : urgency >= 5 ? "#e5ab42" : "#68b984";
-        String level = color + (urgency >= 8 ? "Urgent" : urgency >= 5 ? "Medium" : "Low");
-        urgencyText.setText(color + level + " - " + urgency + "/10");
-        urgencyText.setFill(javafx.scene.paint.Color.web(color));
+        String level = urgency >= 8 ? "Urgent" : urgency >= 5 ? "Medium" : "Low";
+        urgencyText.setText(level + " - " + urgency + "/10");
+        urgencyText.setStyle("-fx-text-fill: " + color + ";");
         urgencyBar.setProgress(Math.max(0, Math.min(1, urgency / 10.0)));
         urgencyBar.setStyle("-fx-accent: " + color + ";");
     }

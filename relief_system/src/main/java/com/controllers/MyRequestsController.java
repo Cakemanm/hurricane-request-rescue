@@ -58,7 +58,7 @@ public class MyRequestsController {
 
     @FXML
     void backHome() throws IOException {
-        App.setRoot("home");
+        App.setRoot(ReliefFacade.backScreen);
     }
 
     @FXML

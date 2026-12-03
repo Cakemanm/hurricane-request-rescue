@@ -56,6 +56,9 @@ public class RequestProgressController {
             case PENDING:
                 currentStage = 0;
                 break;
+            case BACKUP_REQUESTED:
+                currentStage = 0;
+                break;
             case ASSIGNED:
                 currentStage = 1;
                 break;
