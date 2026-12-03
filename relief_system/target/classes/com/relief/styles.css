@@ -207,3 +207,15 @@
     -fx-cursor: hand;
 }
 .details-button:hover { -fx-background-color: #293343; }
+
+.success-ring {
+    -fx-fill: transparent;
+    -fx-stroke: #577f63;
+    -fx-stroke-width: 10;
+}
+
+.success-check {
+    -fx-fill: transparent;
+    -fx-stroke: #577f63;
+    -fx-stroke-width: 10;
+}

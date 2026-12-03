@@ -1,0 +1,43 @@
+<?xml version="1.0" encoding="UTF-8"?>
+
+<?import java.net.URL?>
+<?import javafx.scene.control.Button?>
+<?import javafx.scene.control.Label?>
+<?import javafx.scene.layout.Pane?>
+<?import javafx.scene.layout.StackPane?>
+<?import javafx.scene.layout.VBox?>
+<?import javafx.scene.shape.Circle?>
+<?import javafx.scene.shape.SVGPath?>
+<?import javafx.scene.text.Font?>
+
+<Pane maxHeight="-Infinity" maxWidth="-Infinity" minHeight="-Infinity" minWidth="-Infinity" prefHeight="400.0" prefWidth="600.0" style="-fx-background-color: #122544;                    -fx-font-family: 'Arial';" xmlns="http://javafx.com/javafx/26" xmlns:fx="http://javafx.com/fxml/1" fx:controller="com.controllers.RequestSubmittedController">
+   <stylesheets>
+        <URL value="@styles.css" />
+    </stylesheets>
+   <children>
+      <VBox alignment="CENTER" layoutX="130.0" layoutY="49.0" prefHeight="258.0" prefWidth="341.0">
+         <children>
+            <StackPane prefHeight="93.0" prefWidth="342.0">
+               <children>
+                  <Circle fill="DODGERBLUE" radius="48.0" stroke="BLACK" strokeType="INSIDE" styleClass="success-ring" />
+                  <SVGPath content="M 0 18 L 17 35 L 49 1" styleClass="success-check" />
+               </children>
+            </StackPane>
+            <Label text="Request Submitted!" textFill="#fff9f9">
+               <font>
+                  <Font size="23.0" />
+               </font>
+            </Label>
+            <Button fx:id="home_button" minHeight="46.0" mnemonicParsing="false" onAction="#backHome" prefHeight="46.0" prefWidth="133.0" text="Home">
+               <graphic>
+                  <SVGPath content="M 1 11 L 12 1 L 23 11 L 23 28 L 15 28 L 15 17 L 9 17 L 9 28 L 1 28 Z" styleClass="action-icon" />
+               </graphic></Button>
+            <Button fx:id="requests_button" mnemonicParsing="false" onAction="#toMyRequests" text="View Requests">
+               <graphic>
+                  <SVGPath content="M 1 10 Q 12 -5 23 10 Q 12 25 1 10 Z M 17 10 A 5 5 0 1 1 7 10 A 5 5 0 1 1 17 10" styleClass="action-icon" />
+               </graphic></Button>
+         </children>
+      </VBox>
+      <Label layoutX="19.0" layoutY="323.0" text="You’ll get a notification when a volunteer is assigned. You can check on it any time from the home screen." textFill="WHITE" />
+   </children>
+</Pane>

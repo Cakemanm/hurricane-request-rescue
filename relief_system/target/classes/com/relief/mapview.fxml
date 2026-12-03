@@ -6,9 +6,12 @@
 <?import javafx.scene.layout.BorderPane?>
 <?import javafx.scene.layout.VBox?>
 <?import javafx.scene.web.WebView?>
+<?import java.net.URL?>
 
 <BorderPane prefHeight="650.0" prefWidth="900.0" xmlns="http://javafx.com/javafx/26" xmlns:fx="http://javafx.com/fxml/1" fx:controller="com.controllers.MapController">
-
+    <stylesheets>
+        <URL value="@styles.css" />
+    </stylesheets>
     <top>
         <VBox alignment="CENTER_LEFT" spacing="5.0">
             <padding>
