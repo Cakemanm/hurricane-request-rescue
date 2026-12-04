@@ -1,6 +1,5 @@
 [
       {
-            "title": "Fracture Care and Supplies",
             "requester" : "1a1b7554-1c8b-48e0-9962-5c7c6599ca3b",
             "address" : {
                   "zipcode" : "29418",
@@ -16,6 +15,7 @@
             "responder" : "531452be-95eb-4b2f-8450-7208fb0787ba",
             "requestPriority" : 8,
             "id" : "88eb85df-d238-4a83-a0f5-e5aa5948d6ff",
+            "title" : "Fracture Care and Supplies",
             "reportedUrgency" : 8,
             "status" : "COMPLETED",
             "requestTypes" : [
@@ -24,7 +24,6 @@
             ]
       },
       {
-            "title": "Shelter Clothing Donations",
             "requester" : "14dd40d2-476b-4239-8fa9-1c09c4b5c86e",
             "address" : {
                   "zipcode" : "29486",
@@ -39,6 +38,7 @@
             "responder" : null,
             "requestPriority" : 5,
             "id" : "bf0584fd-deca-41f3-93d5-c82d31336762",
+            "title" : "Shelter Clothing Donations",
             "reportedUrgency" : 5,
             "status" : "PENDING",
             "requestTypes" : [
@@ -46,7 +46,6 @@
             ]
       },
       {
-            "title": "Bridge Collapse Rescue",
             "requester" : "14dd40d2-476b-4239-8fa9-1c09c4b5c86e",
             "address" : {
                   "zipcode" : "29479",
@@ -60,6 +59,7 @@
             "responder" : null,
             "requestPriority" : 8,
             "id" : "6e39c420-7ba8-4f61-92d3-805ca1b74e96",
+            "title" : "Bridge Collapse Rescue",
             "reportedUrgency" : 10,
             "status" : "PENDING",
             "requestTypes" : [
@@ -69,7 +69,6 @@
             ]
       },
       {
-            "title": "Fallen Tree Removal",
             "requester" : "7d09e62a-f134-4f85-981c-2b6a03d7c459",
             "address" : {
                   "zipcode" : "29461",
@@ -85,6 +84,7 @@
             "responder" : null,
             "requestPriority" : 2,
             "id" : "a2170593-1814-427f-9ef6-7e52966a8238",
+            "title" : "Fallen Tree Removal",
             "reportedUrgency" : 3,
             "status" : "BACKUP_REQUESTED",
             "requestTypes" : [
@@ -93,7 +93,6 @@
             ]
       },
       {
-            "title": "Vehicle Breakdown Assistance",
             "requester" : "531452be-95eb-4b2f-8450-7208fb0787ba",
             "address" : {
                   "zipcode" : "29486",
@@ -107,6 +106,7 @@
             "responder" : null,
             "requestPriority" : 6,
             "id" : "e7dd4eb9-8454-42e5-8edd-12d90aaf759b",
+            "title" : "Vehicle Breakdown Assistance",
             "reportedUrgency" : 3,
             "status" : "COMPLETED",
             "requestTypes" : [
@@ -114,7 +114,6 @@
             ]
       },
       {
-            "title": "Child with Leg Injury",
             "requester" : "7d09e62a-f134-4f85-981c-2b6a03d7c459",
             "address" : {
                   "zipcode" : "29418",
@@ -128,6 +127,7 @@
             "responder" : null,
             "requestPriority" : 9,
             "id" : "aa2387e6-bd6c-4493-96e3-5eeb5d78b1af",
+            "title" : "Child with Leg Injury",
             "reportedUrgency" : 10,
             "status" : "BACKUP_REQUESTED",
             "requestTypes" : [
@@ -137,7 +137,6 @@
             ]
       },
       {
-            "title": "Road Collapse and Flooding",
             "requester" : "a54b910e-82c7-463d-bf08-19e6d32a7c45",
             "address" : {
                   "zipcode" : "29445",
@@ -151,6 +150,7 @@
             "responder" : null,
             "requestPriority" : 6,
             "id" : "86e41492-e6ce-48e7-922f-f4ea89a20998",
+            "title" : "Road Collapse and Flooding",
             "reportedUrgency" : 7,
             "status" : "PENDING",
             "requestTypes" : [
@@ -161,7 +161,6 @@
             ]
       },
       {
-            "title": "Transport to Medical Shelter",
             "requester" : "1c185532-09ec-47c1-b6f7-6d1bff40e632",
             "address" : {
                   "zipcode" : "29401",
@@ -178,6 +177,7 @@
             "responder" : null,
             "requestPriority" : 8,
             "id" : "6905947a-aebf-4a87-b711-5c406ff6ab18",
+            "title" : "Transport to Medical Shelter",
             "reportedUrgency" : 8,
             "status" : "PENDING",
             "requestTypes" : [
