@@ -39,6 +39,13 @@ public class SettingsController {
     @FXML private TextField txt_state;
     @FXML private TextField txt_zip;
 
+    // Volunteer opt-in, question and skills (same section as Sign Up)
+    @FXML private VBox skillsBox;
+    @FXML private CheckBox check_volunteer;
+    @FXML private VBox volunteerQuizBox;
+    @FXML private TextField txt_volunteer_answer;
+    @FXML private Label volunteerMessage;
+    @FXML private VBox volunteerSkillsBox;
     @FXML private FlowPane skillsPane;
 
     @FXML private CheckBox check_family;
@@ -49,6 +56,8 @@ public class SettingsController {
 
     @FXML private CheckBox check_pet;
     @FXML private VBox petBox;
+    @FXML private TextField txt_pet_name;
+    @FXML private TextField txt_pet_type;
     @FXML private TextArea txt_pet_description;
 
     @FXML private PasswordField txt_current_password;
@@ -60,6 +69,7 @@ public class SettingsController {
     private final ReliefFacade facade = ReliefFacade.getInstance();
     private User user;
     private FamilyListEditor familyEditor;
+    private VolunteerSection volunteer;
 
     @FXML
     private void initialize() {
@@ -84,6 +94,10 @@ public class SettingsController {
 
         familyEditor = new FamilyListEditor(familyList, txt_family_name, txt_family_age, this::showError);
 
+        // Same volunteer question + skills as Sign Up (see VolunteerSection)
+        volunteer = new VolunteerSection(check_volunteer, volunteerQuizBox, txt_volunteer_answer,
+                volunteerMessage, volunteerSkillsBox, skillsPane);
+
         loadUser();
     }
 
@@ -103,19 +117,30 @@ public class SettingsController {
             txt_zip.setText(address.getZip());
         }
 
-        FormHelper.addSkillCheckboxes(skillsPane, user.getSkills());
+        // Volunteers (anyone with skills) start checked and verified, with their skills ticked
+        volunteer.load(user.getSkills());
 
         familyEditor.setMembers(user.getFamilyMembers());
         check_family.setSelected(!user.getFamilyMembers().isEmpty());
 
+        // Split "Dog named Buddy. Scared of storms" back into the Sign Up pet fields
         check_pet.setSelected(user.hasPet());
-        txt_pet_description.setText(user.getPetDescription() == null ? "" : user.getPetDescription());
+        String[] pet = FormHelper.parsePetDescription(user.getPetDescription());
+        txt_pet_name.setText(pet[0]);
+        txt_pet_type.setText(pet[1]);
+        txt_pet_description.setText(pet[2]);
     }
 
     @FXML
     void addFamilyMember(ActionEvent event) {
         hideMessage();
         familyEditor.addFromFields();
+    }
+
+    /** Verify button / Enter in the answer field (same as Sign Up). */
+    @FXML
+    void verifyVolunteer(ActionEvent event) {
+        volunteer.verify();
     }
 
     @FXML
@@ -156,11 +181,22 @@ public class SettingsController {
             }
         }
 
+        // Skills: same rules as Sign Up (opted in AND verified AND at least one skill)
+        ArrayList<Skill> skills = volunteer.collectSkills(this::showError);
+        if (skills == null) {
+            return; // error already shown
+        }
+
+        // Pet: same fields and same saved format as Sign Up
         boolean hasPet = check_pet.isSelected();
-        String petDescription = txt_pet_description.getText().trim();
-        if (hasPet && petDescription.isEmpty()) {
-            showError("Add a short description of your pet, or uncheck \"I have a pet\".");
-            return;
+        String petDescription = null;
+        if (hasPet) {
+            petDescription = FormHelper.buildPetDescription(
+                    txt_pet_name.getText(), txt_pet_type.getText(), txt_pet_description.getText());
+            if (petDescription == null) {
+                showError("Tell us your pet's name, type, or a short description.");
+                return;
+            }
         }
 
         String newPassword = null;
@@ -171,8 +207,6 @@ public class SettingsController {
             }
         }
 
-        ArrayList<Skill> skills = FormHelper.selectedSkills(skillsPane);
-
         // ---------- Everything is valid: apply and save ----------
         user.setFirstName(firstName);
         user.setLastName(lastName);
@@ -181,15 +215,17 @@ public class SettingsController {
         user.setAddress(new Address(street, city, state, zip));
         user.setSkills(skills);
         user.setFamilyMembers(family);
-        user.setPet(hasPet, hasPet ? petDescription : null);
+        user.setPet(hasPet, petDescription);
         if (newPassword != null) {
             user.setPassword(newPassword);
         }
 
         UserList.getInstance().save();
 
-        // Show the saved state (e.g. a typed-in family member now appears in the list)
+        // Show the saved state (e.g. a typed-in family member now appears in the list,
+        // and someone who stopped volunteering will have to answer the question again)
         familyEditor.setMembers(user.getFamilyMembers());
+        volunteer.load(user.getSkills());
         txt_family_name.clear();
         txt_family_age.clear();
         txt_current_password.clear();
