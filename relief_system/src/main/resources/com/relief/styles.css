@@ -208,6 +208,26 @@
 }
 .details-button:hover { -fx-background-color: #293343; }
 
+.success-ring {
+    -fx-fill: transparent;
+    -fx-stroke: #577f63;
+    -fx-stroke-width: 10;
+}
+
+.success-check {
+    -fx-fill: transparent;
+    -fx-stroke: #577f63;
+    -fx-stroke-width: 10;
+}
+
+.action-icon {
+    -fx-fill: transparent;
+    -fx-stroke: #c5c5c0;
+    -fx-stroke-width: 2.5;
+    -fx-stroke-line-cap: round;
+    -fx-stroke-line-join: round;
+}
+
 .progress-bar > .track {
     -fx-background-color: #d7d7d7;
     -fx-background-insets: 0;
