@@ -22,7 +22,7 @@
             ],
             "firstName" : "Hannah",
             "password" : "topS$cr$t",
-            "phoneNumber" : "000-867-5309",
+            "phoneNumber" : "0008675309",
             "id" : "14dd40d2-476b-4239-8fa9-1c09c4b5c86e",
             "age" : 33,
             "username" : "hwells"
@@ -45,7 +45,7 @@
             ],
             "firstName" : "Kyle",
             "password" : "892EijL0Ws",
-            "phoneNumber" : "000-9035-768",
+            "phoneNumber" : "0009035768",
             "id" : "531452be-95eb-4b2f-8450-7208fb0787ba",
             "age" : 31,
             "username" : "kyled"
@@ -80,7 +80,7 @@
             ],
             "firstName" : "Katrina",
             "password" : "brutus51",
-            "phoneNumber" : "000-835-4628",
+            "phoneNumber" : "0008354628",
             "id" : "1a1b7554-1c8b-48e0-9962-5c7c6599ca3b",
             "age" : 53,
             "username" : "katKane"
@@ -109,7 +109,7 @@
             ],
             "firstName" : "Marcus",
             "password" : "Bennett72!tools",
-            "phoneNumber" : "843-555-0101",
+            "phoneNumber" : "8435550101",
             "id" : "7d09e62a-f134-4f85-981c-2b6a03d7c459",
             "age" : 38,
             "username" : "mbennett"
@@ -132,7 +132,7 @@
             ],
             "firstName" : "Emily",
             "password" : "Emily48!rescue",
-            "phoneNumber" : "843-555-0102",
+            "phoneNumber" : "8435550102",
             "id" : "c2f8a731-6d04-48be-a592-0e7b13f9d865",
             "age" : 29,
             "username" : "enguyen"
@@ -165,7 +165,7 @@
             ],
             "firstName" : "Daniel",
             "password" : "Cooper63!drive",
-            "phoneNumber" : "843-555-0103",
+            "phoneNumber" : "8435550103",
             "id" : "a54b910e-82c7-463d-bf08-19e6d32a7c45",
             "age" : 44,
             "username" : "dparker"
@@ -188,7 +188,7 @@
             ],
             "firstName" : "Felix",
             "password" : "FReyesSh3lt3r$",
-            "phoneNumber" : "000-486-9462",
+            "phoneNumber" : "0004869462",
             "id" : "80f44ca0-d6d0-4c3e-a5b3-4ced91f6fa96",
             "age" : 41,
             "username" : "freyes"
@@ -212,7 +212,7 @@
             ],
             "firstName" : "Jane",
             "password" : "mysterry404",
-            "phoneNumber" : "000-124-8103",
+            "phoneNumber" : "0001248103",
             "id" : "c8fd04d8-af4f-4162-80b0-da1d21ad2fcc",
             "age" : 31,
             "username" : "j-doe"
@@ -235,7 +235,7 @@
             ],
             "firstName" : "Rosa",
             "password" : "F350Rosa!trk",
-            "phoneNumber" : "000-843-5590",
+            "phoneNumber" : "0008435590",
             "id" : "e9a2c7d5-3b16-4f84-8d0a-1c6e5b9f7a43",
             "age" : 45,
             "username" : "rosad"
@@ -264,7 +264,7 @@
             "skills" : [],
             "firstName" : "Michael",
             "password" : "Buddy&Sophie09",
-            "phoneNumber" : "000-843-2271",
+            "phoneNumber" : "0008432271",
             "id" : "1c185532-09ec-47c1-b6f7-6d1bff40e632",
             "age" : 41,
             "username" : "sophiesdad"

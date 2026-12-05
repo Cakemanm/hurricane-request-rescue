@@ -23,7 +23,7 @@
             <children>
                 <!-- Add your existing navigation handler here. -->
                 <Button text="&lt; Back" mnemonicParsing="false"
-                        styleClass="request-back" minHeight="38.0"/>
+                        styleClass="request-back" minHeight="38.0" onAction="#back"/>
 
                 <VBox alignment="TOP_CENTER" fillWidth="true">
                     <children>
@@ -73,11 +73,42 @@
                                         <VBox spacing="7.0">
                                             <children>
                                                 <Label text="Pickup Address" styleClass="request-field-label"/>
-                                                <TextField fx:id="addressField"
-                                                           promptText="Your pickup address"
+                                                <Label text="Street Address" styleClass="request-hint"/>
+                                                <TextField fx:id="streetField"
+                                                           promptText="Street address"
                                                            maxWidth="Infinity"/>
                                             </children>
                                         </VBox>
+                                        <VBox spacing="7.0">
+                                            <children>
+                                                <Label text="City" styleClass="request-field-label"/>
+                                                <TextField fx:id="cityField"
+                                                           promptText="City"
+                                                           maxWidth="Infinity"/>
+                                            </children>
+                                        </VBox>
+                                        <HBox spacing="12.0">
+                                            <children>
+                                                <VBox spacing="7.0" minWidth="0.0"
+                                                      prefWidth="130.0" HBox.hgrow="ALWAYS">
+                                                    <children>
+                                                        <Label text="State" styleClass="request-field-label"/>
+                                                        <TextField fx:id="stateField"
+                                                                   promptText="e.g. SC"
+                                                                   minWidth="0.0" maxWidth="Infinity"/>
+                                                    </children>
+                                                </VBox>
+                                                <VBox spacing="7.0" minWidth="0.0"
+                                                      prefWidth="180.0" HBox.hgrow="ALWAYS">
+                                                    <children>
+                                                        <Label text="ZIP Code" styleClass="request-field-label"/>
+                                                        <TextField fx:id="zipcodeField"
+                                                                   promptText="e.g. 29401"
+                                                                   minWidth="0.0" maxWidth="Infinity"/>
+                                                    </children>
+                                                </VBox>
+                                            </children>
+                                        </HBox>
                                         <VBox spacing="7.0">
                                             <children>
                                                 <Label text="Contact Number" styleClass="request-field-label"/>
@@ -150,7 +181,7 @@
                                     <children>
                                         <!-- Add your existing submit handler here. -->
                                         <Button text="Submit Request" mnemonicParsing="false"
-                                                styleClass="request-submit"
+                                                styleClass="request-submit" onAction="#submitRequest"
                                                 prefWidth="230.0" minHeight="44.0"/>
                                     </children>
                                 </HBox>

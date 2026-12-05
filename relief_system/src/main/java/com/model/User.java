@@ -324,4 +324,8 @@ public class User {
         this.hasPet = hasPet;
         this.petDescription = hasPet ? petDescription : null;
     }
+
+    public String numberToString(){
+        return this.phoneNumber.substring(0, 3) + "-" + this.phoneNumber.substring(3, 6) + "-" + this.phoneNumber.substring(6);
+    }
 }

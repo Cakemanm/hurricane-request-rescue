@@ -1,11 +1,14 @@
 package com.controllers;
 
+import java.io.IOException;
 import java.util.ArrayList;
 import java.util.Arrays;
 
+import com.location.Address;
 import com.model.ReliefFacade;
 import com.model.RequestType;
 import com.model.User;
+import com.relief.App;
 
 import javafx.event.ActionEvent;
 import javafx.fxml.FXML;
@@ -25,10 +28,11 @@ public class CreateRequestController {
     TextField urgencyField;
     @FXML
     TextArea descriptionField;
-    @FXML
-    TextField addressField;
-    @FXML
-    TextField numberField;
+    @FXML private TextField streetField;
+    @FXML private TextField cityField;
+    @FXML private TextField stateField;
+    @FXML private TextField zipcodeField;
+    @FXML TextField numberField;
     @FXML
     Button submitButton;
     @FXML
@@ -39,7 +43,8 @@ public class CreateRequestController {
 
     private String title;
     private ArrayList<String> description;
-    private String address;
+    private Address address;
+    private int urgency;
     private String phoneNumber;
     private ArrayList<RequestType> suggestedRequestTypes;
     private ArrayList<RequestType> selectedRequestTypes;
@@ -52,7 +57,11 @@ public class CreateRequestController {
 
     @FXML
     void initialize() {
-        addressField.setText(user.getAddress().toString());
+        Address userAddress = user.getAddress();
+        streetField.setText(userAddress.getStreet());
+        cityField.setText(userAddress.getCity());
+        stateField.setText(userAddress.getState());
+        zipcodeField.setText(userAddress.getZip());
         numberField.setText(user.getPhoneNumber());
         suggestedRequestTypes = defaultRequestTypes;
         selectedRequestTypes = new ArrayList<RequestType>();
@@ -120,5 +129,61 @@ public class CreateRequestController {
             i++;
         }
 
+    }
+
+    @FXML
+    void submitRequest(ActionEvent event) throws IOException {
+        title = titleField.getText();
+        description = new ArrayList<String>(Arrays.asList(descriptionField.getText().split("\n")));
+        address = new Address(streetField.getText(), cityField.getText(), stateField.getText(), zipcodeField.getText());
+        String temp = urgencyField.getText();
+        if(temp.matches("\\d+") && Integer.parseInt(temp) >= 1 && Integer.parseInt(temp) <= 10){
+            urgency = Integer.parseInt(urgencyField.getText());
+        } else {
+            searchFailText.setText("Urgency must be a number from 1 to 10.");
+            searchFailText.setVisible(true);
+            return;
+        }
+
+        if(numberField.getText().matches("\\d+") && numberField.getText().length() == 10)
+            phoneNumber = numberField.getText();
+        else {
+            searchFailText.setText("Phone number must be a valid US phone number.");
+            searchFailText.setVisible(true);
+            return;
+        }
+
+        urgency = urgencyField.getText().isEmpty() ? 2 : Integer.parseInt(urgencyField.getText());
+
+        if (title.isEmpty() || description.isEmpty() || address == null || phoneNumber.isEmpty()) {
+            searchFailText.setText("Please fill in all fields.");
+            searchFailText.setVisible(true);
+            return;
+        }
+
+        if (selectedRequestTypes.isEmpty()) {
+            searchFailText.setText("Please select at least one request type.");
+            searchFailText.setVisible(true);
+            return;
+        }
+
+        reliefFacade.createRequest(title, selectedRequestTypes, address, urgency, description);
+        searchFailText.setVisible(false);
+        titleField.clear();
+        descriptionField.clear();
+        streetField.clear();
+        cityField.clear();
+        stateField.clear();
+        zipcodeField.clear();
+        numberField.clear();
+        selectedRequestTypes.clear();
+        suggestedRequestTypes = defaultRequestTypes;
+        displayRequestTypes();
+        App.setRoot("request-submitted");
+    }
+
+    @FXML 
+    void back(ActionEvent event) throws IOException {
+        App.setRoot(ReliefFacade.backScreen);
     }
 }
