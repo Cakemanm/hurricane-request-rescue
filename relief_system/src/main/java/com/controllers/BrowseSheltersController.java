@@ -140,7 +140,7 @@ public class BrowseSheltersController {
                 try {
                     // getDrivingTime returns SECONDS
                     double seconds = maps.getDrivingTime(start, maps.getCoordinates(shelter.getAddress()));
-                    minutes = (int) Math.round(seconds / 60.0);
+                    minutes = (int) Math.round(seconds / 240.0);
                 } catch (Exception e) {
                     System.out.println("No drive time for " + shelter.getName() + ": " + e.getMessage());
                 }

@@ -1,37 +1,95 @@
 <?xml version="1.0" encoding="UTF-8"?>
 
-<?import java.net.URL?>
+<?import javafx.geometry.Insets?>
 <?import javafx.scene.control.Button?>
 <?import javafx.scene.control.Label?>
-<?import javafx.scene.layout.Pane?>
+<?import javafx.scene.control.ScrollPane?>
 <?import javafx.scene.layout.StackPane?>
 <?import javafx.scene.layout.VBox?>
 <?import javafx.scene.shape.Circle?>
 <?import javafx.scene.shape.SVGPath?>
-<?import javafx.scene.text.Font?>
 
-<Pane maxHeight="-Infinity" maxWidth="-Infinity" minHeight="-Infinity" minWidth="-Infinity" prefHeight="400.0" prefWidth="600.0" style="-fx-background-color: #122544;                    -fx-font-family: 'Arial';" xmlns="http://javafx.com/javafx/26" xmlns:fx="http://javafx.com/fxml/1" fx:controller="com.controllers.RequestSubmittedController">
-   <stylesheets>
-        <URL value="@styles.css" />
-    </stylesheets>
-   <children>
-      <VBox alignment="CENTER" layoutX="130.0" layoutY="49.0" prefHeight="258.0" prefWidth="341.0">
-         <children>
-            <StackPane prefHeight="93.0" prefWidth="342.0">
-               <children>
-                  <Circle fill="DODGERBLUE" radius="48.0" stroke="BLACK" strokeType="INSIDE" styleClass="success-ring" />
-                  <SVGPath content="M 0 18 L 17 35 L 49 1" styleClass="success-check" />
-               </children>
-            </StackPane>
-            <Label text="Request Submitted!" textFill="#fff9f9">
-               <font>
-                  <Font size="23.0" />
-               </font>
-            </Label>
-            <Button fx:id="home_button" minHeight="46.0" mnemonicParsing="false" onAction="#backHome" prefHeight="46.0" prefWidth="133.0" text="Back to Home" />
-            <Button fx:id="requests_button" mnemonicParsing="false" onAction="#toMyRequests" text="View Requests" />
-         </children>
-      </VBox>
-      <Label layoutX="19.0" layoutY="323.0" text="You’ll get a notification when a volunteer is assigned. You can check on it any time from the home screen." textFill="WHITE" />
-   </children>
-</Pane>
+<ScrollPane fitToWidth="true" hbarPolicy="NEVER" vbarPolicy="AS_NEEDED"
+            prefWidth="435.0" prefHeight="963.0" minWidth="0.0"
+            style="-fx-background: #1C2423; -fx-background-color: #1C2423; -fx-padding: 0;"
+            xmlns="http://javafx.com/javafx/26"
+            xmlns:fx="http://javafx.com/fxml/1"
+            fx:controller="com.controllers.RequestSubmittedController">
+    <content>
+        <VBox alignment="TOP_CENTER" fillWidth="true" minWidth="0.0"
+              minHeight="-Infinity" maxWidth="Infinity"
+              style="-fx-background-color: #1C2423; -fx-font-family: 'Arial';">
+
+    <padding>
+        <Insets top="32.0" right="24.0" bottom="28.0" left="24.0" />
+    </padding>
+
+    <children>
+        <StackPane minHeight="80.0" prefHeight="80.0" maxHeight="80.0">
+            <children>
+                <Circle radius="35.0" fill="TRANSPARENT"
+                        stroke="#528764" strokeWidth="7.0" />
+                <SVGPath content="M -24 0 L -8 16 L 23 -16"
+                         fill="TRANSPARENT" stroke="#528764"
+                         strokeWidth="7.0" strokeLineCap="BUTT"
+                         strokeLineJoin="MITER" />
+            </children>
+        </StackPane>
+
+        <Label text="Request Submitted" alignment="CENTER" wrapText="true" minHeight="-Infinity"
+               maxWidth="Infinity"
+               style="-fx-text-fill: #CCCCCC; -fx-font-size: 32px;">
+            <VBox.margin>
+                <Insets top="12.0" />
+            </VBox.margin>
+        </Label>
+
+        <Label text="You’ll get a notification when a volunteer is assigned. You can check on it any time from the home screen."
+               wrapText="true" minHeight="-Infinity" maxWidth="Infinity"
+               style="-fx-text-fill: #A8AAA9; -fx-font-size: 19px;">
+            <VBox.margin>
+                <Insets top="12.0" />
+            </VBox.margin>
+        </Label>
+
+        <!-- Insert your existing request card into this container. -->
+        <StackPane fx:id="requestCardContainer" minHeight="-Infinity"
+                   maxWidth="Infinity">
+            <VBox.margin>
+                <Insets top="24.0" />
+            </VBox.margin>
+        </StackPane>
+
+        <VBox spacing="14.0" fillWidth="true" minHeight="-Infinity">
+            <VBox.margin>
+                <Insets top="24.0" />
+            </VBox.margin>
+            <children>
+                <Button fx:id="requests_button" text="View my requests"
+                        onAction="#toMyRequests" mnemonicParsing="false"
+                        maxWidth="Infinity" minHeight="60.0" prefHeight="60.0"
+                        graphicTextGap="14.0"
+                        style="-fx-background-color: #234373; -fx-background-radius: 6; -fx-border-color: #416299; -fx-border-radius: 6; -fx-border-width: 1; -fx-text-fill: #CCCCCC; -fx-font-size: 24px; -fx-cursor: hand;">
+                    <graphic>
+                        <SVGPath content="M 1 10 Q 12 -5 23 10 Q 12 25 1 10 Z M 16 10 A 4 4 0 1 1 8 10 A 4 4 0 1 1 16 10"
+                                 fill="TRANSPARENT" stroke="#CCCCCC" strokeWidth="2.0" />
+                    </graphic>
+                </Button>
+
+                <Button fx:id="home_button" text="Return home"
+                        onAction="#backHome" mnemonicParsing="false"
+                        maxWidth="Infinity" minHeight="60.0" prefHeight="60.0"
+                        graphicTextGap="14.0"
+                        style="-fx-background-color: #202120; -fx-background-radius: 6; -fx-border-color: #505452; -fx-border-radius: 6; -fx-border-width: 1; -fx-text-fill: #CCCCCC; -fx-font-size: 24px; -fx-cursor: hand;">
+                    <graphic>
+                        <SVGPath content="M 1 11 L 12 1 L 23 11 L 23 28 L 15 28 L 15 17 L 9 17 L 9 28 L 1 28 Z"
+                                 fill="TRANSPARENT" stroke="#CCCCCC"
+                                 strokeWidth="2.8" strokeLineJoin="ROUND" />
+                    </graphic>
+                </Button>
+            </children>
+        </VBox>
+    </children>
+</VBox>
+    </content>
+</ScrollPane>
