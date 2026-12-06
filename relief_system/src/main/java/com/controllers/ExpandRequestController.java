@@ -173,6 +173,10 @@ public class ExpandRequestController {
         request.setStatus(selectedStatus);
         requestFeed.save();
 
+        if (selectedStatus == RequestStatus.COMPLETED) {
+            App.setRoot("request_complete");
+            return;
+        }
         // Refresh the status displayed on this screen.
         status.setText(selectedStatus.label);
         requestProgressController.setValues(request);
