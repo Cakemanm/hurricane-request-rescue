@@ -8,7 +8,7 @@
 <?import javafx.scene.web.WebView?>
 <?import java.net.URL?>
 
-<BorderPane prefHeight="650.0" prefWidth="900.0" xmlns="http://javafx.com/javafx/26" xmlns:fx="http://javafx.com/fxml/1" fx:controller="com.controllers.MapController">
+<BorderPane prefHeight="650.0" prefWidth="900.0" xmlns="http://javafx.com/javafx/26" xmlns:fx="http://javafx.com/fxml/1" fx:controller="com.controllers.MapController" style="-fx-background-color: #122544; -fx-font-family: 'Arial';">
     <stylesheets>
         <URL value="@styles.css" />
     </stylesheets>
@@ -20,9 +20,9 @@
 
             <children>
             <Button fx:id="back_home_button" mnemonicParsing="false" onAction="#backHome" text="Home" />
-                <Label style="-fx-font-size: 22px; -fx-font-weight: bold;" text="Hurricane Shelter Map" />
+                <Label style="-fx-font-size: 22px; -fx-font-weight: bold;" text="Hurricane Shelter Map" textFill="#fff9f9" />
 
-                <Label fx:id="closestShelterLabel" text="Closest shelter: Loading..." />
+                <Label fx:id="closestShelterLabel" text="Closest shelter: Loading..." textFill="#fff9f9" />
             </children>
         </VBox>
     </top>
