@@ -1,0 +1,195 @@
+<?xml version="1.0" encoding="UTF-8"?>
+
+<?import java.net.URL?>
+<?import javafx.geometry.Insets?>
+<?import javafx.scene.control.*?>
+<?import javafx.scene.layout.*?>
+<?import javafx.scene.shape.SVGPath?>
+
+<ScrollPane xmlns="http://javafx.com/javafx/26"
+            xmlns:fx="http://javafx.com/fxml/1"
+            fx:controller="com.controllers.CreateRequestController"
+            styleClass="create-request-page"
+            fitToWidth="true" hbarPolicy="NEVER"
+            prefWidth="390.0" prefHeight="740.0">
+    <stylesheets>
+        <URL value="@create-request.css"/>
+    </stylesheets>
+    <content>
+        <VBox fillWidth="true" spacing="26.0">
+            <padding>
+                <Insets top="18.0" right="22.0" bottom="30.0" left="22.0"/>
+            </padding>
+            <children>
+                <!-- Add your existing navigation handler here. -->
+                <Button text="&lt; Back" mnemonicParsing="false"
+                        styleClass="request-back" minHeight="38.0" onAction="#back"/>
+
+                <VBox alignment="TOP_CENTER" fillWidth="true">
+                    <children>
+                        <VBox maxWidth="560.0" fillWidth="true" spacing="28.0">
+                            <children>
+                                <VBox spacing="10.0" alignment="TOP_CENTER">
+                                    <children>
+                                        <Label text="Create a Relief Request"
+                                               styleClass="request-title"
+                                               wrapText="true" textAlignment="CENTER"
+                                               alignment="CENTER" maxWidth="Infinity"/>
+                                        <Label text="Tell us what happened. Volunteers and responders near you will see this right away."
+                                               styleClass="request-intro"
+                                               wrapText="true" maxWidth="Infinity"/>
+                                    </children>
+                                </VBox>
+
+                                <VBox spacing="18.0">
+                                    <children>
+                                        <HBox spacing="10.0" alignment="TOP_LEFT">
+                                            <children>
+                                                <Label text="1" styleClass="request-step"
+                                                       minWidth="27.0" minHeight="27.0"
+                                                       alignment="CENTER"/>
+                                                <Label text="Basic Information"
+                                                       styleClass="request-section-title"
+                                                       wrapText="true" HBox.hgrow="ALWAYS"/>
+                                            </children>
+                                        </HBox>
+
+                                        <VBox spacing="7.0">
+                                            <children>
+                                                <Label text="Title" styleClass="request-field-label"/>
+                                                <TextField fx:id="titleField"
+                                                           promptText="e.g. Flooded Kitchen"
+                                                           maxWidth="Infinity"/>
+                                            </children>
+                                        </VBox>
+                                        <VBox spacing="7.0">
+                                            <children>
+                                                <Label text="Urgency (1–10)" styleClass="request-field-label"/>
+                                                <TextField fx:id="urgencyField"
+                                                           promptText="Enter a number from 1 to 10"
+                                                           maxWidth="Infinity"/>
+                                            </children>
+                                        </VBox>
+                                        <VBox spacing="7.0">
+                                            <children>
+                                                <Label text="Pickup Address" styleClass="request-field-label"/>
+                                                <Label text="Street Address" styleClass="request-hint"/>
+                                                <TextField fx:id="streetField"
+                                                           promptText="Street address"
+                                                           maxWidth="Infinity"/>
+                                            </children>
+                                        </VBox>
+                                        <VBox spacing="7.0">
+                                            <children>
+                                                <Label text="City" styleClass="request-field-label"/>
+                                                <TextField fx:id="cityField"
+                                                           promptText="City"
+                                                           maxWidth="Infinity"/>
+                                            </children>
+                                        </VBox>
+                                        <HBox spacing="12.0">
+                                            <children>
+                                                <VBox spacing="7.0" minWidth="0.0"
+                                                      prefWidth="130.0" HBox.hgrow="ALWAYS">
+                                                    <children>
+                                                        <Label text="State" styleClass="request-field-label"/>
+                                                        <TextField fx:id="stateField"
+                                                                   promptText="e.g. SC"
+                                                                   minWidth="0.0" maxWidth="Infinity"/>
+                                                    </children>
+                                                </VBox>
+                                                <VBox spacing="7.0" minWidth="0.0"
+                                                      prefWidth="180.0" HBox.hgrow="ALWAYS">
+                                                    <children>
+                                                        <Label text="ZIP Code" styleClass="request-field-label"/>
+                                                        <TextField fx:id="zipcodeField"
+                                                                   promptText="e.g. 29401"
+                                                                   minWidth="0.0" maxWidth="Infinity"/>
+                                                    </children>
+                                                </VBox>
+                                            </children>
+                                        </HBox>
+                                        <VBox spacing="7.0">
+                                            <children>
+                                                <Label text="Contact Number" styleClass="request-field-label"/>
+                                                <TextField fx:id="numberField"
+                                                           promptText="Your phone number"
+                                                           maxWidth="Infinity"/>
+                                            </children>
+                                        </VBox>
+                                        <VBox spacing="7.0">
+                                            <children>
+                                                <Label text="Description" styleClass="request-field-label"/>
+                                                <TextArea fx:id="descriptionField"
+                                                          wrapText="true"
+                                                          prefRowCount="5"
+                                                          prefHeight="140.0" minHeight="140.0"
+                                                          maxWidth="Infinity"
+                                                          promptText="Briefly describe what you need help with. Include details such as group size, medical needs, or the number of volunteers needed."/>
+                                            </children>
+                                        </VBox>
+                                    </children>
+                                </VBox>
+
+                                <VBox spacing="16.0">
+                                    <children>
+                                        <HBox spacing="10.0" alignment="TOP_LEFT">
+                                            <children>
+                                                <Label text="2" styleClass="request-step"
+                                                       minWidth="27.0" minHeight="27.0"
+                                                       alignment="CENTER"/>
+                                                <Label text="What do you need help with?"
+                                                       styleClass="request-section-title"
+                                                       wrapText="true" HBox.hgrow="ALWAYS"/>
+                                            </children>
+                                        </HBox>
+
+                                        <HBox styleClass="request-search-box"
+                                              alignment="CENTER_LEFT" spacing="10.0">
+                                            <children>
+                                                <SVGPath styleClass="request-search-icon"
+                                                         content="M 7 0 A 7 7 0 1 0 7 14 A 7 7 0 1 0 7 0 M 12 12 L 18 18"
+                                                         mouseTransparent="true"/>
+                                                <TextField fx:id="searchField"
+                                                           styleClass="request-search-field"
+                                                           promptText="Search for relevant tags"
+                                                           onAction="#searchRequestTypes"
+                                                           minWidth="0.0"
+                                                           HBox.hgrow="ALWAYS"/>
+                                            </children>
+                                        </HBox>
+
+                                        <Label text="Press Enter to search. Click a tag to select or remove it."
+                                               styleClass="request-hint" wrapText="true"/>
+                                        <Label fx:id="searchFailText"
+                                               styleClass="request-search-error"
+                                               visible="false"
+                                               managed="${searchFailText.visible}"
+                                               wrapText="true"/>
+
+                                        <!-- The controller supplies the clickable labels. -->
+                                        <FlowPane fx:id="requestTypesPane"
+                                                  hgap="10.0" vgap="10.0"
+                                                  prefWrapLength="320.0"/>
+                                    </children>
+                                </VBox>
+
+                                <HBox alignment="CENTER">
+                                    <padding>
+                                        <Insets top="14.0"/>
+                                    </padding>
+                                    <children>
+                                        <!-- Add your existing submit handler here. -->
+                                        <Button text="Submit Request" mnemonicParsing="false"
+                                                styleClass="request-submit" onAction="#submitRequest"
+                                                prefWidth="230.0" minHeight="44.0"/>
+                                    </children>
+                                </HBox>
+                            </children>
+                        </VBox>
+                    </children>
+                </VBox>
+            </children>
+        </VBox>
+    </content>
+</ScrollPane>

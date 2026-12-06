@@ -227,3 +227,24 @@
     -fx-stroke-line-cap: round;
     -fx-stroke-line-join: round;
 }
+
+.progress-bar > .track {
+    -fx-background-color: #d7d7d7;
+    -fx-background-insets: 0;
+    -fx-background-radius: 10;
+}
+
+.progress-bar > .bar {
+    -fx-background-color: -fx-accent;
+    -fx-background-insets: 0;
+    -fx-background-radius: 10;
+    -fx-padding: 0;
+}
+
+.progress-check {
+    -fx-fill: transparent;
+    -fx-stroke: white;
+    -fx-stroke-width: 2;
+    -fx-stroke-line-cap: round;
+    -fx-stroke-line-join: round;
+}

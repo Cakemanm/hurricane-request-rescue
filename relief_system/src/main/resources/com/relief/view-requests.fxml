@@ -1,0 +1,111 @@
+<?xml version="1.0" encoding="UTF-8"?>
+
+<?import javafx.geometry.Insets?>
+<?import javafx.scene.control.Button?>
+<?import javafx.scene.control.ScrollPane?>
+<?import javafx.scene.layout.HBox?>
+<?import javafx.scene.layout.Region?>
+<?import javafx.scene.layout.VBox?>
+<?import javafx.scene.text.Text?>
+
+<ScrollPane fx:id="requestScroll"
+            xmlns="http://javafx.com/javafx/26"
+            xmlns:fx="http://javafx.com/fxml/1"
+            fx:controller="com.controllers.ViewRequestsController"
+            fitToWidth="true"
+            hbarPolicy="NEVER"
+            prefWidth="377.0"
+            prefHeight="750.0"
+            minWidth="0.0"
+            minHeight="0.0"
+            maxWidth="Infinity"
+            maxHeight="Infinity"
+            style="-fx-background: #1c2321;
+                   -fx-background-color: #1c2321;
+                   -fx-padding: 0;
+                   -fx-border-width: 0;">
+
+    <content>
+        <VBox fillWidth="true"
+              minWidth="0.0"
+              minHeight="${requestScroll.viewportBounds.height}"
+              style="-fx-background-color: #1c2321;
+                     -fx-font-family: 'System';">
+
+            <!-- Top navigation -->
+            <HBox alignment="CENTER_LEFT"
+                  style="-fx-background-color: #191a1c;
+                         -fx-border-color: transparent transparent #373b3a transparent;
+                         -fx-border-width: 0 0 1 0;">
+
+                <padding>
+                    <Insets top="8.0" right="12.0"
+                            bottom="8.0" left="8.0"/>
+                </padding>
+
+                <Button fx:id="BackMenu"
+                        text="&lt; Back"
+                        onAction="#back"
+                        mnemonicParsing="false"
+                        prefHeight="44.0"
+                        style="-fx-background-color: transparent;
+                               -fx-background-radius: 12;
+                               -fx-border-color: #315d88;
+                               -fx-border-radius: 12;
+                               -fx-padding: 10 18;
+                               -fx-text-fill: #9fc5df;
+                               -fx-font-size: 14px;
+                               -fx-cursor: hand;"/>
+            </HBox>
+
+            <!-- Main page content -->
+            <VBox fillWidth="true"
+                  minWidth="0.0"
+                  spacing="18.0"
+                  VBox.vgrow="ALWAYS">
+
+                <padding>
+                    <Insets top="22.0" right="22.0"
+                            bottom="24.0" left="22.0"/>
+                </padding>
+
+                <VBox spacing="10.0">
+                    <Text fx:id="browseRequests"
+                          text="Browse Requests"
+                          fill="#f0f1f1"
+                          style="-fx-font-size: 30px;"/>
+
+                    <Text text="Unassigned requests matched with your volunteer criteria and sorted by drive time from your location."
+                          wrappingWidth="${requestContainer.width}"
+                          fill="#9daebc"
+                          style="-fx-font-size: 13px;"/>
+                </VBox>
+
+                <!-- Cards added by the controller -->
+                <VBox fx:id="requestContainer"
+                      fillWidth="true"
+                      minWidth="0.0"
+                      spacing="16.0"/>
+
+                <!-- Pushes Home toward the bottom on shorter lists -->
+                <Region minHeight="24.0"
+                        VBox.vgrow="ALWAYS"/>
+
+                <Button fx:id="homeButton"
+                        text="⌂  Return home"
+                        onAction="#home"
+                        mnemonicParsing="false"
+                        maxWidth="Infinity"
+                        prefHeight="50.0"
+                        style="-fx-background-color: #202221;
+                               -fx-background-radius: 8;
+                               -fx-border-color: #535a56;
+                               -fx-border-radius: 8;
+                               -fx-text-fill: #d7d9d8;
+                               -fx-font-size: 18px;
+                               -fx-padding: 10 16;
+                               -fx-cursor: hand;"/>
+            </VBox>
+        </VBox>
+    </content>
+</ScrollPane>

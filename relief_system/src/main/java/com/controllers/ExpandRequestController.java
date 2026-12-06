@@ -17,6 +17,8 @@ import javafx.scene.text.Text;
 import javafx.scene.control.Button;
 import javafx.scene.control.Label;
 import javafx.scene.layout.FlowPane;
+import javafx.scene.control.ComboBox;
+import javafx.util.StringConverter;
 
 public class ExpandRequestController {
     ReliefFacade reliefFacade = ReliefFacade.getInstance();
@@ -43,6 +45,8 @@ public class ExpandRequestController {
     @FXML
     private FlowPane requestTypesPane;
     @FXML private Button claimRequest; // was declared as a Label with no fx:id, so it was always null
+    @FXML private ComboBox<RequestStatus> statusComboBox;
+    @FXML private RequestProgressController requestProgressController;
 
     @FXML
     void initialize() throws IOException, InterruptedException {
@@ -52,9 +56,9 @@ public class ExpandRequestController {
         title.setText(request.getTitle());
         status.setText(request.getStatus().label);
         address.setText(request.getAddress().toString());
-        phoneNumber.setText(request.getRequester().getPhoneNumber());
+        phoneNumber.setText(request.getRequester().numberToString());
         volunteer.setText(request.getResponder() == null ? "Unassigned"
-                : request.getResponder().getFullName() + ", " + request.getResponder().getPhoneNumber());
+                : request.getResponder().getFullName() + ", " + request.getResponder().numberToString());
         description.setText(request.getCommentsFull());
 
         String urgencyTextString = "";
@@ -111,6 +115,29 @@ public class ExpandRequestController {
                     || request.getStatus() == RequestStatus.BACKUP_REQUESTED);
         claimRequest.setVisible(canClaim);
         claimRequest.setManaged(canClaim);
+
+        statusComboBox.setEditable(false);
+        statusComboBox.getItems().setAll(RequestStatus.values());
+
+        statusComboBox.setConverter(new StringConverter<RequestStatus>() {
+         @Override
+        public String toString(RequestStatus value) {
+            return value == null ? "" : value.label;
+        }
+
+        @Override
+        public RequestStatus fromString(String text) {
+            for (RequestStatus value : RequestStatus.values()) {
+                if (value.label.equals(text)) {
+                    return value;
+                }
+            }
+            return null;
+        }
+        });
+
+        statusComboBox.setValue(request.getStatus());
+        requestProgressController.setValues(request);
     }
 
     @FXML
@@ -120,7 +147,8 @@ public class ExpandRequestController {
 
     @FXML
     void backRequests(ActionEvent event) throws IOException {
-        App.setRoot("my-requests");
+        App.setRoot(ReliefFacade.backScreen);
+
     }
 
     @FXML 
@@ -133,5 +161,35 @@ public class ExpandRequestController {
             App.setRoot("my-requests");
         }
     }
+
+    @FXML
+    private void handleUpdateStatus(ActionEvent event) throws IOException {
+        RequestStatus selectedStatus = statusComboBox.getValue();
+
+        if (selectedStatus == null || selectedStatus == request.getStatus()) {
+            return;
+        }
+
+        request.setStatus(selectedStatus);
+        requestFeed.save();
+
+        if (selectedStatus == RequestStatus.COMPLETED) {
+            App.setRoot("request_complete");
+            return;
+        }
+        // Refresh the status displayed on this screen.
+        status.setText(selectedStatus.label);
+        requestProgressController.setValues(request);
+
+        // Update whether the Claim Request button should appear.
+        boolean canClaim = user.isVolunteer()
+            && request.getResponder() == null
+            && request.getRequester() != user
+            && (selectedStatus == RequestStatus.PENDING
+                || selectedStatus == RequestStatus.BACKUP_REQUESTED);
+
+        claimRequest.setVisible(canClaim);
+        claimRequest.setManaged(canClaim);
+}
 
 }
