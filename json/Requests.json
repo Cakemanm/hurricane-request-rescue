@@ -17,7 +17,7 @@
             "id" : "88eb85df-d238-4a83-a0f5-e5aa5948d6ff",
             "title" : "Fracture Care and Supplies",
             "reportedUrgency" : 8,
-            "status" : "COMPLETED",
+            "status" : "AT_SITE",
             "requestTypes" : [
                   "BROKEN_BONE",
                   "RESOURCE"
@@ -61,7 +61,7 @@
             "id" : "6e39c420-7ba8-4f61-92d3-805ca1b74e96",
             "title" : "Bridge Collapse Rescue",
             "reportedUrgency" : 10,
-            "status" : "PENDING",
+            "status" : "COMPLETED",
             "requestTypes" : [
                   "MEDICAL_ASSISTANCE",
                   "TRANSPORTATION",

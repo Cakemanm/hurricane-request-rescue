@@ -37,8 +37,6 @@
                         </StackPane>
                     </children>
                 </HBox>
-                <Text fx:id="dateSubmitted" text="Submitted today, 9:12 AM"
-                      wrappingWidth="${card.width - 40}" styleClass="submitted-text"/>
             </children>
         </VBox>
 

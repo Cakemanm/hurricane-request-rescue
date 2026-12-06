@@ -6,17 +6,20 @@ import java.util.Arrays;
 
 import com.location.Address;
 import com.model.ReliefFacade;
+import com.model.Request;
 import com.model.RequestType;
 import com.model.User;
 import com.relief.App;
 
 import javafx.event.ActionEvent;
 import javafx.fxml.FXML;
+import javafx.fxml.FXMLLoader;
 import javafx.scene.control.Button;
 import javafx.scene.control.Label;
 import javafx.scene.control.TextArea;
 import javafx.scene.control.TextField;
 import javafx.scene.layout.FlowPane;
+import javafx.scene.layout.VBox;
 import javafx.scene.text.Text;
 
 public class CreateRequestController {
@@ -117,7 +120,7 @@ public class CreateRequestController {
             }
         }
         int i = selectedRequestTypes.size();
-        while (i < suggestedRequestTypes.size() + selectedRequestTypes.size() && i < 8) {
+        while (i < suggestedRequestTypes.size() + selectedRequestTypes.size() && i < 10) {
             RequestType type = suggestedRequestTypes.get(i - selectedRequestTypes.size());
             Label badge = new Label("+ " + type.label);
             badge.getStyleClass().add("request-type-suggested");
@@ -167,7 +170,7 @@ public class CreateRequestController {
             return;
         }
 
-        reliefFacade.createRequest(title, selectedRequestTypes, address, urgency, description);
+        reliefFacade.createRequest(title, new ArrayList<>(selectedRequestTypes), address, urgency, description);
         searchFailText.setVisible(false);
         titleField.clear();
         descriptionField.clear();
@@ -179,7 +182,10 @@ public class CreateRequestController {
         selectedRequestTypes.clear();
         suggestedRequestTypes = defaultRequestTypes;
         displayRequestTypes();
-        App.setRoot("request-submitted");
+        Request request = reliefFacade.getCurrentUser().getRequests().get(reliefFacade.getCurrentUser().getRequests().size() - 1);
+        reliefFacade.setSelectedRequest(request);
+
+        App.setRoot("request_submitted");
     }
 
     @FXML 

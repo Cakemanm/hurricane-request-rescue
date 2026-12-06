@@ -35,7 +35,6 @@ public class RequestCardPersonalController {
         this.request = request;
         title.setText(request.getTitle());
         status.setText(request.getStatus().label);
-        dateSubmitted.setText(""); // Supply the real date using setSubmittedText().
 
         requestTypesPane.getChildren().clear();
 
