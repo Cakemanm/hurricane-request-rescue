@@ -1,0 +1,179 @@
+.create-request-page {
+    -fx-background: #1c2321;
+    -fx-background-color: #1c2321;
+    -fx-border-width: 0;
+    -fx-padding: 0;
+    -fx-font-family: "System";
+    -fx-font-size: 14px;
+}
+.create-request-page > .viewport,
+.create-request-page > .viewport > .vbox {
+    -fx-background-color: #1c2321;
+}
+.create-request-page .label {
+    -fx-text-fill: #d0d1cd;
+}
+.create-request-page .request-title {
+    -fx-font-size: 30px;
+    -fx-font-weight: bold;
+}
+.create-request-page .request-intro {
+    -fx-font-size: 14px;
+    -fx-text-fill: #9fc3da;
+    -fx-line-spacing: 3px;
+}
+.create-request-page .request-section-title {
+    -fx-font-size: 20px;
+    -fx-font-weight: bold;
+}
+.create-request-page .request-step {
+    -fx-background-color: #203e63;
+    -fx-background-radius: 7px;
+    -fx-text-fill: #b9d7ed;
+    -fx-font-size: 18px;
+    -fx-font-weight: bold;
+}
+.create-request-page .request-field-label {
+    -fx-font-size: 13px;
+    -fx-font-weight: bold;
+}
+.create-request-page .text-field,
+.create-request-page .text-area {
+    -fx-background-color: #181b1a;
+    -fx-background-insets: 0;
+    -fx-background-radius: 8px;
+    -fx-border-color: #49514e;
+    -fx-border-radius: 8px;
+    -fx-border-width: 1px;
+    -fx-text-fill: #e0e1dd;
+    -fx-prompt-text-fill: #858f8a;
+    -fx-highlight-fill: #2b527e;
+    -fx-highlight-text-fill: white;
+    -fx-font-size: 14px;
+    -fx-padding: 10px 12px;
+}
+.create-request-page .text-field:focused,
+.create-request-page .text-area:focused {
+    -fx-border-color: #73a9cc;
+}
+.create-request-page .text-area {
+    -fx-padding: 0;
+}
+.create-request-page .text-area .scroll-pane,
+.create-request-page .text-area .scroll-pane .viewport {
+    -fx-background-color: transparent;
+}
+.create-request-page .text-area .content {
+    -fx-background-color: #181b1a;
+    -fx-background-radius: 8px;
+    -fx-padding: 12px;
+}
+.create-request-page .request-back {
+    -fx-background-color: #191e1c;
+    -fx-background-radius: 15px;
+    -fx-border-color: #2b6082;
+    -fx-border-radius: 15px;
+    -fx-text-fill: #a2c8e0;
+    -fx-padding: 8px 18px;
+    -fx-font-size: 14px;
+    -fx-cursor: hand;
+}
+.create-request-page .request-back:hover {
+    -fx-background-color: #24312f;
+}
+.create-request-page .request-search-box {
+    -fx-background-color: #181b1a;
+    -fx-background-radius: 10px;
+    -fx-border-color: #495b60;
+    -fx-border-radius: 10px;
+    -fx-padding: 2px 12px;
+}
+/* JavaFX also styles the field itself on focus. */
+.create-request-page .request-search-box .request-search-field {
+    -fx-background-color: transparent;
+    -fx-border-color: transparent;
+    -fx-padding: 10px 0;
+}
+.create-request-page .request-search-box .request-search-field:focused {
+    -fx-background-color: #202b2a;
+    -fx-background-radius: 5px;
+}
+.create-request-page .request-search-icon {
+    -fx-fill: transparent;
+    -fx-stroke: #9fc3da;
+    -fx-stroke-width: 1.7px;
+    -fx-stroke-line-cap: round;
+}
+.create-request-page .request-hint {
+    -fx-text-fill: #9ca7a1;
+    -fx-font-size: 12px;
+}
+.create-request-page .request-search-error {
+    -fx-text-fill: #f0a18c;
+    -fx-font-size: 13px;
+}
+/* These match the classes assigned to labels by your controller. */
+.create-request-page #requestTypesPane .label {
+    -fx-padding: 7px 13px;
+    -fx-background-radius: 20px;
+    -fx-border-radius: 20px;
+    -fx-font-size: 12px;
+    -fx-cursor: hand;
+}
+.create-request-page #requestTypesPane .request-type-suggested {
+    -fx-background-color: transparent;
+    -fx-border-color: #56625b;
+    -fx-text-fill: #c7cfc8;
+}
+.create-request-page #requestTypesPane .request-type-suggested:hover {
+    -fx-background-color: #2a3531;
+    -fx-border-color: #8cb5d0;
+}
+.create-request-page #requestTypesPane .request-type-selected {
+    -fx-background-color: linear-gradient(to bottom, #2b5284, #203d66);
+    -fx-border-color: #4c78a4;
+    -fx-text-fill: #f0f3f6;
+    -fx-font-weight: bold;
+}
+.create-request-page #requestTypesPane .request-type-selected:hover {
+    -fx-background-color: #315b8b;
+}
+.create-request-page .request-submit {
+    -fx-background-color: #e77726;
+    -fx-background-radius: 24px;
+    -fx-text-fill: white;
+    -fx-font-size: 14px;
+    -fx-font-weight: bold;
+    -fx-padding: 12px 24px;
+    -fx-cursor: hand;
+}
+.create-request-page .request-submit:hover {
+    -fx-background-color: #f18a3d;
+}
+.create-request-page .request-submit:pressed {
+    -fx-background-color: #c96019;
+}
+.create-request-page .button:focused {
+    -fx-border-color: #a2c8e0;
+    -fx-border-radius: 24px;
+}
+
+.request-type-selected {
+    -fx-background-color: #223f70;
+    -fx-background-radius: 8;
+    -fx-border-color: #4269a2; 
+    -fx-border-radius: 8;
+    -fx-padding: 5 8;
+    -fx-text-fill: #edf2fc;
+    -fx-font-size: 11px;
+}
+
+.request-type-suggested {
+    -fx-background-color: transparent;
+    -fx-background-radius: 8;
+    -fx-border-color: #4F5457;
+    -fx-border-radius: 8;
+    -fx-padding: 5 8;
+    -fx-text-fill: #edf2fc;
+    -fx-font-size: 11px;
+}

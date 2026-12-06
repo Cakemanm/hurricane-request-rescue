@@ -1,0 +1,72 @@
+<?xml version="1.0" encoding="UTF-8"?>
+
+<?import javafx.geometry.Insets?>
+<?import javafx.scene.control.Label?>
+<?import javafx.scene.control.ProgressBar?>
+<?import javafx.scene.layout.FlowPane?>
+<?import javafx.scene.layout.HBox?>
+<?import javafx.scene.layout.VBox?>
+<?import java.net.URL?>
+
+<VBox xmlns="http://javafx.com/javafx/26"
+      xmlns:fx="http://javafx.com/fxml/1"
+      fx:controller="com.controllers.RequestCardVolunteerController"
+      prefWidth="320.0"
+      minWidth="0.0"
+      maxWidth="Infinity"
+      spacing="10.0"
+      style="-fx-background-color: #191A1C;
+             -fx-background-radius: 12;
+             -fx-font-family: 'System';">
+
+    <padding>
+        <Insets top="18.0" right="20.0"
+                bottom="20.0" left="20.0"/>
+    </padding>
+
+    <Label fx:id="titleLabel"
+           text="Transport to Medical Shelter"
+           wrapText="true"
+           maxWidth="Infinity"
+           style="-fx-text-fill: #d7d7d7;
+                  -fx-font-size: 16px;
+                  -fx-font-weight: bold;"/>
+
+    <Label fx:id="nameAndDriveTime"
+           text="Request Requester, 13 mins away"
+           wrapText="true"
+           style="-fx-text-fill: #dedede;
+                  -fx-font-size: 12px;"/>
+
+    <HBox alignment="CENTER_LEFT" spacing="6.0">
+        <Label fx:id="urgencyText"
+               text="Urgent - 8/10"
+               minWidth="-Infinity"
+               style="-fx-text-fill: #e44436;
+                      -fx-font-size: 11px;
+                      -fx-font-weight: bold;"/>
+
+        <ProgressBar fx:id="urgency"
+                     progress="0.8"
+                     prefWidth="150.0"
+                     minWidth="150.0"
+                     maxWidth="150.0"
+                     minHeight="7.0"
+                     prefHeight="7.0"
+                     maxHeight="7.0"
+                     style="-fx-accent: #e44436;
+                            -fx-padding: 0;
+                            -fx-indeterminate-bar-length: 0;">
+            <stylesheets>
+                <URL value="@../styles.css"/>
+            </stylesheets>
+        </ProgressBar>
+    </HBox>
+
+    <FlowPane fx:id="tags"
+              minWidth="0.0"
+              prefWrapLength="270.0"
+              hgap="8.0"
+              vgap="8.0"/>
+
+</VBox>

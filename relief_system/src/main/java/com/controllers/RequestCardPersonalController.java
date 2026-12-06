@@ -61,10 +61,10 @@ public class RequestCardPersonalController {
         }
 
         int urgency = request.getRequestPriority();
-        String level = urgency >= 8 ? "Urgent" : urgency >= 5 ? "Medium" : "Low";
         String color = urgency >= 8 ? "#e44436" : urgency >= 5 ? "#e5ab42" : "#68b984";
+        String level = urgency >= 8 ? "Urgent" : urgency >= 5 ? "Medium" : "Low";
         urgencyText.setText(level + " - " + urgency + "/10");
-        urgencyText.setFill(javafx.scene.paint.Color.web(color));
+        urgencyText.setStyle("-fx-text-fill: " + color + ";");
         urgencyBar.setProgress(Math.max(0, Math.min(1, urgency / 10.0)));
         urgencyBar.setStyle("-fx-accent: " + color + ";");
     }
@@ -72,6 +72,7 @@ public class RequestCardPersonalController {
     @FXML
     public void viewDetails() throws IOException {
         ReliefFacade.getInstance().setSelectedRequest(request);
+        ReliefFacade.backScreen = "my-requests";
         App.setRoot("expand-request");
     }
 

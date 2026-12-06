@@ -187,6 +187,7 @@ public class DataWriter extends DataConstants {
             requestJSON.put(REQUEST_ID, idOf(request.getId()));
             requestJSON.put(REQUEST_PRIORITY, request.getRequestPriority());
             requestJSON.put(REQUEST_STATUS, request.getStatus().name());
+            requestJSON.put(REQUEST_TITLE, request.getTitle());
 
             Address address = request.getAddress();
             JSONObject addressJSON = new JSONObject();

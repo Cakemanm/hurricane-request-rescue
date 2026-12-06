@@ -123,15 +123,41 @@
                            <VBox.margin><Insets top="8.0" bottom="4.0" /></VBox.margin>
                         </Separator>
 
-                        <!-- ===== Skills (checkboxes added in SettingsController.initialize) ===== -->
-                        <VBox spacing="4.0">
+                        <!-- ===== Volunteer: same section as signup.fxml (logic in VolunteerSection.java) ===== -->
+                        <VBox fx:id="skillsBox" spacing="10.0">
                            <children>
-                              <Label text="VOLUNTEER SKILLS" styleClass="section-heading" />
-                              <Label text="Check any you can help with. Leave all unchecked if you are not volunteering."
-                                     styleClass="hint" wrapText="true" />
+                              <Label styleClass="section-heading" text="VOLUNTEER" />
+                              <Label styleClass="hint" text="Optional. Opt in if you'd like to help others in your area." wrapText="true" />
+                              <CheckBox fx:id="check_volunteer" mnemonicParsing="false" text="I wish to volunteer" />
+
+                              <!-- Step 1: the "background check". Shown while check_volunteer is checked
+                                   and the user isn't verified yet. Existing volunteers skip it. -->
+                              <VBox fx:id="volunteerQuizBox" spacing="8.0" styleClass="panel">
+                                 <children>
+                                    <Label styleClass="field-label" text="Answer this to verify you can volunteer:" wrapText="true" />
+                                    <Label styleClass="member-label" text="What's 9 + 10?" />
+                                    <HBox alignment="CENTER_LEFT" spacing="10.0">
+                                       <children>
+                                          <!-- onAction lets Enter submit the answer instead of saving the page -->
+                                          <TextField fx:id="txt_volunteer_answer" onAction="#verifyVolunteer" promptText="Your answer" HBox.hgrow="ALWAYS" />
+                                          <Button mnemonicParsing="false" onAction="#verifyVolunteer" styleClass="secondary-button" text="Verify" />
+                                       </children>
+                                    </HBox>
+                                    <!-- Hidden until a wrong answer is entered -->
+                                    <Label fx:id="volunteerMessage" managed="false" maxWidth="Infinity" styleClass="error-label" visible="false" wrapText="true" />
+                                 </children>
+                              </VBox>
+
+                              <!-- Step 2: skills. Shown once the user is verified -->
+                              <VBox fx:id="volunteerSkillsBox" spacing="10.0">
+                                 <children>
+                                    <Label styleClass="success-label" text="✓ You're verified! Check any skills you can help with." wrapText="true" />
+                                    <!-- One checkbox per Skill, added by VolunteerSection -->
+                                    <FlowPane fx:id="skillsPane" hgap="18.0" prefWrapLength="420.0" vgap="10.0" />
+                                 </children>
+                              </VBox>
                            </children>
                         </VBox>
-                        <FlowPane fx:id="skillsPane" hgap="18.0" vgap="10.0" prefWrapLength="420.0" />
 
                         <Separator>
                            <VBox.margin><Insets top="8.0" bottom="4.0" /></VBox.margin>
@@ -166,11 +192,31 @@
                         </VBox>
 
                         <CheckBox fx:id="check_pet" mnemonicParsing="false" text="I have a pet" />
-                        <VBox fx:id="petBox" spacing="6.0" styleClass="panel">
+                        <!-- Same pet fields as signup.fxml -->
+                        <VBox fx:id="petBox" spacing="10.0" styleClass="panel">
                            <children>
-                              <Label text="Describe your pet" styleClass="field-label" />
-                              <TextArea fx:id="txt_pet_description" prefHeight="80.0" wrapText="true"
-                                        promptText="Dog named Buddy. Scared of storms." />
+                              <HBox spacing="10.0">
+                                 <children>
+                                    <VBox prefWidth="0.0" spacing="6.0" HBox.hgrow="ALWAYS">
+                                       <children>
+                                          <Label styleClass="field-label" text="Pet Name" />
+                                          <TextField fx:id="txt_pet_name" promptText="Buddy" />
+                                       </children>
+                                    </VBox>
+                                    <VBox prefWidth="0.0" spacing="6.0" HBox.hgrow="ALWAYS">
+                                       <children>
+                                          <Label styleClass="field-label" text="Pet Type" />
+                                          <TextField fx:id="txt_pet_type" promptText="Dog" />
+                                       </children>
+                                    </VBox>
+                                 </children>
+                              </HBox>
+                              <VBox spacing="6.0">
+                                 <children>
+                                    <Label styleClass="field-label" text="Description" />
+                                    <TextArea fx:id="txt_pet_description" prefHeight="90.0" promptText="Size, temperament, medical needs..." wrapText="true" />
+                                 </children>
+                              </VBox>
                            </children>
                         </VBox>
 

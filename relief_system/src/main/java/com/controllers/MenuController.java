@@ -90,32 +90,38 @@ public class MenuController {
 
     @FXML
     void home(ActionEvent event) throws IOException {
+        ReliefFacade.backScreen = "menu";
         App.setRoot("home");
     }
 
     @FXML
     void myRequests(ActionEvent event) throws IOException {
+        ReliefFacade.backScreen = "menu";
         App.setRoot("my-requests");
     }
 
     @FXML
     void shelters(ActionEvent event) throws IOException {
+        ReliefFacade.backScreen = "menu";
         App.setRoot("browseshelters");
     }
 
     @FXML
     void map(ActionEvent event) throws IOException {
+        ReliefFacade.backScreen = "menu";
         App.setRoot("mapview");
     }
 
     @FXML
     void settings(ActionEvent event) throws IOException {
+        ReliefFacade.backScreen = "menu";
         App.setRoot("settings");
     }
 
     /** Disabled in menu.fxml until a create-request page exists. */
     @FXML
     void createRequest(ActionEvent event) throws IOException {
+        ReliefFacade.backScreen = "menu";
         App.setRoot("create-request");
     }
 

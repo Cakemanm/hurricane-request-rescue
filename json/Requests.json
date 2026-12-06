@@ -15,6 +15,7 @@
             "responder" : "531452be-95eb-4b2f-8450-7208fb0787ba",
             "requestPriority" : 8,
             "id" : "88eb85df-d238-4a83-a0f5-e5aa5948d6ff",
+            "title" : "Fracture Care and Supplies",
             "reportedUrgency" : 8,
             "status" : "COMPLETED",
             "requestTypes" : [
@@ -37,6 +38,7 @@
             "responder" : null,
             "requestPriority" : 5,
             "id" : "bf0584fd-deca-41f3-93d5-c82d31336762",
+            "title" : "Shelter Clothing Donations",
             "reportedUrgency" : 5,
             "status" : "PENDING",
             "requestTypes" : [
@@ -57,6 +59,7 @@
             "responder" : null,
             "requestPriority" : 8,
             "id" : "6e39c420-7ba8-4f61-92d3-805ca1b74e96",
+            "title" : "Bridge Collapse Rescue",
             "reportedUrgency" : 10,
             "status" : "PENDING",
             "requestTypes" : [
@@ -81,6 +84,7 @@
             "responder" : null,
             "requestPriority" : 2,
             "id" : "a2170593-1814-427f-9ef6-7e52966a8238",
+            "title" : "Fallen Tree Removal",
             "reportedUrgency" : 3,
             "status" : "BACKUP_REQUESTED",
             "requestTypes" : [
@@ -102,6 +106,7 @@
             "responder" : null,
             "requestPriority" : 6,
             "id" : "e7dd4eb9-8454-42e5-8edd-12d90aaf759b",
+            "title" : "Vehicle Breakdown Assistance",
             "reportedUrgency" : 3,
             "status" : "COMPLETED",
             "requestTypes" : [
@@ -122,6 +127,7 @@
             "responder" : null,
             "requestPriority" : 9,
             "id" : "aa2387e6-bd6c-4493-96e3-5eeb5d78b1af",
+            "title" : "Child with Leg Injury",
             "reportedUrgency" : 10,
             "status" : "BACKUP_REQUESTED",
             "requestTypes" : [
@@ -144,6 +150,7 @@
             "responder" : null,
             "requestPriority" : 6,
             "id" : "86e41492-e6ce-48e7-922f-f4ea89a20998",
+            "title" : "Road Collapse and Flooding",
             "reportedUrgency" : 7,
             "status" : "PENDING",
             "requestTypes" : [
@@ -170,6 +177,7 @@
             "responder" : null,
             "requestPriority" : 8,
             "id" : "6905947a-aebf-4a87-b711-5c406ff6ab18",
+            "title" : "Transport to Medical Shelter",
             "reportedUrgency" : 8,
             "status" : "PENDING",
             "requestTypes" : [

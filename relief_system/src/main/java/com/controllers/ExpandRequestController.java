@@ -52,9 +52,9 @@ public class ExpandRequestController {
         title.setText(request.getTitle());
         status.setText(request.getStatus().label);
         address.setText(request.getAddress().toString());
-        phoneNumber.setText(request.getRequester().getPhoneNumber());
+        phoneNumber.setText(request.getRequester().numberToString());
         volunteer.setText(request.getResponder() == null ? "Unassigned"
-                : request.getResponder().getFullName() + ", " + request.getResponder().getPhoneNumber());
+                : request.getResponder().getFullName() + ", " + request.getResponder().numberToString());
         description.setText(request.getCommentsFull());
 
         String urgencyTextString = "";
@@ -120,7 +120,8 @@ public class ExpandRequestController {
 
     @FXML
     void backRequests(ActionEvent event) throws IOException {
-        App.setRoot("my-requests");
+        App.setRoot(ReliefFacade.backScreen);
+
     }
 
     @FXML 
