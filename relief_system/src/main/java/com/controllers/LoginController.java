@@ -5,6 +5,7 @@ import java.io.IOException;
 import javafx.event.ActionEvent;
 import javafx.fxml.FXML;
 import javafx.scene.control.TextField;
+import javafx.scene.control.Label;
 import com.relief.App;
 import com.model.*;
 
@@ -22,6 +23,9 @@ public class LoginController {
     private TextField txt_username;
 
     @FXML
+private Label loginErrorLabel;
+
+    @FXML
     void backWelcome(ActionEvent event) throws IOException {
         App.setRoot("welcome");
     }
@@ -34,9 +38,15 @@ public class LoginController {
         ReliefFacade facade = ReliefFacade.getInstance();
 
         if (!facade.login(userName, password)) {
-            // facade_error.setText("Invalid username or password");
+            loginErrorLabel.setText("Invalid username or password");
+            loginErrorLabel.setVisible(true);
+            loginErrorLabel.setManaged(true);
             return;
         }
+
+        loginErrorLabel.setVisible(false);
+        loginErrorLabel.setManaged(false);
+
         System.out.println("Valid login attempt for user: " + userName + " with password: " + password);
 
         App.setRoot("home");

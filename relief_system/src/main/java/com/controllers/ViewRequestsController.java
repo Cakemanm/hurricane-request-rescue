@@ -57,7 +57,7 @@ public class ViewRequestsController {
                 User user = reliefFacade.getCurrentUser() == null ? reliefFacade.getUser("kyled") : reliefFacade.getCurrentUser();
                 Address userAddress = user.getAddress();
                 MapTools maps = MapTools.getInstance();
-                double drivingTime = maps.getDrivingTime(maps.getCoordinates(request.getAddress()), maps.getCoordinates(userAddress))/60.0;
+                double drivingTime = maps.getDrivingTime(maps.getCoordinates(request.getAddress()), maps.getCoordinates(userAddress))/240.0;
 
                 controller.setData(
                         request.getTitle(),
