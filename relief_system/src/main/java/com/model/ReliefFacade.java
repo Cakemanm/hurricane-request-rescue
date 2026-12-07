@@ -24,6 +24,7 @@ public class ReliefFacade {
     private ShelterList shelterList = ShelterList.getInstance();
     private static ReliefFacade RELIEF_FACADE;  
     private Request selectedRequest;
+    private Shelter selectedShelter;
     
     public static String backScreen = "menu";
     /** Requests within this many driving miles of volunteer to be recomended */
@@ -515,5 +516,11 @@ public class ReliefFacade {
     }
     public void setSelectedRequest(Request selectedRequest) {
         this.selectedRequest = selectedRequest;
+    }
+    public Shelter getSelectedShelter() {
+        return selectedShelter;
+    }
+    public void setSelectedShelter(Shelter selectedShelter) {
+        this.selectedShelter = selectedShelter;
     }
 }
