@@ -114,6 +114,18 @@
                </graphic>
             </Button>
 
+            <Button fx:id="findRequestsButton" text="Find Requests" onAction="#findRequests" styleClass="menu-item"
+                    maxWidth="Infinity" minHeight="54.0" mnemonicParsing="false" visible="false" managed="false">
+               <graphic>
+                  <StackPane minWidth="36.0" prefWidth="36.0" maxWidth="36.0">
+                     <children>
+                        <SVGPath content="M 1 10 Q 12 -5 23 10 Q 12 25 1 10 Z M 16 10 A 4 4 0 1 1 8 10 A 4 4 0 1 1 16 10"
+                                 fill="TRANSPARENT" stroke="#CCCCCC" strokeWidth="2.0" />
+                     </children>
+                  </StackPane>
+               </graphic>
+            </Button>
+
             <Button fx:id="mapButton" text="Shelter Map" onAction="#map" styleClass="menu-item"
                     maxWidth="Infinity" minHeight="54.0" mnemonicParsing="false">
                <graphic>

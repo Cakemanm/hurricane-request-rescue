@@ -8,6 +8,7 @@ import java.util.List;
 import javafx.animation.FadeTransition;
 import javafx.animation.TranslateTransition;
 import javafx.application.Platform;
+import javafx.beans.binding.Bindings;
 import javafx.event.ActionEvent;
 import javafx.fxml.FXML;
 import javafx.fxml.FXMLLoader;
@@ -47,31 +48,50 @@ public class HomeController {
     /** How many request rows to show on each card before "View all". */
     private static final int ROWS_PER_CARD = 3;
 
-    @FXML private StackPane rootStack;
+    @FXML
+    private StackPane rootStack;
 
-    @FXML private Label greetingLabel;
-    @FXML private Label roleLabel;
+    @FXML
+    private Label greetingLabel;
+    @FXML
+    private Label roleLabel;
 
-    @FXML private VBox stormCard;
-    @FXML private Label stormTitle;
-    @FXML private Label stormDetails;
-    @FXML private Label stormConditions;
+    @FXML
+    private VBox stormCard;
+    @FXML
+    private Label stormTitle;
+    @FXML
+    private Label stormDetails;
+    @FXML
+    private Label stormConditions;
 
-    @FXML private VBox volunteerCard;
-    @FXML private Label matchesSummary;
-    @FXML private VBox matchesList;
+    @FXML
+    private VBox volunteerCard;
+    @FXML
+    private Label matchesSummary;
+    @FXML
+    private VBox matchesList;
 
-    @FXML private Label requestsSummary;
-    @FXML private VBox requestsList;
+    @FXML
+    private Label requestsSummary;
+    @FXML
+    private VBox requestsList;
 
-    @FXML private Label shelterHeading;
-    @FXML private Label shelterName;
-    @FXML private Label shelterDetails;
-    @FXML private HBox shelterStats;
-    @FXML private Button shelterButton;
+    @FXML
+    private Label shelterHeading;
+    @FXML
+    private Label shelterName;
+    @FXML
+    private Label shelterDetails;
+    @FXML
+    private HBox shelterStats;
+    @FXML
+    private Button shelterButton;
 
-    @FXML private Label householdSummary;
-    @FXML private Label householdDetails;
+    @FXML
+    private Label householdSummary;
+    @FXML
+    private Label householdDetails;
 
     private final ReliefFacade facade = ReliefFacade.getInstance();
     private User user;
@@ -96,6 +116,7 @@ public class HomeController {
         showRequests();
         showShelter();
         showHousehold();
+        ReliefFacade.backScreen = "home";
     }
 
     // =====================================================================
@@ -119,7 +140,10 @@ public class HomeController {
         }
     }
 
-    /** Shows the first active hurricane whose affected ZIP codes include the user's ZIP. */
+    /**
+     * Shows the first active hurricane whose affected ZIP codes include the user's
+     * ZIP.
+     */
     private void showStormAlert() {
         Integer zip = zipOf(user.getAddress());
 
@@ -161,7 +185,10 @@ public class HomeController {
         }
     }
 
-    /** Volunteers see open requests whose types need one of their skills, highest priority first. */
+    /**
+     * Volunteers see open requests whose types need one of their skills, highest
+     * priority first.
+     */
     private void showVolunteerMatches() {
         boolean volunteer = user.isVolunteer();
         setShown(volunteerCard, volunteer);
@@ -234,7 +261,8 @@ public class HomeController {
         shelterName.setText(shelter.getName());
 
         if (isShelterStaff()) {
-            // Scenario: Felix sees capacity, occupancy and open spaces for the shelter he manages
+            // Scenario: Felix sees capacity, occupancy and open spaces for the shelter he
+            // manages
             shelterHeading.setText("SHELTER YOU MANAGE");
             shelterDetails.setText(shelter.getAddress().toString());
             shelterStats.getChildren().addAll(
@@ -272,34 +300,80 @@ public class HomeController {
     // Small builders
     // =====================================================================
 
-    /** A clickable row: title, priority and status. Opens the request details page. */
+    /**
+     * A clickable row: title, priority and status. Opens the request details page.
+     */
     private Button requestRow(Request request) {
         Label title = new Label(request.getTitle());
-        title.getStyleClass().add("row-title");
+        title.getStyleClass().add("home-request-title");
         title.setWrapText(true);
+        title.setMinWidth(0);
         title.setMaxWidth(Double.MAX_VALUE);
+        title.setMinHeight(Region.USE_PREF_SIZE);
         HBox.setHgrow(title, Priority.ALWAYS);
 
-        Label priority = badge("Priority " + request.getRequestPriority(), true);
-        Label status = badge(request.getStatus().label, false);
+        Label urgency = new Label("Urgency " + request.getRequestPriority());
+        urgency.getStyleClass().add("home-request-urgency");
+        urgency.setMinWidth(Region.USE_PREF_SIZE);
 
-        HBox content = new HBox(8, title, priority, status);
-        content.setAlignment(Pos.CENTER_LEFT);
+        HBox header = new HBox(10, title, urgency);
+        header.setAlignment(Pos.TOP_LEFT);
 
-        Button row = new Button();
-        row.setGraphic(content);
-        row.setContentDisplay(ContentDisplay.GRAPHIC_ONLY);
-        row.getStyleClass().add("row-button");
-        row.setMaxWidth(Double.MAX_VALUE);
-        row.setMnemonicParsing(false);
-        row.setAccessibleText(request.getTitle() + ", " + request.getStatus().label);
-        // Make the row's content as wide as the button (minus its 12px padding on each side)
-        content.prefWidthProperty().bind(row.widthProperty().subtract(26));
-        row.setOnAction(e -> {
+        FXMLLoader loader = new FXMLLoader(getClass().getResource(
+                "/com/relief/helper-files/request-progress.fxml"));
+
+        Region progress;
+        try {
+            progress = loader.load();
+        } catch (IOException ex) {
+            throw new IllegalStateException("Could not load request-progress.fxml", ex);
+        }
+        progress.getStyleClass().add("compact-request-progress");
+
+        RequestProgressController progressController = loader.getController();
+        progressController.setValues(request);
+
+        progress.setMinWidth(0);
+        progress.setPrefWidth(0);
+        progress.setMaxWidth(Double.MAX_VALUE);
+        progress.setMinHeight(Region.USE_PREF_SIZE);
+
+        VBox content = new VBox(14, header, progress);
+        content.setFillWidth(true);
+        content.setMinWidth(0);
+        content.setMouseTransparent(true);
+
+        Button card = new Button();
+        card.setGraphic(content);
+        card.setContentDisplay(ContentDisplay.GRAPHIC_ONLY);
+        card.setWrapText(true);
+        card.setGraphicTextGap(0);
+        card.getStyleClass().add("home-request-card");
+        card.setMinWidth(0);
+        card.setMaxWidth(Double.MAX_VALUE);
+        card.setMinHeight(Region.USE_PREF_SIZE);
+        card.setMnemonicParsing(false);
+        card.setMinHeight(Region.USE_PREF_SIZE);
+card.setMaxHeight(Region.USE_PREF_SIZE);
+VBox.setVgrow(card, Priority.NEVER);
+        card.setAccessibleText(
+                "View request details: " + request.getTitle()
+                        + ", " + request.getStatus().label);
+
+        content.prefWidthProperty().bind(
+                Bindings.createDoubleBinding(
+                        () -> Math.max(0, card.getWidth()
+                                - card.getInsets().getLeft()
+                                - card.getInsets().getRight()),
+                        card.widthProperty(),
+                        card.insetsProperty()));
+
+        card.setOnAction(event -> {
             facade.setSelectedRequest(request);
             navigate("expand-request");
         });
-        return row;
+
+        return card;
     }
 
     private Label badge(String text, boolean muted) {
@@ -373,21 +447,25 @@ public class HomeController {
 
     @FXML
     void openSettings(ActionEvent event) {
+        ReliefFacade.backScreen = "home";
         navigate("settings");
     }
 
     @FXML
     void openShelters(ActionEvent event) {
+        ReliefFacade.backScreen = "home";
         navigate("browseshelters");
     }
 
     @FXML
     void openMap(ActionEvent event) {
+        ReliefFacade.backScreen = "home";
         navigate("mapview");
     }
 
     @FXML
     void openMyRequests(ActionEvent event) {
+        ReliefFacade.backScreen = "home";
         navigate("my-requests");
     }
 
@@ -416,7 +494,9 @@ public class HomeController {
         return false;
     }
 
-    /** The address's ZIP as a number (Hurricane stores affected areas as Integers). */
+    /**
+     * The address's ZIP as a number (Hurricane stores affected areas as Integers).
+     */
     private static Integer zipOf(Address address) {
         if (address == null || address.getZip() == null) {
             return null;
