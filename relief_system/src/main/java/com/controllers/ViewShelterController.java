@@ -111,6 +111,10 @@ public class ViewShelterController {
     void handleBack(ActionEvent event) {
         navigate("browseshelters");
     }
+    @FXML
+    void home(ActionEvent event) {
+        navigate("home");
+    }
 
     private void navigate(String page) {
         try {

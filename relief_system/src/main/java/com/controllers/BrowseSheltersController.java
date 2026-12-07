@@ -179,6 +179,9 @@ public class BrowseSheltersController {
                         shelter.hasType(ShelterType.DISABILITY_ACCESSIBLE));
 
                 shelterContainer.getChildren().add(card);
+                card.setStyle(card.getStyle() + "-fx-cursor: hand;");
+                card.setOnMouseClicked(e -> openShelter(shelter));
+                
             } catch (IOException e) {
                 e.printStackTrace();
             }
@@ -258,4 +261,12 @@ public class BrowseSheltersController {
             "-fx-cursor: hand;"
         );
     }
+    private void openShelter(Shelter shelter) {
+    reliefFacade.setSelectedShelter(shelter);
+    try {
+        App.setRoot("viewshelter");
+    } catch (IOException e) {
+        e.printStackTrace();
+    }
+}
 }
