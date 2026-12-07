@@ -78,4 +78,14 @@
             </content>
         </ScrollPane>
     </center>
-    </BorderPane>
+    <bottom>
+        <HBox alignment="CENTER" styleClass="top-bar">
+            <padding><Insets top="10.0" right="20.0" bottom="14.0" left="20.0" /></padding>
+            <children>
+                <Button fx:id="homeButton" text="⌂  Return home" onAction="#home"
+                        styleClass="secondary-button" maxWidth="560.0" HBox.hgrow="ALWAYS"
+                        mnemonicParsing="false" />
+            </children>
+        </HBox>
+    </bottom>
+        </BorderPane>
