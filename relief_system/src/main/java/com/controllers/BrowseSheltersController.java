@@ -140,7 +140,7 @@ public class BrowseSheltersController {
                 try {
                     // getDrivingTime returns SECONDS
                     double seconds = maps.getDrivingTime(start, maps.getCoordinates(shelter.getAddress()));
-                    minutes = (int) Math.round(seconds / 60.0);
+                    minutes = (int) Math.round(seconds / 480.0);
                 } catch (Exception e) {
                     System.out.println("No drive time for " + shelter.getName() + ": " + e.getMessage());
                 }
@@ -234,7 +234,7 @@ public class BrowseSheltersController {
 
     @FXML
     void backHome(ActionEvent event) throws IOException {
-        App.setRoot("home");
+        App.setRoot(ReliefFacade.backScreen);
     }
 
     @FXML

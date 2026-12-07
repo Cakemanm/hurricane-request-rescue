@@ -60,7 +60,7 @@
                   "state" : "SC"
             },
             "shelter" : "68b7087c-d6ee-4c2b-8706-7a90ac62e5f5",
-            "petDescription" : null,
+            "petDescription" : "Dog named Brutus",
             "familyMembers" : [
                   {
                         "name" : "Alex Kane",
@@ -75,9 +75,7 @@
                         "age" : 23
                   }
             ],
-            "skills" : [
-                  "CAN_COOK"
-            ],
+            "skills" : [],
             "firstName" : "Katrina",
             "password" : "brutus51",
             "phoneNumber" : "0008354628",

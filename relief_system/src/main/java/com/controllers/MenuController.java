@@ -27,6 +27,7 @@ public class MenuController {
     @FXML private Button sheltersButton;
     @FXML private Button mapButton;
     @FXML private Button settingsButton;
+    @FXML private Button findRequestsButton;
 
     private final ReliefFacade reliefFacade = ReliefFacade.getInstance();
 
@@ -45,10 +46,19 @@ public class MenuController {
         nameOfUser.setText(user.getFullName());
         if (user.getSkills().contains(Skill.SHELTER_STAFF)) {
             roleOfUser.setText("Shelter staff");
+
         } else if (user.isVolunteer()) {
             roleOfUser.setText("Volunteer");
         } else {
             roleOfUser.setText("@" + user.getUsername());
+        }
+
+        if (user.isVolunteer()) {
+            findRequestsButton.setVisible(true);
+            findRequestsButton.setManaged(true);
+        } else {
+            findRequestsButton.setVisible(false);
+            findRequestsButton.setManaged(false);
         }
     }
 
@@ -96,32 +106,32 @@ public class MenuController {
 
     @FXML
     void myRequests(ActionEvent event) throws IOException {
-        ReliefFacade.backScreen = "menu";
+        ReliefFacade.backScreen = "home";
         App.setRoot("my-requests");
     }
 
     @FXML
     void shelters(ActionEvent event) throws IOException {
-        ReliefFacade.backScreen = "menu";
+        ReliefFacade.backScreen = "home";
         App.setRoot("browseshelters");
     }
 
     @FXML
     void map(ActionEvent event) throws IOException {
-        ReliefFacade.backScreen = "menu";
+        ReliefFacade.backScreen = "home";
         App.setRoot("mapview");
     }
 
     @FXML
     void settings(ActionEvent event) throws IOException {
-        ReliefFacade.backScreen = "menu";
+        ReliefFacade.backScreen = "home";
         App.setRoot("settings");
     }
 
     /** Disabled in menu.fxml until a create-request page exists. */
     @FXML
     void createRequest(ActionEvent event) throws IOException {
-        ReliefFacade.backScreen = "menu";
+        ReliefFacade.backScreen = "home";
         App.setRoot("create-request");
     }
 
@@ -129,5 +139,11 @@ public class MenuController {
     void logout(ActionEvent event) throws IOException {
         reliefFacade.logout(); // also saves users, shelters and requests
         App.setRoot("welcome");
+    }
+
+    @FXML 
+    void findRequests(ActionEvent event) throws IOException {
+        ReliefFacade.backScreen = "home";
+        App.setRoot("view-requests");
     }
 }
