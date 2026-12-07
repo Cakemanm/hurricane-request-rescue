@@ -133,7 +133,7 @@ public class Shelter {
      * Returns the shelter's name
      * @return the name
      */
-    public Shelter getName() {
+    public String getName() {
         return this.name;
     }
 

@@ -25,6 +25,7 @@ public class ViewShelterController {
     @FXML private Label openSpacesLabel;
     @FXML private Label driveTimeLabel;
     @FXML private Button checkInButton;
+    @FXML private Button homeButton;
     @FXML private VBox accommodationsList;
     @FXML private Label statusMessageLabel;
 
@@ -110,6 +111,11 @@ public class ViewShelterController {
     @FXML
     void handleBack(ActionEvent event) {
         navigate("browseshelters");
+    }
+
+    @FXML
+    void home(ActionEvent event) {
+        navigate("home");
     }
 
     private void navigate(String page) {

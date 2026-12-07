@@ -87,7 +87,7 @@ public class ReliefFacade {
      */
     public Shelter signUpForShelter(String shelterName) {
         if (currentUser == null) return null;
-        Shelter shelter = ShelterList.getInstance().getShelter(shelterName);
+        Shelter shelter = ShelterList.getInstance().getShelter(shelter2);
         if (shelter == null) return null;
         if (shelter == currentUser.getShelter()) return shelter;
         if (currentUser.getShelter() != null) {
